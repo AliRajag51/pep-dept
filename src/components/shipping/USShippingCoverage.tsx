@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 
 import usa from "@/data/us-map-data.json";
@@ -151,6 +151,32 @@ export default function USShippingCoverage() {
   const [hoveredState, setHoveredState] = useState<string | null>(null);
   const [activeCity, setActiveCity] = useState<string | null>(null);
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
+  const [inView, setInView] = useState(false);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  const motionLayerRef = useRef<SVGSVGElement>(null);
+
+  // Run the route animations only while the map is on screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { rootMargin: "100px 0px" }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const layer = motionLayerRef.current;
+    if (!layer) return;
+
+    if (inView) layer.unpauseAnimations();
+    else layer.pauseAnimations();
+  }, [inView]);
 
   const selectedState = hoveredState || activeState;
   const selectedCity = hoveredCity || (hoveredState ? null : activeCity);
@@ -180,8 +206,9 @@ export default function USShippingCoverage() {
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="shipping-coverage-title"
-      className="relative isolate overflow-hidden px-4 py-12 sm:px-6 lg:px-8"
+      className={`relative isolate overflow-hidden px-4 py-12 sm:px-6 lg:px-8 ${inView ? "" : "map-paused"}`}
     >
       <div className="mx-auto max-w-7xl">
         {/* ==========================================
@@ -302,37 +329,6 @@ export default function USShippingCoverage() {
                     <stop offset="48%" stopColor="#BC9355" />
                     <stop offset="100%" stopColor="#926B32" />
                   </linearGradient>
-
-                  {/* Origin Marker Gradient */}
-
-                  <linearGradient
-                    id="pep-map-origin"
-                    x1="0%"
-                    y1="0%"
-                    x2="100%"
-                    y2="100%"
-                  >
-                    <stop offset="0%" stopColor="#CDA363" />
-                    <stop offset="100%" stopColor="#79501D" />
-                  </linearGradient>
-
-                  {/* Origin Label Shadow */}
-
-                  <filter
-                    id="pep-map-shadow"
-                    x="-30%"
-                    y="-50%"
-                    width="160%"
-                    height="220%"
-                  >
-                    <feDropShadow
-                      dx="0"
-                      dy="4"
-                      stdDeviation="5"
-                      floodColor="#765323"
-                      floodOpacity="0.14"
-                    />
-                  </filter>
                 </defs>
 
                 {/* ==========================================
@@ -395,6 +391,33 @@ export default function USShippingCoverage() {
                     </path>
                   );
                 })}
+              </svg>
+
+              {/* ==========================================
+                  MOTION LAYER
+                  Kept in its own SVG/compositing layer so the
+                  animations never force the dotted map to repaint.
+              ========================================== */}
+
+              <svg
+                ref={motionLayerRef}
+                viewBox="0 0 900 540"
+                className="pointer-events-none absolute inset-0 block h-full w-full overflow-visible [will-change:transform]"
+              >
+                <defs>
+                  {/* Origin Marker Gradient */}
+
+                  <linearGradient
+                    id="pep-map-origin"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#CDA363" />
+                    <stop offset="100%" stopColor="#79501D" />
+                  </linearGradient>
+                </defs>
 
                 {/* ==========================================
                     ANIMATED SHIPPING ROUTES
@@ -476,6 +499,7 @@ export default function USShippingCoverage() {
                       tabIndex={0}
                       aria-label={`Highlight route to ${city.name}`}
                       aria-pressed={activeCity === city.name}
+                      pointerEvents="all"
                       className="group cursor-pointer outline-none"
                       onMouseEnter={() => setHoveredCity(city.name)}
                       onMouseLeave={() => setHoveredCity(null)}
@@ -575,6 +599,18 @@ export default function USShippingCoverage() {
                     strokeWidth="2.8"
                   />
 
+                  {/* Origin Label Shadow (cheap offset rect instead of an SVG filter) */}
+
+                  <rect
+                    x={hub.x - 150}
+                    y={hub.y + 17}
+                    width="139"
+                    height="45"
+                    rx="10"
+                    fill="#765323"
+                    opacity="0.07"
+                  />
+
                   {/* Origin Label Background */}
 
                   <rect
@@ -586,7 +622,6 @@ export default function USShippingCoverage() {
                     fill="#FFFDF9"
                     stroke="#EBDDC4"
                     strokeWidth="1"
-                    filter="url(#pep-map-shadow)"
                   />
 
                   {/* Origin Name */}
@@ -624,7 +659,7 @@ export default function USShippingCoverage() {
 
             <aside
               aria-label="Shipping information"
-              className="relative isolate min-w-0 overflow-hidden rounded-[22px] border border-white/90 bg-[#FFFDF9]/90 p-5 shadow-[0_18px_45px_rgba(115,80,29,0.10),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:p-6 lg:p-5 xl:p-6"
+              className="relative isolate min-w-0 overflow-hidden rounded-[22px] border border-white/90 bg-[#FFFDF9]/90 p-5 shadow-[0_18px_45px_rgba(115,80,29,0.10),inset_0_1px_1px_rgba(255,255,255,0.9)] sm:p-6 lg:p-5 xl:p-6"
             >
               {/* Gold Top Accent */}
 
@@ -709,7 +744,7 @@ export default function USShippingCoverage() {
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Same Day Dispatch */}
 
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/90 bg-white/75 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(128,95,43,0.04)] backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/90 bg-white/75 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(128,95,43,0.04)]">
                 <span className="size-2.5 shrink-0 rounded-[3px] bg-linear-to-br from-[#D9B77F] to-[#A47B3D]" />
 
                 <span className="font-sans text-[11px] font-bold whitespace-nowrap text-[#352B1D] sm:text-xs">
@@ -719,7 +754,7 @@ export default function USShippingCoverage() {
 
               {/* Delivery Time */}
 
-              <div className="inline-flex items-center gap-2 rounded-xl border border-[#E9DFCE] bg-white/75 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(128,95,43,0.04)] backdrop-blur-sm">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#E9DFCE] bg-white/75 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(128,95,43,0.04)]">
                 <span className="size-2.5 shrink-0 rounded-[3px] border border-[#DDC49A] bg-[#F0DFC0]" />
 
                 <span className="font-sans text-[11px] font-bold whitespace-nowrap text-[#352B1D] sm:text-xs">
@@ -770,6 +805,11 @@ export default function USShippingCoverage() {
             transform: scale(1.8);
             opacity: 0;
           }
+        }
+
+        .map-paused .shipping-route,
+        .map-paused .shipping-hub-pulse {
+          animation-play-state: paused;
         }
 
         @media (prefers-reduced-motion: reduce) {

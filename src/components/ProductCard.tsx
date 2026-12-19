@@ -112,7 +112,7 @@ export default function ProductCard({
         <Link
           href="/coa"
           aria-label="View COA"
-          className="group/coa absolute top-2 left-2 z-20 inline-flex h-6 items-center justify-center gap-1 rounded-full border border-white/70 bg-white/70 px-2 font-sans text-[9px] leading-none font-semibold whitespace-nowrap text-[#49371f] shadow-sm backdrop-blur-md transition-all duration-300 hover:border-[#d9b77f] hover:bg-[#f7ecda] sm:top-3 sm:left-3 sm:h-7 sm:px-2.5 sm:text-[11px]"
+          className="group/coa absolute top-2 left-2 z-20 inline-flex h-6 items-center justify-center gap-1 rounded-full border border-white/70 bg-white/90 px-2 font-sans text-[9px] leading-none font-semibold whitespace-nowrap text-[#49371f] shadow-sm transition-colors duration-300 hover:border-[#d9b77f] hover:bg-[#f7ecda] sm:top-3 sm:left-3 sm:h-7 sm:px-2.5 sm:text-[11px]"
         >
           View COA
         </Link>
@@ -123,7 +123,7 @@ export default function ProductCard({
           type="button"
           onClick={() => onQuickView?.(product)}
           aria-label={`Quick view ${product.name}`}
-          className="group/eye absolute top-2.5 right-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-white/80 bg-white/65 text-[#403629] shadow-[0_3px_10px_rgba(90,65,30,0.08)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48250] sm:top-3.5 sm:right-3.5 sm:size-10"
+          className="group/eye absolute top-2.5 right-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#403629] shadow-[0_3px_10px_rgba(90,65,30,0.08)] transition-all duration-300 hover:scale-105 hover:bg-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48250] sm:top-3.5 sm:right-3.5 sm:size-10"
         >
           <Eye
             size={18}
@@ -136,7 +136,7 @@ export default function ProductCard({
       {/* Floating Strength Selector */}
 
       <div className="relative z-10 -mt-4 flex min-h-8 justify-center px-2 sm:-mt-[18px] sm:min-h-9">
-        <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[20px] border border-[#e8dfd1] bg-[#fffdf8]/95 p-[3px] shadow-[0_3px_10px_rgba(100,75,35,0.09)] backdrop-blur-xl">
+        <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[20px] border border-[#e8dfd1] bg-[#fffdf8] p-[3px] shadow-[0_3px_10px_rgba(100,75,35,0.09)]">
           {(variants.length === 1 ? [0] : visibleIndices).map((index) => {
             const item = variants[index];
             const selected = variants.length === 1 || selectedVariant === index;

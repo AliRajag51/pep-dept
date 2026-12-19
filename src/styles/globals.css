@@ -445,3 +445,15 @@ html:has(.faq-topics) {
     scroll-behavior: auto;
   }
 }
+
+/* Collection Grid — Mobile Scroll Performance */
+/* Per-card AOS fade-ups made scrolling the 2-column grid janky on phones.
+   Desktop keeps the staggered entrance; mobile shows cards immediately. */
+
+@media (max-width: 1023px) {
+  #collection-products > [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
