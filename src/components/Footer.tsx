@@ -90,8 +90,8 @@ function PaymentMethods() {
 
 export default function Footer() {
   return (
-    <footer className="relative w-full px-4 pt-6 pb-5 sm:px-6 sm:pb-7 lg:px-8">
-      <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[28px] bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] text-white shadow-[0_18px_60px_rgba(48,36,17,0.12)] sm:rounded-[36px] lg:rounded-[44px]">
+    <footer className="relative w-full pt-6 sm:px-6 sm:pb-7 lg:px-8">
+      <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-none bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] text-white shadow-[0_18px_60px_rgba(48,36,17,0.12)] sm:rounded-[36px] lg:rounded-[44px]">
         {/* Main Footer */}
 
         <div className="relative z-10 px-5 pt-9 sm:px-9 sm:pt-12 lg:px-14 lg:pt-14">
