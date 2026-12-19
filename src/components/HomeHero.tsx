@@ -53,27 +53,27 @@ export default function HomeHero({ heroFeatures }: HomeHeroProps) {
       <div className="relative mx-auto grid w-full max-w-[1440px] grid-cols-1 items-stretch lg:min-h-[calc(100svh-var(--header-offset,128px))] lg:grid-cols-[48%_52%]">
         {/* Hero Content */}
 
-        <div className="relative z-10 flex flex-col justify-center px-5 pt-10 text-center sm:px-8 sm:pt-14 lg:py-8 lg:pl-12 lg:pr-0 lg:text-left xl:pl-20 2xl:pl-24">
+        <div className="relative z-10 flex flex-col justify-center px-5 pt-4 text-center sm:px-8 sm:pt-14 lg:py-8 lg:pl-12 lg:pr-0 lg:text-left xl:pl-20 2xl:pl-24">
           <div className="mx-auto w-full max-w-[610px] lg:mx-0">
             {/* 5X Testing Badge */}
 
-            <div data-aos="fade-up" data-aos-delay="50" className="mb-5">
+            <div data-aos="fade-up" data-aos-delay="50" className="mb-4 sm:mb-5">
               <Link
                 href="/coa"
-                className="group relative inline-flex items-center gap-3.5 overflow-hidden rounded-xl border border-[#dfceb0] bg-linear-to-br from-white/80 via-[#faf5ec] to-[#ecddc3] px-4 py-2.5 shadow-[0_4px_16px_rgba(153,119,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] transition-all duration-300 hover:border-[#c6a673] hover:shadow-[0_6px_20px_rgba(153,119,68,0.14)]"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-xl border border-[#dfceb0] bg-linear-to-br from-white/80 via-[#faf5ec] to-[#ecddc3] px-3 py-2 shadow-[0_4px_16px_rgba(153,119,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] transition-all duration-300 hover:border-[#c6a673] hover:shadow-[0_6px_20px_rgba(153,119,68,0.14)] sm:gap-3.5 sm:px-4 sm:py-2.5"
               >
-                <span className="bg-linear-to-br from-[#b08a50] via-[#866334] to-[#b9945c] bg-clip-text font-heading text-[32px] leading-none font-extrabold tracking-[-0.07em] text-transparent sm:text-[36px]">
+                <span className="bg-linear-to-br from-[#b08a50] via-[#866334] to-[#b9945c] bg-clip-text font-heading text-[26px] leading-none font-extrabold tracking-[-0.07em] text-transparent sm:text-[36px]">
                   7X
                 </span>
 
-                <span className="h-8 w-px bg-linear-to-b from-transparent via-[#c5a777] to-transparent" />
+                <span className="h-6 w-px bg-linear-to-b from-transparent via-[#c5a777] to-transparent sm:h-8" />
 
                 <div className="text-left">
-                  <span className="block font-heading text-[13px] leading-tight font-extrabold tracking-[0.13em] text-[#49371f] uppercase">
+                  <span className="block font-heading text-[11px] leading-tight font-extrabold tracking-[0.13em] text-[#49371f] uppercase sm:text-[13px]">
                     Tested
                   </span>
 
-                  <span className="mt-1 block font-sans text-[11px] leading-none font-medium text-[#75664f]">
+                  <span className="mt-0.5 block font-sans text-[10px] leading-none font-medium text-[#75664f] sm:mt-1 sm:text-[11px]">
                     Every Batch
                   </span>
                 </div>
@@ -81,7 +81,7 @@ export default function HomeHero({ heroFeatures }: HomeHeroProps) {
                 <ArrowUpRight
                   size={15}
                   strokeWidth={1.8}
-                  className="ml-1 text-[#997844] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  className="ml-0.5 size-[13px] text-[#997844] sm:ml-1 sm:size-[15px] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </Link>
             </div>
@@ -104,11 +104,17 @@ export default function HomeHero({ heroFeatures }: HomeHeroProps) {
             <p
               data-aos="fade-up"
               data-aos-delay="200"
-              className="mx-auto mt-5 max-w-[470px] font-sans text-[16px] leading-[1.65] font-normal tracking-[-0.015em] text-[#696359] sm:text-lg lg:mx-0 xl:text-[19px]"
+              className="mx-auto mt-4 max-w-[470px] font-sans text-[15px] leading-[1.6] font-normal tracking-[-0.015em] text-[#696359] sm:mt-5 sm:text-lg sm:leading-[1.65] lg:mx-0 xl:text-[19px]"
             >
-              Discover our collection of research peptides, with clear product
-              information and accessible batch certificates to support your
-              laboratory research.
+              {/* Short copy on mobile, full copy from sm up */}
+              <span className="sm:hidden">
+                Research peptides with batch certificates you can verify.
+              </span>
+              <span className="hidden sm:inline">
+                Discover our collection of research peptides, with clear product
+                information and accessible batch certificates to support your
+                laboratory research.
+              </span>
             </p>
 
             {/* CTA Buttons */}
