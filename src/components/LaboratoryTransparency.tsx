@@ -69,198 +69,217 @@ function ReportCard({
 }) {
   const chart = charts[index % charts.length];
 
-  return (
-    <article className="group relative mx-2 flex min-h-[360px] w-[270px] shrink-0 flex-col overflow-hidden rounded-[22px] border border-[#E9DFCE] bg-linear-to-br from-white via-[#FFFEFB] to-[#FAF4E8] p-4 shadow-[0_5px_18px_rgba(115,83,34,0.055)] transition-all duration-500 hover:-translate-y-1 hover:border-[#C9A66D] hover:shadow-[0_12px_28px_rgba(137,100,42,0.12)] motion-reduce:transform-none sm:mx-2.5 sm:w-[300px] sm:rounded-[25px] sm:p-5">
-      {/* ==========================================
-          PRODUCT HEADER
-      ========================================== */}
+return (
+  <article className="group relative isolate mx-2 flex min-h-[360px] w-[270px] shrink-0 flex-col overflow-hidden rounded-[22px] border border-[#E5C58E]/15 bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] p-4 shadow-[0_5px_18px_rgba(35,29,20,0.10)] transition-all duration-500 hover:-translate-y-1 hover:border-[#D4AF74]/50 hover:shadow-[0_12px_30px_rgba(35,29,20,0.18)] motion-reduce:transform-none sm:mx-2.5 sm:w-[300px] sm:rounded-[25px] sm:p-5">
+    {/* Ambient Gold Glow */}
 
-      <div className="flex min-h-[52px] items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="line-clamp-2 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] text-[#29251F] transition-colors duration-300 group-hover:text-[#896531] sm:text-[19px]">
-            {report.name}
-          </h3>
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -top-24 -right-20 -z-10 size-[260px] rounded-full bg-[radial-gradient(circle,rgba(218,178,112,0.12)_0%,transparent_70%)] transition-transform duration-1000 group-hover:scale-125"
+    />
 
-          {report.strength && (
-            <p className="mt-1.5 font-sans text-[12px] leading-none font-bold tracking-[0.04em] text-[#896531] uppercase">
-              {report.strength}
-            </p>
-          )}
-        </div>
+    {/* ==========================================
+        PRODUCT HEADER
+    ========================================== */}
 
-        {/* Certificate Icon */}
+    <div className="flex min-h-[52px] items-start justify-between gap-3">
+      <div className="min-w-0">
+        <h3 className="line-clamp-2 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] text-[#FFF9EF] transition-colors duration-300 group-hover:text-[#EAC993] sm:text-[19px]">
+          {report.name}
+        </h3>
 
-        <Link
-          href="/coa"
-          aria-label={`Explore the COA library for ${report.name}`}
-          className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-[#E9DABF] bg-linear-to-br from-[#FCF7EE] to-[#F3E5CC] text-[#896531] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#E8D0A5] active:scale-95"
-        >
-          <FileCheck2
-            size={20}
-            strokeWidth={1.7}
-            aria-hidden="true"
-            className="transition-transform duration-500 group-hover:-rotate-6"
-          />
-        </Link>
+        {report.strength && (
+          <p className="mt-1.5 font-sans text-[12px] leading-none font-bold tracking-[0.04em] text-[#DDBB83] uppercase">
+            {report.strength}
+          </p>
+        )}
       </div>
 
-      {/* ==========================================
-          CHROMATOGRAM
-      ========================================== */}
+      {/* Certificate Icon */}
 
-      <div className="relative mt-3 overflow-hidden rounded-[15px] border border-[#EDE3D2] bg-linear-to-b from-[#FFFDF9] to-[#F8F0E0] px-2.5 py-2">
-        {/* Chart Label */}
+      <Link
+        href="/coa"
+        aria-label={`Explore the COA library for ${report.name}`}
+        className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-[#E5C58E]/20 bg-[#E5C58E]/10 text-[#E8C993] transition-all duration-300 hover:border-[#E5C58E]/40 hover:bg-[#E5C58E]/20 active:scale-95"
+      >
+        <FileCheck2
+          size={20}
+          strokeWidth={1.7}
+          aria-hidden="true"
+          className="transition-transform duration-500 group-hover:-rotate-6"
+        />
+      </Link>
+    </div>
 
-        <span className="absolute top-2.5 left-3 z-10 font-sans text-[9px] font-semibold tracking-[0.08em] text-[#896531] uppercase">
-          Illustrative HPLC
+    {/* ==========================================
+        CHROMATOGRAM
+    ========================================== */}
+
+    <div className="relative mt-3 overflow-hidden rounded-[15px] border border-[#E5C58E]/15 bg-linear-to-b from-[#E5C58E]/5 to-[#E5C58E]/10 px-2.5 py-2 transition-colors duration-500 group-hover:border-[#E5C58E]/30">
+      {/* Chart Label */}
+
+      <span className="absolute top-2.5 left-3 z-10 font-sans text-[9px] font-semibold tracking-[0.08em] text-[#DDBB83] uppercase">
+        Illustrative HPLC
+      </span>
+
+      <svg
+        viewBox="0 0 260 85"
+        aria-hidden="true"
+        preserveAspectRatio="none"
+        className="h-[74px] w-full sm:h-[80px]"
+      >
+        {/* Horizontal Grid Lines */}
+
+        {[15, 35, 55, 75].map((y) => (
+          <line
+            key={y}
+            x1="0"
+            x2="260"
+            y1={y}
+            y2={y}
+            stroke="#E5C58E"
+            strokeOpacity="0.15"
+            strokeDasharray="3 5"
+          />
+        ))}
+
+        {/* Vertical Grid Lines */}
+
+        {[25, 65, 105, 145, 185, 225].map((x) => (
+          <line
+            key={x}
+            x1={x}
+            x2={x}
+            y1="0"
+            y2="85"
+            stroke="#E5C58E"
+            strokeOpacity="0.09"
+            strokeDasharray="3 5"
+          />
+        ))}
+
+        {/* Chart Fill */}
+
+        <path d={`${chart} L260 85 L0 85 Z`} fill="#DDB77C" opacity="0.16" />
+
+        {/* Soft Chart Glow */}
+
+        <path
+          d={chart}
+          fill="none"
+          stroke="#E5C58E"
+          strokeWidth="5"
+          strokeOpacity="0.12"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+
+        {/* Chart Line */}
+
+        <path
+          d={chart}
+          fill="none"
+          stroke="#EAC993"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+
+      {/* Moving Light Reflection */}
+
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-linear-to-r from-transparent via-[#F7DEB2]/12 to-transparent transition-transform duration-1000 ease-in-out group-hover:translate-x-[350%] motion-reduce:transition-none"
+      />
+    </div>
+
+    {/* ==========================================
+        REPORT INFORMATION
+    ========================================== */}
+
+    <div className="mt-4">
+      <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-3">
+        <span className="font-sans text-[13px] font-medium text-[#C8BCA9]">
+          Report Type
         </span>
 
-        <svg
-          viewBox="0 0 260 85"
-          aria-hidden="true"
-          preserveAspectRatio="none"
-          className="h-[74px] w-full sm:h-[80px]"
-        >
-          {/* Horizontal Grid Lines */}
-
-          {[15, 35, 55, 75].map((y) => (
-            <line
-              key={y}
-              x1="0"
-              x2="260"
-              y1={y}
-              y2={y}
-              stroke="#C3A572"
-              strokeOpacity="0.2"
-              strokeDasharray="3 5"
-            />
-          ))}
-
-          {/* Vertical Grid Lines */}
-
-          {[25, 65, 105, 145, 185, 225].map((x) => (
-            <line
-              key={x}
-              x1={x}
-              x2={x}
-              y1="0"
-              y2="85"
-              stroke="#C3A572"
-              strokeOpacity="0.12"
-              strokeDasharray="3 5"
-            />
-          ))}
-
-          {/* Chart Fill */}
-
-          <path d={`${chart} L260 85 L0 85 Z`} fill="#DFBC80" opacity="0.28" />
-
-          {/* Chart Line */}
-
-          <path
-            d={chart}
-            fill="none"
-            stroke="#AC8040"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-
-        {/* Moving Light Reflection */}
-
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-linear-to-r from-transparent via-white/60 to-transparent transition-transform duration-1000 ease-in-out group-hover:translate-x-[350%] motion-reduce:transition-none"
-        />
+        <span className="font-sans text-[13px] font-bold text-[#FFF9EF]">
+          COA
+        </span>
       </div>
 
-      {/* ==========================================
-          REPORT INFORMATION
-      ========================================== */}
+      <div className="flex items-center justify-between gap-3 pt-3">
+        <span className="font-sans text-[13px] font-medium text-[#C8BCA9]">
+          Documentation
+        </span>
 
-      <div className="mt-4">
-        <div className="flex items-center justify-between gap-3 border-b border-[#E9DFCD] pb-3">
-          <span className="font-sans text-[13px] font-medium text-[#746B5E]">
-            Report Type
-          </span>
-
-          <span className="font-sans text-[13px] font-bold text-[#352B1D]">
-            COA
-          </span>
-        </div>
-
-        <div className="flex items-center justify-between gap-3 pt-3">
-          <span className="font-sans text-[13px] font-medium text-[#746B5E]">
-            Documentation
-          </span>
-
-          <span className="rounded-md border border-[#E9D4AC] bg-[#F5E8CF] px-2.5 py-1.5 font-sans text-[11px] leading-none font-bold whitespace-nowrap text-[#765323]">
-            Batch-specific
-          </span>
-        </div>
+        <span className="rounded-md border border-[#E5C58E]/20 bg-[#E5C58E]/10 px-2.5 py-1.5 font-sans text-[11px] leading-none font-bold whitespace-nowrap text-[#EAC993]">
+          Batch-specific
+        </span>
       </div>
+    </div>
 
-      {/* ==========================================
-          TESTING PARAMETERS
-      ========================================== */}
+    {/* ==========================================
+        TESTING PARAMETERS
+    ========================================== */}
 
-      <div className="mt-4 border-t border-[#E9DFCD] pt-3.5">
-        {/* Testing Heading */}
+    <div className="mt-4 border-t border-white/10 pt-3.5">
+      {/* Testing Heading */}
 
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5">
-            <FlaskConical
-              size={15}
-              strokeWidth={1.7}
-              aria-hidden="true"
-              className="text-[#A48250]"
-            />
-
-            <span className="font-sans text-[12px] font-bold text-[#49371F]">
-              Testing Parameters
-            </span>
-          </div>
-
-          <span className="font-heading text-[14px] font-extrabold tracking-[-0.035em] text-[#896531]">
-            7X
-          </span>
-        </div>
-
-        {/* Testing Labels */}
-
-        <div className="flex flex-wrap items-center gap-1.5">
-          {reportDetails.map((detail) => (
-            <span
-              key={detail}
-              className="inline-flex items-center justify-center rounded-full border border-[#E9DDC5] bg-white/85 px-2.5 py-1.5 font-sans text-[11px] leading-none font-semibold whitespace-nowrap text-[#675432] transition-colors duration-300 group-hover:border-[#E0C99F] group-hover:bg-[#FCF7EE]"
-            >
-              {detail}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* ==========================================
-          CARD FOOTER
-      ========================================== */}
-
-      <div className="mt-auto pt-4">
-        <Link
-          href="/coa"
-          className="group/coa flex items-center justify-between gap-3 border-t border-[#E9DFCD] pt-3.5 font-sans text-[13px] font-bold text-[#896531] transition-colors duration-300 hover:text-[#352B1D]"
-        >
-          View COA Library
-          <ArrowUpRight
-            size={16}
-            strokeWidth={1.8}
+      <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <FlaskConical
+            size={15}
+            strokeWidth={1.7}
             aria-hidden="true"
-            className="transition-transform duration-300 group-hover/coa:translate-x-0.5 group-hover/coa:-translate-y-0.5"
+            className="text-[#DDBB83]"
           />
-        </Link>
+
+          <span className="font-sans text-[12px] font-bold text-[#F5EBDD]">
+            Testing Parameters
+          </span>
+        </div>
+
+        <span className="bg-linear-to-r from-[#FFF0D2] via-[#EAC993] to-[#D4AB6A] bg-clip-text font-heading text-[16px] font-extrabold tracking-[-0.035em] text-transparent">
+          7X
+        </span>
       </div>
-    </article>
-  );
+
+      {/* Testing Labels */}
+
+      <div className="flex flex-wrap items-center gap-1.5">
+        {reportDetails.map((detail) => (
+          <span
+            key={detail}
+            className="inline-flex items-center justify-center rounded-full border border-[#E5C58E]/15 bg-[#E5C58E]/5 px-2.5 py-1.5 font-sans text-[11px] leading-none font-semibold whitespace-nowrap text-[#DDD0BA] transition-all duration-300 group-hover:border-[#E5C58E]/25 group-hover:bg-[#E5C58E]/10 group-hover:text-[#EAC993]"
+          >
+            {detail}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    {/* ==========================================
+        CARD FOOTER
+    ========================================== */}
+
+    <div className="mt-auto pt-4">
+      <Link
+        href="/coa"
+        className="group/coa flex items-center justify-between gap-3 border-t border-white/10 pt-3.5 font-sans text-[13px] font-bold text-[#EAC993] transition-colors duration-300 hover:text-[#FFF0D2]"
+      >
+        View COA Library
+        <ArrowUpRight
+          size={17}
+          strokeWidth={1.8}
+          aria-hidden="true"
+          className="transition-transform duration-300 group-hover/coa:translate-x-0.5 group-hover/coa:-translate-y-0.5"
+        />
+      </Link>
+    </div>
+  </article>
+);
 }
 
 /* ==========================================

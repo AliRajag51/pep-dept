@@ -4,10 +4,10 @@ import Marquee from "react-fast-marquee";
 import { BadgePercent } from "lucide-react";
 
 const offers = [
-  { quantity: "Buy 2", discount: "5%" },
-  { quantity: "Buy 3–4", discount: "10%" },
-  { quantity: "Buy 5–9", discount: "15%" },
-  { quantity: "Buy 10+", discount: "20%" },
+  { quantity: "1 Vial", discount: "Standard" },
+  { quantity: "3 Vials", discount: "1 Free" },
+  { quantity: "6 Vials", discount: "2 Free" },
+  { quantity: "9 Vials", discount: "3 Free" },
 ];
 
 function OfferContent() {
@@ -48,10 +48,6 @@ function OfferContent() {
           <div className="flex items-center gap-1">
             <span className="font-heading text-[16px] leading-none font-extrabold tracking-[-0.045em] text-[#39260f] transition-colors duration-300 group-hover:text-[#89602b]">
               {offer.discount}
-            </span>
-
-            <span className="mt-0.5 font-sans text-[11px] leading-none font-extrabold tracking-[0.03em] text-[#65471f]">
-              OFF
             </span>
           </div>
         </div>
@@ -100,4 +96,4 @@ export default function TopBar() {
       />
     </div>
   );
-}
+} 

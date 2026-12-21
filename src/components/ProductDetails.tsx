@@ -376,38 +376,64 @@ function ProductInformation({
   const [selectedBatch, setSelectedBatch] = useState(0);
 
   /* ==========================================
-     SAMPLE LABORATORY RECORDS
+     SAMPLE BATCH DATA
   ========================================== */
 
   const batches = [
     {
-      id: "2611251299",
-      name: "Tesamorelin",
+      id: "DEMO-1299",
+      name: product.name,
       date: "Nov 26, 2026",
       laboratory: "Freedom Diagnostics",
       purity: 99.95,
       netContent: "10.67 mg",
-      identity: "Tesamorelin",
+      identity: product.name,
       endotoxin: "Pass",
       microbial: "No DNA detected",
       heavyMetals: "Not detected",
       fentanyl: "Not detected",
-      pdf: "https://rivnresearch.com/wp-content/uploads/2026/11/CoA-2611251299.pdf",
       demo: true,
     },
     {
-      id: "Ts-10-453",
-      name: "Tesamorelin",
-      date: "Sep 4, 2026",
+      id: "DEMO-1279",
+      name: product.name,
+      date: "Nov 7, 2026",
       laboratory: "Freedom Diagnostics",
       purity: 99.89,
-      netContent: "13.15 mg",
-      identity: "Tesamorelin",
+      netContent: "10.15 mg",
+      identity: product.name,
       endotoxin: "Pass",
       microbial: "No DNA detected",
       heavyMetals: "Not detected",
-      fentanyl: null,
-      pdf: null,
+      fentanyl: "Not detected",
+      demo: true,
+    },
+    {
+      id: "DEMO-1145",
+      name: product.name,
+      date: "Oct 18, 2026",
+      laboratory: "Freedom Diagnostics",
+      purity: 99.92,
+      netContent: "10.32 mg",
+      identity: product.name,
+      endotoxin: "Pass",
+      microbial: "No DNA detected",
+      heavyMetals: "Not detected",
+      fentanyl: "Not detected",
+      demo: true,
+    },
+    {
+      id: "DEMO-1032",
+      name: product.name,
+      date: "Sep 4, 2026",
+      laboratory: "Freedom Diagnostics",
+      purity: 99.96,
+      netContent: "10.48 mg",
+      identity: product.name,
+      endotoxin: "Pass",
+      microbial: "No DNA detected",
+      heavyMetals: "Not detected",
+      fentanyl: "Not detected",
       demo: true,
     },
   ];
@@ -415,53 +441,55 @@ function ProductInformation({
   const batch = batches[selectedBatch];
 
   /* ==========================================
-     TEST RESULTS
+     ANALYTICAL PARAMETERS
   ========================================== */
 
-  const results = [
+  const getResults = (item: (typeof batches)[number]) => [
     {
       title: "Identity",
       method: "LC-MS",
-      value: batch.identity,
+      value: item.identity,
       status: "Confirmed",
     },
     {
       title: "Purity",
       method: "HPLC-UV",
-      value: `${batch.purity.toFixed(2)}%`,
+      value: `${item.purity.toFixed(2)}%`,
       status: "Reported",
     },
     {
       title: "Net Content",
       method: "",
-      value: batch.netContent,
+      value: item.netContent,
       status: "Reported",
     },
     {
       title: "Endotoxin",
       method: "",
-      value: batch.endotoxin,
+      value: item.endotoxin,
       status: "",
     },
     {
       title: "Microbial",
       method: "PCR",
-      value: batch.microbial,
+      value: item.microbial,
       status: "",
     },
     {
       title: "Heavy Metals",
       method: "",
-      value: batch.heavyMetals,
+      value: item.heavyMetals,
       status: "",
     },
     {
       title: "Fentanyl",
       method: "",
-      value: batch.fentanyl,
+      value: item.fentanyl,
       status: "",
     },
   ];
+
+  const results = getResults(batch);
 
   /* ==========================================
      PRODUCT SPECIFICATIONS
@@ -484,20 +512,48 @@ function ProductInformation({
      BATCH NAVIGATION
   ========================================== */
 
+  const batchSliderRef = useRef<HTMLDivElement>(null);
+  const dashboardRef = useRef<HTMLDivElement>(null);
+
+  const selectBatch = (index: number, review = false) => {
+    setSelectedBatch(index);
+
+    const slider = batchSliderRef.current;
+    const card = slider?.children[index];
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (slider && card instanceof HTMLElement) {
+      const sliderRect = slider.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+
+      slider.scrollTo({
+        left:
+          slider.scrollLeft +
+          cardRect.left -
+          sliderRect.left -
+          (slider.clientWidth - card.offsetWidth) / 2,
+        behavior: reducedMotion ? "instant" : "smooth",
+      });
+    }
+
+    if (review) {
+      dashboardRef.current?.scrollIntoView({
+        behavior: reducedMotion ? "instant" : "smooth",
+        block: "start",
+      });
+    }
+  };
+
   const previousBatch = () => {
-    setSelectedBatch(
-      (previous) => (previous - 1 + batches.length) % batches.length
-    );
+    selectBatch((selectedBatch - 1 + batches.length) % batches.length);
   };
 
   const nextBatch = () => {
-    setSelectedBatch((previous) => (previous + 1) % batches.length);
+    selectBatch((selectedBatch + 1) % batches.length);
   };
-
-  const radius = 78;
-  const circumference = 2 * Math.PI * radius;
-
-  const activeOffset = circumference - (batch.purity / 100) * circumference;
 
   const goldText =
     "bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text text-transparent!";
@@ -508,260 +564,240 @@ function ProductInformation({
       className="mt-12 w-full min-w-0 border-t border-[#EDE5D8] pt-10 sm:mt-16 sm:pt-14"
     >
       {/* ==========================================
-          VERIFICATION DASHBOARD
+          LABORATORY DASHBOARD
       ========================================== */}
 
       <div
-        data-aos="fade-up"
-        className="relative isolate overflow-hidden rounded-[26px] border border-[#EDE4D5] bg-linear-to-b from-[#FFFEFC] via-[#FCF8F1] to-[#FFFEFC] p-3 shadow-[0_8px_30px_rgba(112,80,30,0.045)] sm:rounded-[34px] sm:p-5 lg:p-7"
+        ref={dashboardRef}
+        className="scroll-mt-[calc(var(--header-offset,88px)+20px)]"
       >
-        {/* Subtle Background */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(158,122,65,0.11)_0.8px,transparent_0.8px)] [background-size:18px_18px] [mask-image:linear-gradient(to_bottom_left,black,transparent_50%)]"
-        />
-
-        <div className="grid min-w-0 gap-4 lg:grid-cols-[0.88fr_1.12fr] lg:gap-6">
+        <div className="grid min-w-0 items-stretch gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
           {/* ==========================================
-              DARK CERTIFICATE CARD
+              DARK CERTIFICATE SUMMARY
           ========================================== */}
 
-          <div className="relative isolate flex min-w-0 flex-col overflow-hidden rounded-[22px] bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] p-5 text-white shadow-[0_12px_28px_rgba(35,29,20,0.13)] sm:rounded-[26px] sm:p-7 lg:p-8">
-            {/* Ambient Gold Glow */}
+          <div
+            data-aos="fade-up"
+            className="relative isolate flex min-w-0 flex-col overflow-hidden rounded-[26px] bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] p-6 shadow-[0_10px_28px_rgba(35,29,20,0.12)] sm:rounded-[30px] sm:p-8 lg:p-9"
+          >
+            {/* Subtle Gold Light */}
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-28 -right-24 -z-10 size-[350px] rounded-full bg-[radial-gradient(circle,rgba(218,178,112,0.17)_0%,transparent_70%)]"
+              className="pointer-events-none absolute -top-36 -right-24 -z-10 size-[400px] rounded-full bg-[radial-gradient(circle,rgba(222,184,119,0.15)_0%,transparent_70%)]"
             />
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-32 -left-24 -z-10 size-[320px] rounded-full bg-[radial-gradient(circle,rgba(218,178,112,0.09)_0%,transparent_70%)]"
-            />
-
-            {/* Scientific Grid */}
+            {/* Scientific Dot Texture */}
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(255,255,255,0.11)_0.8px,transparent_0.8px)] [background-size:17px_17px] [mask-image:linear-gradient(to_bottom_left,black,transparent_65%)]"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(232,205,157,0.16)_0.8px,transparent_0.8px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_55%)]"
             />
 
             {/* Certificate Header */}
 
             <div className="flex items-center justify-between gap-3">
-              <div className="flex min-w-0 items-center gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-[#E5C58E]/20 bg-[#E5C58E]/10 text-[#E8C993]">
-                  <FileCheck2 size={23} strokeWidth={1.6} aria-hidden="true" />
+              <div className="flex items-center gap-2.5">
+                <FileCheck2
+                  size={19}
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                  className="shrink-0 text-[#E4C28B]"
+                />
+
+                <span className="font-sans text-[10px] font-bold tracking-[0.15em] text-[#DDC39A] uppercase sm:text-[11px]">
+                  Certificate of Analysis
                 </span>
-
-                <div className="min-w-0">
-                  <p className="font-heading text-[15px] leading-tight font-bold tracking-[-0.025em] text-[#FFF9EF] sm:text-[17px]">
-                    Certificate of Analysis
-                  </p>
-
-                  <p className="mt-1 font-sans text-[12px] font-medium text-[#C7BBA8]">
-                    {batch.laboratory}
-                  </p>
-                </div>
               </div>
 
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E6C794]/25 bg-[#E6C794]/10 px-3 py-1.5 font-sans text-[10px] font-bold tracking-[0.06em] text-[#EACD9E] uppercase">
+              <span className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#E5C58E]/20 bg-[#E5C58E]/10 px-3 py-1.5 font-sans text-[10px] leading-none font-bold tracking-[0.06em] text-[#EACD9E] uppercase">
                 {batch.demo ? "Sample" : "COA"}
               </span>
             </div>
 
+            {/* Product Name */}
+
+            <div className="mt-7 sm:mt-9">
+              <h3 className="font-heading text-[32px] leading-[1.12] font-extrabold tracking-[-0.055em] wrap-break-word text-[#FFF9EF] sm:text-[40px] lg:text-[44px]">
+                {product.name}
+              </h3>
+
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                  <ScanLine
+                    size={16}
+                    strokeWidth={1.7}
+                    className="text-[#D6B47C]"
+                  />
+                  Lot
+                  <span className="font-mono font-semibold text-[#F0E4D1]">
+                    {batch.id}
+                  </span>
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="size-1 rounded-full bg-[#A38B63]"
+                />
+
+                <span className="font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                  {batch.date}
+                </span>
+              </div>
+            </div>
+
             {/* ==========================================
-                CIRCULAR PURITY METER
+                PURITY DISPLAY
             ========================================== */}
 
-            <div className="relative my-6 flex flex-1 items-center justify-center sm:my-7">
-              <div className="relative flex size-[205px] items-center justify-center sm:size-[225px]">
-                {/* Outer Decorative Ring */}
-
-                <div className="absolute inset-0 rounded-full border border-[#E6C794]/10" />
-
-                <div className="absolute inset-[8px] rounded-full border border-dashed border-[#E6C794]/15" />
-
-                {/* Inner Glow */}
-
-                <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,rgba(225,190,132,0.09)_0%,transparent_75%)]" />
-
-                <svg
-                  viewBox="0 0 200 200"
-                  aria-hidden="true"
-                  className="absolute inset-0 size-full -rotate-90"
-                >
-                  {/* Background Track */}
-
-                  <circle
-                    cx="100"
-                    cy="100"
-                    r={radius}
-                    fill="none"
-                    stroke="rgba(255,255,255,0.09)"
-                    strokeWidth="5"
-                  />
-
-                  {/* Progress Track */}
-
-                  <circle
-                    cx="100"
-                    cy="100"
-                    r={radius}
-                    fill="none"
-                    stroke="#E5C28A"
-                    strokeWidth="5"
-                    strokeLinecap="round"
-                    strokeDasharray={circumference}
-                    strokeDashoffset={activeOffset}
-                    className="transition-[stroke-dashoffset] duration-1000 ease-out motion-reduce:transition-none"
-                  />
-
-                  {/* Scientific Meter Ticks */}
-
-                  {Array.from({ length: 60 }).map((_, index) => (
-                    <line
-                      key={index}
-                      x1="100"
-                      y1="10"
-                      x2="100"
-                      y2={index % 5 === 0 ? "16" : "13"}
-                      stroke={
-                        index % 5 === 0
-                          ? "rgba(230,199,148,0.7)"
-                          : "rgba(230,199,148,0.23)"
-                      }
-                      strokeWidth={index % 5 === 0 ? "1.4" : "0.8"}
-                      transform={`rotate(${index * 6} 100 100)`}
-                    />
-                  ))}
-                </svg>
-
-                {/* Meter Content */}
-
-                <div className="relative z-10 text-center">
-                  <FlaskConical
-                    size={21}
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                    className="mx-auto mb-2 text-[#D8B77F]"
-                  />
-
-                  <p
-                    aria-live="polite"
-                    className="bg-linear-to-br from-[#FFF1D5] via-[#EAC993] to-[#D4AB6A] bg-clip-text font-heading text-[36px] leading-none font-extrabold tracking-[-0.065em] text-transparent tabular-nums sm:text-[40px]"
-                  >
-                    {batch.purity.toFixed(2)}
-                    <span className="text-[22px]">%</span>
-                  </p>
-
-                  <p className="mt-2 font-sans text-[11px] font-semibold tracking-[0.12em] text-[#DDD0BA] uppercase">
+            <div className="my-7 sm:my-8">
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <p className="font-sans text-[13px] font-medium text-[#CBBDA7] sm:text-[14px]">
                     Reported Purity
                   </p>
 
-                  <p className="mt-1 font-sans text-[11px] text-[#B9AD9C]">
-                    HPLC-UV
+                  <p
+                    aria-live="polite"
+                    className="mt-1.5 bg-linear-to-r from-[#FFF0D2] via-[#EAC993] to-[#D4AB6A] bg-clip-text font-heading text-[52px] leading-none font-extrabold tracking-[-0.07em] text-transparent tabular-nums sm:text-[64px] lg:text-[68px]"
+                  >
+                    {batch.purity.toFixed(2)}
+                    <span className="ml-1 text-[32px] tracking-[-0.045em] sm:text-[40px]">
+                      %
+                    </span>
                   </p>
+                </div>
+
+                {/* Testing Method */}
+
+                <span className="mb-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E5C58E]/20 bg-[#E5C58E]/5 px-3 py-2 font-sans text-[11px] leading-none font-semibold text-[#E4C794] sm:text-[12px]">
+                  <FlaskConical
+                    size={14}
+                    strokeWidth={1.7}
+                    aria-hidden="true"
+                  />
+                  HPLC-UV
+                </span>
+              </div>
+
+              {/* Purity Progress Bar */}
+
+              <div
+                role="progressbar"
+                aria-label="Sample reported purity"
+                aria-valuenow={batch.purity}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                className="mt-5 h-[6px] w-full overflow-hidden rounded-full bg-white/10"
+              >
+                <div
+                  className="relative h-full overflow-hidden rounded-full bg-linear-to-r from-[#AE8348] via-[#DDB77C] to-[#F7DEB2] transition-[width] duration-1000 ease-out motion-reduce:transition-none"
+                  style={{ width: `${batch.purity}%` }}
+                >
+                  <span className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent" />
                 </div>
               </div>
             </div>
 
             {/* ==========================================
-                BATCH INFORMATION
+                CERTIFICATE INFORMATION
             ========================================== */}
 
-            <div className="mb-5 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-white/10 pt-5">
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-[#CBBDA7]">
-                  <ScanLine size={15} strokeWidth={1.7} />
+            <div className="mb-6 divide-y divide-white/10 border-y border-white/10">
+              {/* Laboratory */}
 
-                  <span className="font-sans text-[12px] font-medium">
-                    Lot Number
-                  </span>
-                </div>
+              <div className="flex items-center justify-between gap-4 py-4">
+                <span className="flex shrink-0 items-center gap-2 font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                  <Microscope
+                    size={17}
+                    strokeWidth={1.6}
+                    className="text-[#D4B47E]"
+                  />
+                  Laboratory
+                </span>
 
-                <p className="mt-1.5 font-mono text-[14px] font-semibold wrap-anywhere text-[#FFF9EF]">
-                  {batch.id}
-                </p>
+                <span className="text-right font-sans text-[13px] font-semibold text-[#FFF9EF] sm:text-[15px]">
+                  {batch.laboratory}
+                </span>
               </div>
 
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5 text-[#CBBDA7]">
-                  <CalendarDays size={15} strokeWidth={1.7} />
+              {/* Net Content */}
 
-                  <span className="font-sans text-[12px] font-medium">
-                    Test Date
-                  </span>
-                </div>
-
-                <p className="mt-1.5 font-sans text-[14px] font-semibold text-[#FFF9EF]">
-                  {batch.date}
-                </p>
-              </div>
-
-              <div className="min-w-0">
-                <p className="font-sans text-[12px] font-medium text-[#CBBDA7]">
-                  Compound
-                </p>
-
-                <p className="mt-1.5 font-heading text-[15px] font-bold tracking-[-0.02em] text-[#FFF9EF]">
-                  {batch.name}
-                </p>
-              </div>
-
-              <div className="min-w-0">
-                <p className="font-sans text-[12px] font-medium text-[#CBBDA7]">
+              <div className="flex items-center justify-between gap-4 py-4">
+                <span className="flex items-center gap-2 font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                  <Package
+                    size={17}
+                    strokeWidth={1.6}
+                    className="text-[#D4B47E]"
+                  />
                   Net Content
-                </p>
+                </span>
 
-                <p className="mt-1.5 font-heading text-[15px] font-bold text-[#FFF9EF] tabular-nums">
+                <span className="font-sans text-[14px] font-bold text-[#FFF9EF] tabular-nums sm:text-[15px]">
                   {batch.netContent}
-                </p>
+                </span>
+              </div>
+
+              {/* Test Date */}
+
+              <div className="flex items-center justify-between gap-4 py-4">
+                <span className="flex items-center gap-2 font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                  <CalendarDays
+                    size={17}
+                    strokeWidth={1.6}
+                    className="text-[#D4B47E]"
+                  />
+                  Completed
+                </span>
+
+                <span className="font-sans text-[14px] font-semibold text-[#FFF9EF] sm:text-[15px]">
+                  {batch.date}
+                </span>
               </div>
             </div>
 
-            {/* Certificate Button */}
+            {/* CTA */}
 
-            <Link
-              href="/coa"
-              className="btn-primary group h-[50px] w-full gap-2 text-[14px]"
-            >
-              Explore COA Library
-              <ArrowUpRight
-                size={17}
-                strokeWidth={1.8}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
+            <div className="mt-auto">
+              <Link
+                href="/coa"
+                className="btn-primary h-[52px]! w-full text-[15px]!"
+              >
+                Explore COA Library
+              </Link>
+            </div>
           </div>
 
           {/* ==========================================
-              ANALYTICAL RESULTS PANEL
+              ANALYTICAL RESULTS
           ========================================== */}
 
-          <div className="flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#EDE5D8] bg-white p-5 shadow-[0_3px_12px_rgba(112,80,30,0.025)] sm:rounded-[26px] sm:p-7 lg:p-8">
-            {/* Results Header */}
+          <div
+            data-aos="fade-up"
+            data-aos-delay="100"
+            className="flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#EDE4D4] bg-linear-to-br from-[#FFFEFC] via-[#FFFDF9] to-[#FCF8F0] p-5 shadow-[0_4px_18px_rgba(112,80,30,0.035)] sm:rounded-[30px] sm:p-7 lg:p-8"
+          >
+            {/* Header */}
 
-            <div className="flex items-center justify-between gap-3 border-b border-[#EEE6D9] pb-5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#EDE3D1] pb-5">
               <div className="min-w-0">
-                <p className="mb-1.5 font-sans text-[10px] font-bold tracking-[0.16em] text-[#99733D] uppercase sm:text-[11px]">
-                  Analytical Report
+                <p className="mb-1.5 font-sans text-[10px] font-bold tracking-[0.16em] text-[#987341] uppercase sm:text-[11px]">
+                  Sample Analytical Report
                 </p>
 
-                <h3 className="font-heading text-[23px] leading-tight font-extrabold tracking-[-0.045em] text-[#211D18] sm:text-[28px]">
-                  Batch Results
+                <h3 className="font-heading text-[24px] leading-tight font-extrabold tracking-[-0.045em] text-[#211D18] sm:text-[30px]">
+                  Batch <span className={goldText}>Results.</span>
                 </h3>
               </div>
 
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-[16px] border border-[#EDE0C8] bg-linear-to-br from-[#FFFDF9] to-[#F8EFDE] text-[#98713B] sm:size-14">
-                <Microscope size={26} strokeWidth={1.5} />
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-[16px] border border-[#EAD9B9] bg-[#FAF1E0] text-[#98713B] sm:size-14">
+                <Microscope size={26} strokeWidth={1.5} aria-hidden="true" />
               </span>
             </div>
 
-            {/* Test Results */}
+            {/* Results List */}
 
-            <div className="flex flex-1 flex-col divide-y divide-[#F0EAE0]">
+            <div className="flex flex-1 flex-col divide-y divide-[#EEE6D8]">
               {results.map(({ title, method, value, status }, index) => (
                 <div
                   key={title}
@@ -770,56 +806,52 @@ function ProductInformation({
                   {/* Parameter */}
 
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="hidden size-8 shrink-0 items-center justify-center rounded-[10px] border border-[#EFE5D4] bg-[#FCF9F3] font-mono text-[11px] font-semibold text-[#987341] transition-all duration-300 group-hover/test:border-[#E3C99F] group-hover/test:bg-[#F8EEDB] sm:flex">
+                    <span className="hidden size-8 shrink-0 items-center justify-center rounded-[10px] border border-[#ECE0C9] bg-[#FBF5E9] font-mono text-[11px] font-semibold text-[#987341] transition-all duration-300 group-hover/test:border-[#DCC194] group-hover/test:bg-[#F4E5C9] sm:flex">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
-                    <div>
-                      <p className="font-heading text-[14px] leading-snug font-bold tracking-[-0.025em] text-[#30291F] sm:text-[15px]">
+                    <div className="min-w-0">
+                      <p className="font-heading text-[14px] leading-tight font-bold tracking-[-0.025em] text-[#30291F] sm:text-[15px]">
                         {title}
                       </p>
 
                       {method && (
-                        <p className="mt-0.5 font-sans text-[11px] font-medium text-[#81735E] sm:text-[12px]">
+                        <p className="mt-1 font-sans text-[11px] font-medium text-[#81735E] sm:text-[12px]">
                           {method}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  {/* Result */}
+                  {/* Reported Value */}
 
                   <div className="flex max-w-[60%] flex-wrap items-center justify-end gap-2 text-right sm:gap-3">
                     {status ? (
                       <>
-                        <span className="font-sans text-[13px] font-bold wrap-break-word text-[#29251F] tabular-nums sm:text-[15px]">
+                        <span className="font-sans text-[13px] font-bold wrap-anywhere text-[#29251F] tabular-nums sm:text-[15px]">
                           {value}
                         </span>
 
                         <span
                           className={`hidden items-center justify-center rounded-full border px-2.5 py-1.5 font-sans text-[10px] leading-none font-bold sm:inline-flex ${
                             status === "Confirmed"
-                              ? "border-[#E5D1AB] bg-[#FBF2E3] text-[#795528]"
-                              : "border-[#EDE6DA] bg-[#FAF8F4] text-[#6B5A40]"
+                              ? "border-[#E5D1AB] bg-[#F8EBD4] text-[#795528]"
+                              : "border-[#EDE6DA] bg-[#F8F5EF] text-[#6B5A40]"
                           }`}
                         >
                           {status}
                         </span>
                       </>
-                    ) : value ? (
-                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EAD9BA] bg-[#FCF6EA] px-2.5 py-1.5 font-sans text-[11px] leading-tight font-bold text-[#785528] transition-colors duration-300 group-hover/test:bg-[#F6E8CC] sm:px-3 sm:text-[12px]">
+                    ) : (
+                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EAD9BA] bg-[#FAF2E3] px-2.5 py-1.5 font-sans text-[11px] leading-tight font-bold text-[#785528] transition-colors duration-300 group-hover/test:bg-[#F5E6CA] sm:px-3 sm:text-[12px]">
                         <Check
                           size={13}
-                          strokeWidth={2}
+                          strokeWidth={2.2}
                           aria-hidden="true"
                           className="shrink-0"
                         />
 
                         {value}
-                      </span>
-                    ) : (
-                      <span className="font-sans text-[12px] font-medium text-[#81735E]">
-                        Not reported
                       </span>
                     )}
                   </div>
@@ -827,9 +859,9 @@ function ProductInformation({
               ))}
             </div>
 
-            {/* Documentation Notice */}
+            {/* Notice */}
 
-            <div className="mt-3 flex items-start gap-2.5 rounded-[16px] border border-[#EFE6D6] bg-[#FCFAF6] p-3.5 sm:p-4">
+            <div className="mt-3 flex items-start gap-2.5 rounded-[16px] border border-[#EDE1CA] bg-[#FBF5E9] p-3.5 sm:p-4">
               <FileCheck2
                 size={18}
                 strokeWidth={1.7}
@@ -838,415 +870,301 @@ function ProductInformation({
               />
 
               <p className="font-sans text-[12px] leading-[1.7] font-medium text-[#746B5E] sm:text-[13px]">
-                Refer to the original certificate for assay methods,
-                specifications and reporting limits.
+                Sample results for demonstration only. Refer to the original
+                certificate for assay methods, specifications and reporting
+                limits.
               </p>
             </div>
-          </div>
-        </div>
-
-        {/* ==========================================
-            BATCH HISTORY
-        ========================================== */}
-
-        <div className="mt-7 border-t border-[#E9DFCE] px-1 pt-6 sm:mt-9 sm:px-2 sm:pt-8">
-          {/* Batch Header */}
-
-          <div className="mb-5 flex items-center justify-between gap-3 sm:mb-6">
-            <div className="min-w-0">
-              <h3 className="font-heading text-[21px] leading-tight font-extrabold tracking-[-0.045em] text-[#211D18] sm:text-[27px]">
-                Batch <span className={goldText}>History.</span>
-              </h3>
-
-              <p className="mt-1.5 font-sans text-[13px] leading-relaxed font-medium text-[#746B5E] sm:text-[15px]">
-                Select a lot to review its results.
-              </p>
-            </div>
-
-            {/* Navigation */}
-
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={previousBatch}
-                aria-label="Previous batch"
-                className="flex size-10 items-center justify-center rounded-full border border-[#E7DCC8] bg-white text-[#6C5027] shadow-sm transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F9F0DE] active:scale-95 sm:size-11"
-              >
-                <ArrowLeft size={18} strokeWidth={1.8} />
-              </button>
-
-              <button
-                type="button"
-                onClick={nextBatch}
-                aria-label="Next batch"
-                className="flex size-10 items-center justify-center rounded-full border border-[#E7DCC8] bg-white text-[#6C5027] shadow-sm transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F9F0DE] active:scale-95 sm:size-11"
-              >
-                <ArrowRight size={18} strokeWidth={1.8} />
-              </button>
-            </div>
-          </div>
-
-          {/* Batch Cards */}
-
-          <div className="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2 lg:gap-5">
-            {batches.map((item, index) => {
-              const selected = selectedBatch === index;
-
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setSelectedBatch(index)}
-                  className={`group/batch relative isolate min-w-0 overflow-hidden rounded-[20px] border p-4 text-left transition-all duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250] sm:rounded-[24px] sm:p-5 lg:p-6 ${
-                    selected
-                      ? "border-[#D2AC70] bg-linear-to-br from-white via-[#FFFCF6] to-[#F9EFDC] shadow-[0_6px_18px_rgba(137,100,42,0.08)]"
-                      : "border-[#EDE5D8] bg-white hover:border-[#DCC297] hover:shadow-[0_6px_18px_rgba(137,100,42,0.07)]"
-                  }`}
-                >
-                  {/* Selected Accent */}
-
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-y-5 left-0 w-[3px] rounded-r-full bg-linear-to-b from-[#EAD1A7] to-[#B58A4D] transition-all duration-500 ${
-                      selected
-                        ? "scale-y-100 opacity-100"
-                        : "scale-y-0 opacity-0"
-                    }`}
-                  />
-
-                  {/* Card Header */}
-
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h4 className="font-heading text-[18px] leading-tight font-extrabold tracking-[-0.04em] text-[#29251F] sm:text-[21px]">
-                        {item.name}
-                      </h4>
-
-                      <p className="mt-1.5 font-sans text-[12px] font-medium text-[#746B5E] sm:text-[13px]">
-                        Lot{" "}
-                        <span className="font-mono font-semibold text-[#5D4A2D]">
-                          {item.id}
-                        </span>
-                      </p>
-                    </div>
-
-                    <span
-                      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-sans text-[11px] leading-none font-bold transition-all duration-300 ${
-                        selected
-                          ? "border-[#E2C493] bg-[#F4E3C4] text-[#654619]"
-                          : "border-[#EDE5D8] bg-[#FCFAF6] text-[#80735F]"
-                      }`}
-                    >
-                      {selected && <Check size={13} strokeWidth={2.2} />}
-
-                      {selected ? "Selected" : "Review"}
-                    </span>
-                  </div>
-
-                  {/* Batch Metrics */}
-
-                  <div className="mt-5 grid grid-cols-2 divide-x divide-[#EDE3D1]">
-                    <div className="pr-3">
-                      <p className="font-sans text-[12px] font-medium text-[#746B5E]">
-                        Reported Purity
-                      </p>
-
-                      <p className="mt-1 bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text font-heading text-[27px] leading-tight font-extrabold tracking-[-0.055em] text-transparent tabular-nums sm:text-[32px]">
-                        {item.purity.toFixed(2)}%
-                      </p>
-                    </div>
-
-                    <div className="pl-5">
-                      <p className="font-sans text-[12px] font-medium text-[#746B5E]">
-                        Net Content
-                      </p>
-
-                      <p className="mt-1 font-heading text-[24px] leading-tight font-extrabold tracking-[-0.045em] text-[#29251F] tabular-nums sm:text-[29px]">
-                        {item.netContent}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Purity Bar */}
-
-                  <div className="mt-4 h-[4px] overflow-hidden rounded-full bg-[#EFE8DC]">
-                    <div
-                      className="h-full rounded-full bg-linear-to-r from-[#AD8449] via-[#D1AD73] to-[#E4C591] transition-all duration-700"
-                      style={{ width: `${item.purity}%` }}
-                    />
-                  </div>
-
-                  {/* Batch Footer */}
-
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 font-sans text-[12px] font-semibold text-[#65563D] sm:text-[13px]">
-                      <Microscope
-                        size={15}
-                        strokeWidth={1.7}
-                        className="text-[#A48250]"
-                      />
-
-                      {item.laboratory}
-                    </span>
-
-                    <span className="font-sans text-[12px] font-medium text-[#746B5E]">
-                      {item.date}
-                    </span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Batch Footer */}
-
-          <div className="mt-5 flex flex-col items-start justify-between gap-3 pb-2 sm:mt-6 sm:flex-row sm:items-center">
-            <p className="max-w-xl font-sans text-[12px] leading-relaxed font-medium text-[#746B5E] sm:text-[13px]">
-              Sample RIVN Tesamorelin records for demonstration only. These
-              results do not certify this Pep Dept. product.
-            </p>
-
-            <Link
-              href="/coa"
-              className="group/library inline-flex shrink-0 items-center gap-2 font-sans text-[14px] font-bold text-[#896531] transition-colors duration-300 hover:text-[#49371F]"
-            >
-              Explore COA Library
-              <ArrowUpRight
-                size={17}
-                strokeWidth={1.8}
-                className="transition-transform duration-300 group-hover/library:translate-x-0.5 group-hover/library:-translate-y-0.5"
-              />
-            </Link>
           </div>
         </div>
       </div>
 
       {/* ==========================================
-          COMPOUND INFORMATION
+          BATCH HISTORY
       ========================================== */}
 
-      <div className="mt-12">
-        <header className="mb-6 sm:mb-8">
-          <h2
-            data-aos="fade-up"
-            className="section-heading tracking-[-0.055em] text-[#211D18]!"
-          >
-            Compound <span className={goldText}>Information.</span>
-          </h2>
+      <div className="relative isolate mt-10 min-w-0 overflow-hidden rounded-[26px] border border-[#EDE4D4] bg-linear-to-b from-[#FFFDF9] via-[#FBF6EC] to-[#FFFDF9] px-4 py-6 sm:mt-12 sm:rounded-[32px] sm:p-7 lg:p-8">
+        {/* Background Texture */}
 
-          <p
-            data-aos="fade-up"
-            data-aos-delay="80"
-            className="mt-3 font-sans text-[14px] leading-relaxed font-medium text-[#746B5E] sm:text-[16px]"
-          >
-            Product specifications, documentation and research use.
-          </p>
-        </header>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(158,122,65,0.13)_0.8px,transparent_0.8px)] [background-size:17px_17px] [mask-image:linear-gradient(to_bottom_left,black,transparent_45%)]"
+        />
 
-        <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[1.35fr_0.65fr] lg:gap-7">
-          {/* ==========================================
-              PRODUCT INFORMATION CARD
-          ========================================== */}
+        {/* ==========================================
+            HISTORY HEADER
+        ========================================== */}
 
-          <div
-            data-aos="fade-up"
-            className="min-w-0 overflow-hidden rounded-[24px] border border-[#EDE5D8] bg-white shadow-[0_4px_18px_rgba(112,80,30,0.035)] sm:rounded-[28px]"
-          >
-            {/* Product Header */}
+        <div className="mb-6 flex items-center justify-between gap-3 sm:mb-8">
+          <div className="min-w-0">
+            <h3 className="font-heading text-[24px] leading-tight font-extrabold tracking-[-0.05em] text-[#211D18] sm:text-[32px] lg:text-[36px]">
+              Batch <span className={goldText}>History.</span>
+            </h3>
 
-            <div className="flex items-center gap-4 border-b border-[#F0E9DE] bg-linear-to-r from-[#FFFCF7] via-white to-[#FCF8EF] px-5 py-5 sm:px-7 sm:py-6">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-[16px] border border-[#EADAB9] bg-white text-[#98713B] shadow-[0_3px_8px_rgba(137,100,42,0.05)] sm:size-14">
-                <FlaskConical size={26} strokeWidth={1.5} />
-              </span>
+            <p className="mt-2 font-sans text-[13px] leading-relaxed font-medium text-[#746B5E] sm:text-[15px]">
+              Select a sample batch to explore its results.
+            </p>
+          </div>
 
-              <div className="min-w-0">
-                <p className="font-sans text-[10px] font-bold tracking-[0.15em] text-[#98713B] uppercase sm:text-[11px]">
-                  Product Overview
-                </p>
+          {/* Slider Navigation */}
 
-                <h3 className="mt-1 font-heading text-[22px] leading-tight font-extrabold tracking-[-0.045em] wrap-break-word text-[#211D18] sm:text-[26px]">
-                  {product.name}
-                </h3>
-              </div>
-            </div>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <button
+              type="button"
+              onClick={previousBatch}
+              aria-label="Previous batch"
+              className="group/previous flex size-10 items-center justify-center rounded-full border border-[#E5D7BD] bg-[#FFFDF8] text-[#76572B] shadow-[0_2px_6px_rgba(137,100,42,0.04)] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F7EBD3] active:scale-95 sm:size-12"
+            >
+              <ArrowLeft
+                size={19}
+                strokeWidth={1.8}
+                className="transition-transform duration-300 group-hover/previous:-translate-x-0.5"
+              />
+            </button>
 
-            {/* Product Description */}
+            <button
+              type="button"
+              onClick={nextBatch}
+              aria-label="Next batch"
+              className="group/next flex size-10 items-center justify-center rounded-full border border-[#E5D7BD] bg-[#FFFDF8] text-[#76572B] shadow-[0_2px_6px_rgba(137,100,42,0.04)] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F7EBD3] active:scale-95 sm:size-12"
+            >
+              <ArrowRight
+                size={19}
+                strokeWidth={1.8}
+                className="transition-transform duration-300 group-hover/next:translate-x-0.5"
+              />
+            </button>
+          </div>
+        </div>
 
-            {product.description && (
-              <div className="px-5 pt-5 sm:px-7 sm:pt-6">
-                <p className="font-sans text-[14px] leading-[1.85] font-medium whitespace-pre-line text-[#675E51] sm:text-[15px]">
-                  {product.description}
-                </p>
-              </div>
-            )}
+        {/* ==========================================
+            DETAILED BATCH CARDS
+        ========================================== */}
 
-            {/* Molecular Specifications */}
+        <div
+          ref={batchSliderRef}
+          className="flex w-full min-w-0 snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overscroll-x-contain pt-1 pb-4 [scrollbar-width:none] sm:gap-5 [&::-webkit-scrollbar]:hidden"
+        >
+          {batches.map((item, index) => {
+            const selected = selectedBatch === index;
+            const batchResults = getResults(item);
 
-            {recordRows.length > 0 && (
-              <div className="px-5 py-6 sm:px-7 sm:py-7">
-                <h4 className="mb-4 font-heading text-[17px] font-bold tracking-[-0.03em] text-[#29251F] sm:text-[19px]">
-                  Molecular Specifications
-                </h4>
+            return (
+              <article
+                key={item.id}
+                className={`group/batch relative isolate flex w-[88%] min-w-0 shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] p-5 transition-all duration-500 ease-out sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)] ${
+                  selected
+                    ? "border-[#DDB77C] shadow-[0_8px_24px_rgba(137,100,42,0.20)]"
+                    : "border-[#E5C58E]/15 shadow-[0_4px_14px_rgba(35,29,20,0.08)] hover:border-[#D4AF74]/50 hover:shadow-[0_10px_24px_rgba(35,29,20,0.15)]"
+                }`}
+              >
+                {/* Ambient Gold Glow */}
 
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {recordRows.map((row) => (
-                    <div
-                      key={row.label}
-                      className="group/spec min-w-0 rounded-[16px] border border-[#EFE7D9] bg-[#FFFDFA] p-4 transition-all duration-300 hover:border-[#DDC8A5] hover:bg-[#FCF7EE]"
-                    >
-                      <p className="font-sans text-[11px] font-bold tracking-[0.08em] text-[#8B7450] uppercase">
-                        {row.label}
-                      </p>
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute -top-28 -right-24 -z-10 size-[300px] rounded-full bg-[radial-gradient(circle,rgba(218,178,112,0.20)_0%,transparent_70%)] transition-all duration-700 ease-out group-hover/batch:scale-110 ${
+                    selected ? "opacity-100" : "opacity-40"
+                  }`}
+                />
 
-                      <p className="mt-2 font-heading text-[15px] leading-snug font-bold tracking-[-0.025em] wrap-anywhere text-[#29251F] sm:text-[17px]">
-                        {row.value || "Not available"}
-                      </p>
-                    </div>
-                  ))}
+                {/* Subtle Scientific Texture */}
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(232,205,157,0.12)_0.7px,transparent_0.7px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_55%)]"
+                />
+
+                {/* Selected Top Accent */}
+
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-6 top-0 h-[3px] origin-center rounded-b-full bg-linear-to-r from-[#B58A4D] via-[#F6DFB5] to-[#B58A4D] transition-transform duration-500 ${
+                    selected ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+
+                {/* ==========================================
+        PRODUCT HEADER
+    ========================================== */}
+
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="min-w-0 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#FFF9EF] transition-colors duration-300 group-hover/batch:text-[#EAC993] sm:text-[18px]">
+                    {product.name}
+                  </h4>
+
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1.5 font-sans text-[10px] leading-none font-bold transition-all duration-300 ${
+                      selected
+                        ? "border-[#E5C58E]/40 bg-[#E5C58E]/15 text-[#F0D5A7]"
+                        : "border-white/10 bg-white/5 text-[#C8BCA9]"
+                    }`}
+                  >
+                    {selected && (
+                      <Check size={11} strokeWidth={2.4} aria-hidden="true" />
+                    )}
+
+                    {selected ? "Selected" : "Sample"}
+                  </span>
                 </div>
-              </div>
-            )}
 
-            {/* Storage & Handling */}
+                {/* Lot and Date */}
 
-            {storageRows.length > 0 && (
-              <details className="group/storage border-t border-[#F0E9DE]">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-5 transition-colors duration-300 hover:bg-[#FFFCF7] sm:px-7 [&::-webkit-details-marker]:hidden">
-                  <span className="flex items-center gap-3">
-                    <Package
-                      size={21}
-                      strokeWidth={1.6}
-                      className="shrink-0 text-[#A48250]"
-                    />
-
-                    <span className="font-heading text-[16px] font-bold tracking-[-0.03em] text-[#29251F] sm:text-[18px]">
-                      Storage &amp; Handling
+                <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-[12px] font-medium text-[#C8BCA9]">
+                  <span>
+                    Lot{" "}
+                    <span className="font-mono font-semibold text-[#E5C58E]">
+                      {item.id}
                     </span>
                   </span>
 
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#EDE3D0] bg-[#FCF8F0] text-[#896531] transition-transform duration-500 group-open/storage:rotate-180">
-                    <ChevronDown size={17} strokeWidth={1.7} />
-                  </span>
-                </summary>
+                  <span className="text-[#A58A60]">·</span>
 
-                <div className="px-5 pb-5 sm:px-7 sm:pb-6">
-                  <div className="divide-y divide-[#F0E9DE] rounded-[16px] border border-[#EFE6D6] bg-[#FFFDFA] px-4">
-                    {storageRows.map((row) => (
-                      <div
-                        key={row.label}
-                        className="flex items-center justify-between gap-4 py-3.5"
-                      >
-                        <span className="font-sans text-[13px] font-medium text-[#746B5E] sm:text-[14px]">
-                          {row.label}
-                        </span>
+                  <span>{item.date}</span>
+                </p>
 
-                        <span className="max-w-[60%] text-right font-sans text-[13px] font-bold wrap-anywhere text-[#352B1D] sm:text-[14px]">
-                          {row.value || "Not available"}
-                        </span>
-                      </div>
-                    ))}
+                {/* ==========================================
+        PURITY
+    ========================================== */}
+
+                <div className="mt-5">
+                  <p className="bg-linear-to-r from-[#FFF0D2] via-[#EAC993] to-[#D4AB6A] bg-clip-text font-heading text-[36px] leading-none font-extrabold tracking-[-0.06em] text-transparent tabular-nums sm:text-[40px]">
+                    {item.purity.toFixed(2)}
+                    <span className="ml-0.5 text-[25px]">%</span>
+                  </p>
+
+                  <p className="mt-2 font-sans text-[12px] font-medium text-[#C8BCA9]">
+                    Sample purity
+                  </p>
+
+                  {/* Purity Progress */}
+
+                  <div className="mt-3 h-[4px] w-full overflow-hidden rounded-full bg-white/10">
+                    <div
+                      className="relative h-full overflow-hidden rounded-full bg-linear-to-r from-[#AE8348] via-[#DDB77C] to-[#F7DEB2] transition-[width] duration-700 ease-out"
+                      style={{ width: `${item.purity}%` }}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-linear-to-r from-transparent via-white/50 to-transparent transition-transform duration-1000 ease-in-out group-hover/batch:translate-x-[350%] motion-reduce:hidden"
+                      />
+                    </div>
                   </div>
                 </div>
-              </details>
-            )}
-          </div>
 
-          {/* ==========================================
-              RIGHT SIDEBAR
-          ========================================== */}
+                {/* ==========================================
+        ALL SEVEN TEST RESULTS
+    ========================================== */}
 
-          <aside className="min-w-0 space-y-5">
-            {/* Research Use */}
+                <dl className="mt-4 flex-1 divide-y divide-white/10">
+                  {batchResults.map(({ title, method, value }, resultIndex) => (
+                    <div
+                      key={title}
+                      className="group/result flex items-center justify-between gap-2 py-3"
+                    >
+                      <dt className="min-w-0 font-sans text-[12px] leading-snug font-medium text-[#C8BCA9] transition-colors duration-300 group-hover/result:text-[#F0E4D1]">
+                        {title}
 
-            <div
-              data-aos="fade-up"
-              data-aos-delay="100"
-              className="relative isolate overflow-hidden rounded-[24px] bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] p-6 shadow-[0_8px_24px_rgba(35,29,20,0.09)] sm:rounded-[28px] sm:p-7"
+                        {method && (
+                          <span className="ml-1 text-[10px] text-[#B3A58F]">
+                            ({method})
+                          </span>
+                        )}
+                      </dt>
+
+                      <dd
+                        className={`max-w-[55%] text-right font-sans text-[12px] leading-snug font-bold wrap-anywhere tabular-nums sm:text-[13px] ${
+                          resultIndex >= 3 ? "text-[#E5C58E]" : "text-[#FFF9EF]"
+                        }`}
+                      >
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
+
+                  {/* Laboratory */}
+
+                  <div className="flex items-center justify-between gap-2 border-b border-white/10 py-3">
+                    <dt className="font-sans text-[12px] font-medium text-[#C8BCA9]">
+                      Laboratory
+                    </dt>
+
+                    <dd className="max-w-[62%] text-right font-sans text-[12px] leading-snug font-bold text-[#FFF9EF] sm:text-[13px]">
+                      {item.laboratory}
+                    </dd>
+                  </div>
+                </dl>
+
+                {/* ==========================================
+        REVIEW BATCH
+    ========================================== */}
+
+                <button
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => selectBatch(index, true)}
+                  className="group/review mt-4 inline-flex w-fit items-center gap-1.5 rounded-sm font-sans text-[13px] font-bold text-[#E5C58E] transition-colors duration-300 hover:text-[#FFF0D2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5C58E]"
+                >
+                  <span className="relative">
+                    Review this batch
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-0 -bottom-0.5 left-0 h-px origin-left bg-[#D4AF74]/60 transition-transform duration-500 group-hover/review:scale-x-75"
+                    />
+                  </span>
+
+                  <ArrowUpRight
+                    size={15}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover/review:translate-x-0.5 group-hover/review:-translate-y-0.5"
+                  />
+                </button>
+
+                {/* Certificate Library */}
+
+                <Link
+                  href="/coa"
+                  className="btn-primary mt-5 h-11! w-full text-[13px]!"
+                >
+                  View COA Library
+                </Link>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* ==========================================
+            BATCH INDICATORS
+        ========================================== */}
+
+        <div className="mt-3 flex items-center justify-center gap-2">
+          {batches.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => selectBatch(index)}
+              aria-label={`Select batch ${index + 1}`}
+              aria-pressed={selectedBatch === index}
+              className="flex h-7 items-center justify-center"
             >
-              {/* Decorative Rings */}
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-20 -right-20 -z-10 size-64 rounded-full border border-[#E5C58E]/10"
+              <span
+                className={`block h-1.5 rounded-full transition-all duration-500 ease-out ${
+                  selectedBatch === index
+                    ? "w-8 bg-[#B68C4F]"
+                    : "w-1.5 bg-[#DFD1B9] hover:bg-[#C6A36A]"
+                }`}
               />
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-12 -right-12 -z-10 size-48 rounded-full border border-[#E5C58E]/10"
-              />
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-16 -right-16 -z-10 size-64 rounded-full bg-[radial-gradient(circle,rgba(218,178,112,0.13)_0%,transparent_70%)]"
-              />
-
-              <span className="mb-5 flex size-12 items-center justify-center rounded-[16px] border border-[#E5C58E]/20 bg-[#E5C58E]/10 text-[#E8C993]">
-                <ShieldCheck size={25} strokeWidth={1.6} />
-              </span>
-
-              <h3 className="font-heading text-[23px] leading-tight font-extrabold tracking-[-0.045em] text-white sm:text-[26px]">
-                Research Use <span className="text-[#E5C58E]">Only.</span>
-              </h3>
-
-              <p className="mt-3 font-sans text-[14px] leading-[1.8] font-medium text-[#D5CCBD] sm:text-[15px]">
-                Supplied exclusively for laboratory and in-vitro research
-                activities.
-              </p>
-
-              <div className="my-5 h-px bg-linear-to-r from-[#E5C58E]/30 to-transparent" />
-
-              <p className="font-sans text-[13px] leading-[1.8] text-[#C8BFAF] sm:text-[14px]">
-                Not intended for human consumption, veterinary use, clinical
-                administration, diagnostic or therapeutic purposes.
-              </p>
-            </div>
-
-            {/* Documentation */}
-
-            <div
-              data-aos="fade-up"
-              data-aos-delay="150"
-              className="rounded-[24px] border border-[#EDE3D1] bg-linear-to-br from-white via-[#FFFDF9] to-[#FBF5E9] p-6 sm:rounded-[28px] sm:p-7"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-[#EADAB9] bg-white text-[#98713B]">
-                  <BadgeCheck size={23} strokeWidth={1.6} />
-                </span>
-
-                <h3 className="font-heading text-[18px] font-extrabold tracking-[-0.035em] text-[#29251F] sm:text-[20px]">
-                  Documentation
-                </h3>
-              </div>
-
-              <p className="mt-4 font-sans text-[14px] leading-[1.75] font-medium text-[#746B5E]">
-                Access available certificates and analytical documentation for{" "}
-                {product.name}.
-              </p>
-
-              <Link
-                href={product.coa || "/coa"}
-                target={product.coa ? "_blank" : undefined}
-                rel={product.coa ? "noopener noreferrer" : undefined}
-                className="group/coa mt-5 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#E2C99E] bg-linear-to-br from-[#F4E4C8] to-[#EED6AD] px-5 font-sans text-[14px] font-bold text-[#493216] transition-all duration-500 hover:border-[#C6A36A] hover:shadow-[0_5px_14px_rgba(137,100,42,0.12)] active:scale-[0.98]"
-              >
-                <FileCheck2 size={17} strokeWidth={1.8} />
-
-                {product.coa ? "View Certificate" : "Explore COA Library"}
-
-                <ArrowUpRight
-                  size={17}
-                  strokeWidth={1.8}
-                  className="transition-transform duration-300 group-hover/coa:translate-x-0.5 group-hover/coa:-translate-y-0.5"
-                />
-              </Link>
-            </div>
-          </aside>
+            </button>
+          ))}
         </div>
       </div>
     </section>
   );
 }
+
+/* ==========================================
+   PRODUCT BENEFITS
+========================================== */
 
 interface ProductBenefitsProps {
   lot?: string;
