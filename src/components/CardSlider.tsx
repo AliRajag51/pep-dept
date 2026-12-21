@@ -214,56 +214,80 @@ export default function CardSlider({
 
   if (!sortedProducts.length) return null;
 
-  return (
-    <section
-      id="research-favorites"
-      aria-labelledby="research-favorites-title"
-      className="relative isolate overflow-hidden  pb-12 md:pb-14"
-    >
-      {/* Section Header */}
+return (
+  <section
+    id="research-favorites"
+    aria-labelledby="research-favorites-title"
+    className="relative isolate overflow-hidden bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] py-12 md:py-14"
+  >
+    {/* Section Header */}
 
-      <header className="mx-auto mb-5 max-w-3xl px-5 text-center sm:mb-7">
-        <h2
-          id="research-favorites-title"
-          data-aos="fade-up"
-          className="section-heading tracking-[-0.055em] text-text"
-        >
-          Discover{" "}
-          <span className="bg-linear-to-r from-[#896531] via-[#ae8952] to-[#896531] bg-clip-text text-transparent">
-            More.
-          </span>
-        </h2>
-
-        <p
-          data-aos="fade-up"
-          data-aos-delay="100"
-          className="mx-auto mt-3 max-w-[520px] font-sans text-md leading-relaxed tracking-[-0.015em] text-[#746b5e] md:text-xl"
-        >
-          Explore more from the Pep Dept. collection.
-        </p>
-      </header>
-
-      {/* Continuous Product Marquee */}
-
-      <div
+    <header className="mx-auto mb-5 max-w-3xl px-5 text-center sm:mb-7">
+      <h2
+        id="research-favorites-title"
         data-aos="fade-up"
-        data-aos-delay="150"
-        className="relative mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 lg:px-8"
+        className="section-heading tracking-[-0.055em] text-[#FFF9EF]!"
       >
-        <div
-          onFocusCapture={() => setIsFocused(true)}
-          onBlurCapture={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
-              setIsFocused(false);
-            }
-          }}
-          className="flex w-full flex-col gap-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] motion-reduce:hidden lg:[mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
-        >
-          {/* First Row — Left */}
+        Discover{" "}
+        <span className="bg-linear-to-r from-[#EAD1A7] via-[#F5DFB8] to-[#D4AB6A] bg-clip-text text-transparent!">
+          More.
+        </span>
+      </h2>
 
+      <p
+        data-aos="fade-up"
+        data-aos-delay="100"
+        className="mx-auto mt-3 max-w-[520px] font-sans text-[15px] leading-relaxed font-medium tracking-[-0.015em] text-[#D5C9B7] sm:text-[17px]"
+      >
+        Explore more from the Pep Dept. collection.
+      </p>
+    </header>
+
+    {/* Continuous Product Marquee */}
+
+    <div
+      data-aos="fade-up"
+      data-aos-delay="150"
+      className="relative mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 lg:px-8"
+    >
+      <div
+        onFocusCapture={() => setIsFocused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setIsFocused(false);
+          }
+        }}
+        className="flex w-full flex-col gap-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] motion-reduce:hidden lg:[mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+      >
+        {/* First Row — Left */}
+
+        <Marquee
+          speed={38}
+          direction="left"
+          pauseOnHover
+          pauseOnClick
+          play={!isFocused}
+          gradient={false}
+          autoFill
+        >
+          {sortedProducts
+            .filter((_, index) => index % 2 === 0)
+            .map((product) => (
+              <div
+                key={product.id ?? product.slug}
+                className="mx-2 py-2 sm:mx-2.5 sm:py-2.5 lg:mx-3"
+              >
+                <ShowcaseCard product={product} />
+              </div>
+            ))}
+        </Marquee>
+
+        {/* Second Row — Right */}
+
+        {sortedProducts.length > 1 && (
           <Marquee
             speed={38}
-            direction="left"
+            direction="right"
             pauseOnHover
             pauseOnClick
             play={!isFocused}
@@ -271,7 +295,7 @@ export default function CardSlider({
             autoFill
           >
             {sortedProducts
-              .filter((_, index) => index % 2 === 0)
+              .filter((_, index) => index % 2 !== 0)
               .map((product) => (
                 <div
                   key={product.id ?? product.slug}
@@ -281,59 +305,32 @@ export default function CardSlider({
                 </div>
               ))}
           </Marquee>
-
-          {/* Second Row — Right */}
-
-          {sortedProducts.length > 1 && (
-            <Marquee
-              speed={38}
-              direction="right"
-              pauseOnHover
-              pauseOnClick
-              play={!isFocused}
-              gradient={false}
-              autoFill
-            >
-              {sortedProducts
-                .filter((_, index) => index % 2 !== 0)
-                .map((product) => (
-                  <div
-                    key={product.id ?? product.slug}
-                    className="mx-2 py-2 sm:mx-2.5 sm:py-2.5 lg:mx-3"
-                  >
-                    <ShowcaseCard product={product} />
-                  </div>
-                ))}
-            </Marquee>
-          )}
-        </div>
-
-        {/* Reduced Motion — Manual Scrolling */}
-
-        <div className="hidden snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-5 motion-reduce:flex">
-          {sortedProducts.map((product) => (
-            <div
-              key={product.id ?? product.slug}
-              className="shrink-0 snap-start"
-            >
-              <ShowcaseCard product={product} />
-            </div>
-          ))}
-        </div>
+        )}
       </div>
 
-      {/* Explore Collection */}
+      {/* Reduced Motion — Manual Scrolling */}
 
-      <div
-        data-aos="fade-up"
-        data-aos-delay="200"
-        className="mt-5 flex justify-center sm:mt-7"
-      >
-        <Link href="/shop" className="btn-primary">
-          Explore All Products
-          <ArrowUpRight size={20} strokeWidth={2} />
-        </Link>
+      <div className="hidden snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-5 motion-reduce:flex">
+        {sortedProducts.map((product) => (
+          <div key={product.id ?? product.slug} className="shrink-0 snap-start">
+            <ShowcaseCard product={product} />
+          </div>
+        ))}
       </div>
-    </section>
-  );
+    </div>
+
+    {/* Explore Collection */}
+
+    <div
+      data-aos="fade-up"
+      data-aos-delay="200"
+      className="mt-5 flex justify-center sm:mt-7"
+    >
+      <Link href="/shop" className="btn-primary">
+        Explore All Products
+        <ArrowUpRight size={20} strokeWidth={2} />
+      </Link>
+    </div>
+  </section>
+);
 }

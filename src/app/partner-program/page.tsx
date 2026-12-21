@@ -2,104 +2,143 @@
 
 import { useState } from "react";
 import Link from "next/link";
-
 import {
   ArrowUpRight,
   BarChart3,
+  CalendarDays,
   Check,
+  ChevronDown,
+  ClipboardList,
   FileCheck2,
-  Gift,
+  FlaskConical,
   Handshake,
   Link2,
+  PackageCheck,
+  RefreshCw,
   ShieldCheck,
   TrendingUp,
+  Wallet,
 } from "lucide-react";
 
-const tiers = [
+const rates = [
   {
-    name: "Associate",
+    name: "First order",
+    rate: 20,
+    description:
+      "Earn on the first qualifying order each new researcher places through your link.",
+  },
+  {
+    name: "Recurring",
     rate: 10,
-    minimum: 0,
-    range: "Under $2,500 / month",
-    perks: [
-      "Personal referral link",
-      "Approved brand assets",
-      "Available COA access",
-    ],
+    description:
+      "Earn on qualifying reorders while the customer’s referral stays active.",
+  },
+];
+
+const steps = [
+  {
+    icon: ClipboardList,
+    title: "Apply",
+    text: "Tell Pep Dept. about your work and the researchers you reach.",
   },
   {
-    name: "Partner",
-    rate: 12.5,
-    minimum: 2500,
-    range: "$2,500–$9,999 / month",
-    perks: [
-      "All Associate benefits",
-      "Audience discount code*",
-      "Priority partner support",
-    ],
+    icon: Link2,
+    title: "Refer",
+    text: "Share your approved link with qualified researchers and laboratories.",
   },
   {
-    name: "Senior",
-    rate: 15,
-    minimum: 10000,
-    range: "$10,000–$49,999 / month",
-    perks: [
-      "All Partner benefits",
-      "Dedicated account contact",
-      "Early product updates",
-    ],
+    icon: BarChart3,
+    title: "Earn commission",
+    text: "Eligible orders credited to your link earn the applicable rate.",
   },
   {
-    name: "Laboratory",
-    rate: 18,
-    minimum: 50000,
-    range: "$50,000+ / month",
-    perks: [
-      "All Senior benefits",
-      "Co-branded materials*",
-      "Custom volume discussions",
-    ],
+    icon: Wallet,
+    title: "Get paid",
+    text: "Approved commissions follow the payout schedule in your agreement.",
+  },
+];
+
+const reasons = [
+  {
+    icon: FlaskConical,
+    title: "Research-focused products",
+    text: "Give labs a clear starting point with product specifications and research-use information.",
+  },
+  {
+    icon: Link2,
+    title: "One link to share",
+    text: "Use your approved referral link when introducing colleagues or laboratories to Pep Dept.",
+  },
+  {
+    icon: BarChart3,
+    title: "Referral tracking",
+    text: "Once your dashboard is connected, you can review which orders were credited to you.",
   },
 ];
 
 const benefits = [
   {
-    icon: BarChart3,
-    title: "Referral Insights",
-    description:
-      "Monitor qualifying referrals, sales, and estimated partner earnings.",
-  },
-  {
-    icon: Link2,
-    title: "Your Own Link",
-    description:
-      "Share a dedicated referral link with your research community.",
-  },
-  {
     icon: FileCheck2,
-    title: "COA Access",
-    description:
-      "Explore available analytical reports and batch-specific research documentation.",
-  },
-  {
-    icon: Gift,
-    title: "Creative Resources",
-    description:
-      "Access approved brand imagery and useful partner marketing materials.",
-  },
-  {
-    icon: Handshake,
-    title: "Partner Assistance",
-    description:
-      "Get guidance on partnership requirements and program-related questions.",
+    title: "Batch documentation",
+    text: "Researchers can match vial lots to available Certificates of Analysis.",
   },
   {
     icon: ShieldCheck,
-    title: "Responsible Growth",
-    description:
-      "Build partnerships aligned with appropriate laboratory research-use guidelines.",
+    title: "Research standards",
+    text: "Product information explains intended use and available analytical methods.",
+  },
+  {
+    icon: PackageCheck,
+    title: "Reliable fulfillment",
+    text: "Careful packaging helps protect research materials during transit.",
+  },
+  {
+    icon: CalendarDays,
+    title: "30-day referral window",
+    text: "Eligible purchases can be attributed to your link for 30 days, subject to final terms.",
+  },
+  {
+    icon: RefreshCw,
+    title: "Recurring commission",
+    text: "Qualifying reorders can keep earning commission while the referral is active.",
+  },
+  {
+    icon: Handshake,
+    title: "Simple application",
+    text: "Start your application by contacting our team with a brief introduction.",
   },
 ];
+
+const questions = [
+  {
+    q: "What are research compounds?",
+    a: "Our research peptides are short chains of amino acids supplied for laboratory, analytical and in vitro research only. They are not intended for human or veterinary use.",
+  },
+  {
+    q: "How should the compounds be stored?",
+    a: "Storage requirements vary by compound and formulation. Follow the label and product documentation. If instructions are missing, contact us with the product name and lot number.",
+  },
+  {
+    q: "How long does shipping take?",
+    a: "Delivery time depends on the shipping option selected at checkout. Check the shipping policy for processing times and your tracking link for the carrier’s latest estimate.",
+    href: "/legal/shipping-policy",
+    link: "Shipping policy",
+  },
+  {
+    q: "What is your refund and return policy?",
+    a: "Sales are generally final and returns are not accepted, except where required by law. For damaged or incorrect items, contact us within 48 hours of delivery with your order number. Include photos of any damage. We’ll review your replacement request.",
+    href: "/contact",
+    link: "Contact support",
+  },
+  {
+    q: "Who is responsible for how the compounds are used?",
+    a: "Purchasers and their laboratories are responsible for appropriate handling, storage and use, and for following applicable laws and institutional protocols. Partners must describe products accurately and share them only for research purposes.",
+  },
+];
+
+function estimate(sales: number, rate: number) {
+  return Math.round(sales * rate) / 100;
+}
 
 const formatCurrency = (value: number) =>
   new Intl.NumberFormat("en-US", {
@@ -362,21 +401,21 @@ function EarningsMeter({
 interface EarningsCalculatorProps {
   referralSales: number;
   setReferralSales: (value: number) => void;
-  activeTier: (typeof tiers)[number];
+  activeRate: (typeof rates)[number];
 }
 
 function EarningsCalculator({
   referralSales,
   setReferralSales,
-  activeTier,
+  activeRate,
 }: EarningsCalculatorProps) {
-  const commission = (referralSales * activeTier.rate) / 100;
+  const commission = estimate(referralSales, activeRate.rate);
 
   const percentage = (referralSales / 50000) * 100;
 
   return (
     <section
-      id="earnings"
+      id="partner-estimator"
       aria-labelledby="earnings-heading"
       data-aos="fade-up"
       data-aos-delay="150"
@@ -436,7 +475,7 @@ function EarningsCalculator({
               htmlFor="referral-sales"
               className="font-sans text-[13px] font-semibold text-[#514638] sm:text-[15px]"
             >
-              Monthly Referral Sales
+              Monthly {activeRate.name.toLowerCase()} sales
             </label>
 
             <span className="font-heading text-[20px] font-bold tracking-[-0.04em] text-[#896531] tabular-nums sm:text-[24px]">
@@ -483,19 +522,19 @@ function EarningsCalculator({
             </dt>
 
             <dd className="mt-1.5 font-heading text-[25px] leading-tight font-extrabold tracking-[-0.045em] text-[#896531] sm:text-[30px]">
-              {activeTier.rate}%
+              {activeRate.rate}%
             </dd>
           </div>
 
-          {/* Partner Level */}
+          {/* Order Type */}
 
           <div className="flex flex-col justify-center px-3 text-center sm:px-5">
             <dt className="font-sans text-[11px] font-medium text-[#746B5E] sm:text-[13px]">
-              Partner Level
+              Order Type
             </dt>
 
             <dd className="mt-1.5 font-heading text-[19px] leading-tight font-bold tracking-[-0.04em] text-[#211D18] sm:text-[24px]">
-              {activeTier.name}
+              {activeRate.name}
             </dd>
           </div>
         </dl>
@@ -518,7 +557,7 @@ function EarningsCalculator({
 function PartnerHero({
   referralSales,
   setReferralSales,
-  activeTier,
+  activeRate,
 }: EarningsCalculatorProps) {
   return (
     <header className="relative isolate overflow-hidden border-b border-[#E9DFCE] bg-[#FCF9F3] px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-12 sm:px-6 lg:px-8 lg:pb-16">
@@ -577,8 +616,8 @@ function PartnerHero({
               href="#commission-tiers"
               className="group inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-[#DCC9A8] bg-white/70 px-2 font-sans text-[13px] font-semibold whitespace-nowrap text-[#49371F] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F5E9D5] sm:h-[52px] sm:flex-none sm:px-6 sm:text-[14px]"
             >
-              <span className="sm:hidden">Commission Tiers</span>
-              <span className="hidden sm:inline">View Commission Tiers</span>
+              <span className="sm:hidden">Commission Rates</span>
+              <span className="hidden sm:inline">View Commission Rates</span>
 
               <ArrowUpRight
                 size={17}
@@ -592,8 +631,8 @@ function PartnerHero({
 
           <dl className="mx-auto mt-9 grid max-w-[500px] grid-cols-3 divide-x divide-[#DFCEB0] border-t border-[#E5D8C1] pt-7 lg:mx-0">
             {[
-              ["18%", "Top example rate"],
-              ["04", "Partner levels"],
+              ["20%", "First order"],
+              ["10%", "Recurring"],
               ["01", "Referral link"],
             ].map(([value, label]) => (
               <div
@@ -617,299 +656,324 @@ function PartnerHero({
         <EarningsCalculator
           referralSales={referralSales}
           setReferralSales={setReferralSales}
-          activeTier={activeTier}
+          activeRate={activeRate}
         />
       </div>
     </header>
   );
 }
 
-/* ==========================================
-   COMMISSION CARD
-========================================== */
+const gold =
+  "bg-linear-to-r from-[#805C2C] via-[#A17A40] to-[#805C2C] bg-clip-text text-transparent!";
+const dark = "bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)]";
+const frame = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
+const textLink =
+  "inline-flex items-center gap-1 font-bold text-[#795528] underline decoration-[#D9BE8D] underline-offset-4 transition-colors hover:text-[#352B1D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#896531]";
 
-function CommissionCard({
-  tier,
-  index,
-  active,
+function Heading({
+  label,
+  title,
+  highlight,
 }: {
-  tier: (typeof tiers)[number];
-  index: number;
-  active: boolean;
+  label: string;
+  title: string;
+  highlight: string;
 }) {
   return (
-    <article
-      data-aos="fade-up"
-      data-aos-delay={index * 80}
-      className={`group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-[26px] border p-5 transition-all duration-500 sm:p-6 ${
-        active
-          ? "border-[#C6A36A] bg-linear-to-br from-[#FFFDF9] via-[#FBF3E5] to-[#F1DFC0] shadow-[0_12px_35px_rgba(137,101,49,0.12)]"
-          : "border-[#E9DFCE] bg-white shadow-[0_4px_15px_rgba(112,80,30,0.035)] hover:border-[#D6BE94] hover:shadow-[0_10px_25px_rgba(112,80,30,0.08)]"
-      }`}
-    >
-      {/* Active Highlight */}
-
-      <div
-        aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-[4px] bg-linear-to-r from-[#EAD1A7] via-[#C6A36A] to-[#896531] transition-opacity duration-500 ${
-          active ? "opacity-100" : "opacity-0"
-        }`}
-      />
-
-      {/* Subtle Texture */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 -z-10 h-40 w-40 bg-[radial-gradient(rgba(153,115,58,0.20)_0.8px,transparent_0.8px)] [background-size:13px_13px] [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_75%)]"
-      />
-
-      {/* Tier Heading */}
-
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="font-heading text-[22px] leading-tight font-bold tracking-[-0.04em] text-[#211D18]">
-          {tier.name}
-        </h3>
-
-        {/* Tier Indicator */}
-
-        <div
-          aria-label={`Level ${index + 1} of ${tiers.length}`}
-          className="flex h-6 items-end gap-1"
-        >
-          {tiers.map((level, levelIndex) => (
-            <span
-              key={level.name}
-              className={`w-1.5 rounded-full transition-colors duration-300 ${
-                levelIndex <= index ? "bg-[#B99051]" : "bg-[#E9DFCE]"
-              }`}
-              style={{
-                height: `${8 + levelIndex * 5}px`,
-              }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Commission Rate */}
-
-      <div className="mt-6">
-        <p className="font-heading text-[52px] leading-none font-extrabold tracking-[-0.065em] text-[#211D18]">
-          {tier.rate}
-
-          <span className="ml-1 text-[30px] font-bold text-[#A48250]">%</span>
-        </p>
-
-        <p className="mt-2 font-sans text-[13px] font-medium text-[#746B5E]">
-          Illustrative commission rate
-        </p>
-      </div>
-
-      {/* Monthly Requirements */}
-
-      <div className="my-5 border-y border-[#E5D8C1] py-4">
-        <p className="font-sans text-[11px] font-semibold tracking-[0.05em] text-[#81735E] uppercase">
-          Monthly Qualifying Sales
-        </p>
-
-        <p className="mt-1.5 font-sans text-[14px] font-bold text-[#352B1D]">
-          {tier.range}
-        </p>
-      </div>
-
-      {/* Benefits */}
-
-      <ul className="flex-1 space-y-3">
-        {tier.perks.map((perk) => (
-          <li
-            key={perk}
-            className="flex items-start gap-2.5 font-sans text-[14px] leading-relaxed font-medium text-[#625747]"
-          >
-            <span className="mt-0.5 flex size-[19px] shrink-0 items-center justify-center rounded-full bg-[#F0DFC0] text-[#765323]">
-              <Check size={12} strokeWidth={2.4} aria-hidden="true" />
-            </span>
-
-            {perk}
-          </li>
-        ))}
-      </ul>
-
-      {/* CTA */}
-
-      <Link
-        href="/contact"
-        className={
-          active
-            ? "btn-primary mt-7 h-12 w-full px-3! text-[14px]"
-            : "mt-7 inline-flex h-12 w-full items-center justify-center rounded-full border border-[#DCC9A8] bg-[#FAF7F0] px-3 font-sans text-[14px] font-bold text-[#49371F] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F0DFC0]"
-        }
-      >
-        Become a Partner
-      </Link>
-    </article>
+    <div className="max-w-2xl">
+      <p className="mb-2 flex items-center gap-2 font-sans text-xs font-bold tracking-[0.14em] text-[#805C2C] uppercase">
+        <span aria-hidden="true" className="h-px w-7 bg-[#C29B62]" />
+        {label}
+      </p>
+      <h2 className="font-heading text-[clamp(1.875rem,3.5vw,3rem)] leading-[1.12] font-extrabold tracking-[-0.05em] text-[#211D18]">
+        {title} <span className={gold}>{highlight}</span>
+      </h2>
+    </div>
   );
 }
-
-/* ==========================================
-   COMMISSION TIERS
-========================================== */
-
-function CommissionTiers({
-  activeTier,
-}: {
-  activeTier: (typeof tiers)[number];
-}) {
-  return (
-    <section
-      id="commission-tiers"
-      aria-labelledby="commission-heading"
-      className="scroll-mt-[calc(var(--header-offset,88px)+24px)] px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
-    >
-      <div className="mx-auto max-w-7xl">
-        {/* Heading */}
-
-        <header data-aos="fade-up" className="text-center">
-          <h2
-            id="commission-heading"
-            className="section-heading text-[#211D18]"
-          >
-            Your Reach.{" "}
-            <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
-              Your Rewards.
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-xl font-sans text-[15px] leading-relaxed font-medium text-[#746B5E] sm:text-[17px]">
-            Four illustrative partner levels, with benefits that grow alongside
-            qualifying referrals.
-          </p>
-        </header>
-
-        {/* Commission Cards */}
-
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
-          {tiers.map((tier, index) => (
-            <CommissionCard
-              key={tier.name}
-              tier={tier}
-              index={index}
-              active={activeTier.name === tier.name}
-            />
-          ))}
-        </div>
-
-        {/* Program Disclaimer */}
-
-        <div className="mx-auto mt-7 flex max-w-4xl items-start justify-center gap-2.5">
-          <ShieldCheck
-            size={18}
-            strokeWidth={1.7}
-            className="mt-0.5 shrink-0 text-[#A48250]"
-          />
-
-          <p className="font-sans text-[12px] leading-[1.75] font-medium text-[#746B5E] sm:text-[13px]">
-            Rates and benefits are illustrative. Final eligibility, commission
-            terms, discount codes and partner resources are subject to the
-            approved partner agreement.
-          </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ==========================================
-   PARTNER BENEFITS
-========================================== */
-
-function PartnerBenefits() {
-  return (
-    <section
-      aria-labelledby="benefits-heading"
-      className="px-4 pb-12 sm:px-6 lg:px-8 lg:pb-16"
-    >
-      <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[30px] border border-[#E7DCC8] bg-linear-to-br from-[#FCF9F3] via-[#FAF5EB] to-[#F3E6CF] px-5 py-9 sm:px-8 sm:py-12 lg:px-12">
-        {/* Ambient Highlight */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 -right-40 -z-10 size-[550px] rounded-full bg-[radial-gradient(circle,rgba(217,183,127,0.25)_0%,transparent_70%)]"
-        />
-
-        {/* Section Header */}
-
-        <header data-aos="fade-up" className="text-center">
-          <h2 id="benefits-heading" className="section-heading text-[#211D18]">
-            More Than{" "}
-            <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
-              a Referral.
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-3 max-w-lg font-sans text-[15px] leading-relaxed font-medium text-[#746B5E] sm:text-[17px]">
-            Resources and support for responsible research partnerships.
-          </p>
-        </header>
-
-        {/* Benefits Grid */}
-
-        <div className="mt-9 grid grid-cols-1 gap-px overflow-hidden rounded-[22px] border border-[#E5D8C1] bg-[#E5D8C1] sm:grid-cols-2 lg:grid-cols-3">
-          {benefits.map(({ icon: Icon, title, description }, index) => (
-            <article
-              key={title}
-              data-aos="fade-up"
-              data-aos-delay={(index % 3) * 80}
-              className="group relative flex min-w-0 flex-col bg-[#FCF9F3] p-6 transition-colors duration-300 hover:bg-[#FFFDF9] sm:p-7 lg:p-8"
-            >
-              {/* Icon */}
-
-              <Icon
-                size={31}
-                strokeWidth={1.5}
-                aria-hidden="true"
-                className="text-[#A48250] transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transform-none"
-              />
-
-              {/* Title */}
-
-              <h3 className="mt-5 font-heading text-[20px] leading-tight font-bold tracking-[-0.04em] text-[#211D18] sm:text-[22px]">
-                {title}
-              </h3>
-
-              {/* Description */}
-
-              <p className="mt-2 max-w-sm font-sans text-[14px] leading-[1.8] font-medium text-[#746B5E] sm:text-[15px]">
-                {description}
-              </p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ==========================================
-   PARTNER PROGRAM PAGE
-========================================== */
 
 export default function PartnerProgramPage() {
-  const [referralSales, setReferralSales] = useState(5000);
-
-  const activeTier =
-    [...tiers].reverse().find((tier) => referralSales >= tier.minimum) ||
-    tiers[0];
+  const [referralSales, setReferralSales] = useState(4500);
+  const [rateIndex, setRateIndex] = useState(1);
+  const activeRate = rates[rateIndex] ?? rates[1];
+  const earnings = estimate(referralSales, activeRate.rate);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white">
+    <main className="min-h-screen overflow-hidden bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white font-sans text-[#29251F]">
       <PartnerHero
         referralSales={referralSales}
         setReferralSales={setReferralSales}
-        activeTier={activeTier}
+        activeRate={activeRate}
       />
 
-      <CommissionTiers activeTier={activeTier} />
+      {/* Commission structure */}
+      <section
+        id="commission-tiers"
+        aria-label="Commission structure"
+        className="scroll-mt-[calc(var(--header-offset,88px)+12px)] bg-[#FFFDF9] py-10 sm:py-14"
+      >
+        <div className={frame}>
+          <div className="grid items-end gap-3 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
+            <Heading
+              label="Commission structure"
+              title="Two rates."
+              highlight="One referral."
+            />
+            <p className="max-w-xl text-[15px] leading-relaxed text-[#655C50] sm:text-base">
+              Select an order type to see what it pays. These rates are
+              illustrative. We’ll confirm your final terms at approval.
+            </p>
+          </div>
 
-      <PartnerBenefits />
+          <div
+            role="group"
+            aria-label="Choose an order type"
+            className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-5"
+          >
+            {rates.map((option, index) => {
+              const selected = index === rateIndex;
+              return (
+                <button
+                  key={option.name}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => setRateIndex(index)}
+                  className={`group relative flex min-w-0 flex-col rounded-[22px] border p-5 text-left transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#896531] sm:rounded-[26px] sm:p-7 ${selected ? "border-[#C6A36A] bg-[#FBF2E1] shadow-[0_5px_18px_rgba(137,100,42,0.08)]" : "border-[#E9DFCE] bg-white hover:border-[#D4B47E] hover:bg-[#FFFBF3]"}`}
+                >
+                  <span className="flex w-full items-center justify-between gap-2">
+                    <span className="font-heading text-xl font-bold tracking-[-0.035em] sm:text-2xl">
+                      {option.name}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`grid size-6 place-items-center rounded-full border ${selected ? dark + " border-transparent text-[#F5DFB8]" : "border-[#D8C7A7] bg-[#FFFDF9]"}`}
+                    >
+                      {selected && <Check size={15} strokeWidth={2.4} />}
+                    </span>
+                  </span>
+                  <span className="mt-4 flex w-full items-center gap-4 sm:gap-6">
+                    <span
+                      className={`shrink-0 font-heading text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-extrabold tracking-[-0.07em] tabular-nums ${gold}`}
+                    >
+                      {option.rate}%
+                    </span>
+                    <span className="max-w-sm border-l border-[#E1CFAD] pl-4 text-[15px] leading-relaxed text-[#605644] sm:pl-6 sm:text-base">
+                      {option.description}
+                    </span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div
+            className={`${dark} mt-4 flex flex-col gap-4 rounded-[20px] px-5 py-4 text-[#FFF9EF] sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-5`}
+          >
+            <p
+              aria-live="polite"
+              aria-atomic="true"
+              className="text-[15px] leading-relaxed text-[#F0E7D9] sm:text-base"
+            >
+              At{" "}
+              <strong className="text-[#FFF9EF]">
+                {formatCurrency(referralSales)}
+              </strong>{" "}
+              in monthly {rateIndex === 0 ? "first orders" : "recurring orders"}
+              , you could earn{" "}
+              <strong className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-[#F0D19D] tabular-nums">
+                {formatCurrency(earnings)}
+              </strong>{" "}
+              a month.
+            </p>
+            <a
+              href="#partner-estimator"
+              className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-[#E5C58E]/30 bg-[#E5C58E]/10 px-4 text-sm font-bold text-[#F5DFB8] transition-colors hover:bg-[#E5C58E]/20"
+            >
+              Adjust in the estimator
+              <ArrowUpRight
+                size={17}
+                aria-hidden="true"
+                className="transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+              />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section
+        aria-label="How it works"
+        className="border-y border-[#EEE5D6] bg-linear-to-b from-[#FCF8F0] to-[#FFFDF9] py-10 sm:py-14"
+      >
+        <div className={frame}>
+          <Heading
+            label="How it works"
+            title="Four steps."
+            highlight="No guesswork."
+          />
+          <ol className="mt-7 grid gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-4">
+            {steps.map(({ title, text, icon: Icon }, index) => (
+              <li
+                key={title}
+                className="group grid grid-cols-[44px_1fr] gap-4 sm:block"
+              >
+                <div className="flex items-start gap-3 sm:mb-4 sm:items-center">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-[15px] border border-[#E6D5B5] bg-[#F8ECD6] text-[#765221] transition-transform duration-300 motion-safe:group-hover:-translate-y-1">
+                    <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-px flex-1 bg-[#E4D4B8] sm:block"
+                  />
+                </div>
+                <div>
+                  <h3 className="font-heading text-xl font-bold tracking-[-0.035em]">
+                    {title}
+                  </h3>
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#655C50]">
+                    {text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Partner overview */}
+      <section
+        aria-label="Why partner with Pep Dept."
+        className="py-10 sm:py-14"
+      >
+        <div
+          className={`${frame} grid items-center gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14`}
+        >
+          <div>
+            <Heading
+              label="Why partner with Pep Dept."
+              title="Research compounds."
+              highlight="Documentation to match."
+            />
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#655C50]">
+              When a colleague asks about a compound, you can point them to its
+              specifications and the report for their lot.
+            </p>
+            <Link
+              href="/coa"
+              className={`${dark} mt-5 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-bold text-[#F5DFB8] transition-shadow hover:shadow-lg`}
+            >
+              Explore COA Library <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="divide-y divide-[#EAE0CF] rounded-[24px] border border-[#EAE0CF] bg-[#FCF9F3] px-5 sm:px-7">
+            {reasons.map(({ title, text, icon: Icon }) => (
+              <li key={title} className="flex items-start gap-4 py-5">
+                <Icon
+                  className="mt-1 shrink-0 text-[#896531]"
+                  size={23}
+                  strokeWidth={1.65}
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="font-heading text-lg font-bold tracking-[-0.035em]">
+                    {title}
+                  </h3>
+                  <p className="mt-1 text-[15px] leading-relaxed text-[#655C50]">
+                    {text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Program benefits */}
+      <section
+        aria-label="Program benefits"
+        className="bg-linear-to-b from-[#FFFDF9] via-[#FAF4E8] to-[#FFFDF9] py-10 sm:py-14"
+      >
+        <div className={frame}>
+          <Heading
+            label="Program benefits"
+            title="Why researchers"
+            highlight="recommend Pep Dept."
+          />
+          <ul className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            {benefits.map(({ title, text, icon: Icon }) => (
+              <li
+                key={title}
+                className="group flex gap-3.5 rounded-[20px] border border-[#EDE2D0] bg-[#FFFEFB] p-5 transition-colors duration-300 hover:border-[#D7B986] sm:p-6"
+              >
+                <span className="grid size-10 shrink-0 place-items-center rounded-[13px] border border-[#EADABE] bg-[#FBF3E4] text-[#805C2C] transition-colors duration-300 group-hover:bg-[#F5E5C8]">
+                  <Icon size={21} strokeWidth={1.65} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="font-heading text-lg leading-tight font-bold tracking-[-0.035em]">
+                    {title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-[#655C50]">
+                    {text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Questions */}
+      <section
+        aria-label="Partner questions"
+        className="bg-[#FFFDF9] pt-8 pb-12 sm:pt-12 sm:pb-16"
+      >
+        <div
+          className={`${frame} grid items-start gap-7 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14`}
+        >
+          <div>
+            <Heading label="Questions" title="Before you" highlight="apply." />
+            <p className="mt-4 max-w-sm text-[15px] leading-7 text-[#655C50] sm:text-base">
+              Something else?{" "}
+              <Link href="/contact" className={textLink}>
+                Contact the team
+              </Link>{" "}
+              or read the{" "}
+              <Link href="/privacy-policy" className={textLink}>
+                affiliate terms
+              </Link>
+              .
+            </p>
+            <Link href="/contact" className="btn-primary mt-6">
+              Become a Partner
+            </Link>
+          </div>
+          <div className="divide-y divide-[#E9DFCE] border-y border-[#E9DFCE]">
+            {questions.map(({ q, a, href, link }) => (
+              <details key={q} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-heading text-[16px] font-bold tracking-[-0.025em] transition-colors hover:text-[#805C2C] focus-visible:outline-2 focus-visible:outline-[#A48250] sm:py-5 sm:text-lg [&::-webkit-details-marker]:hidden">
+                  {q}
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-[#E9D9BB] bg-[#FAF2E3] text-[#805C2C] transition-colors group-open:border-[#29251F] group-open:bg-[#29251F] group-open:text-[#F5DFB8]">
+                    <ChevronDown
+                      aria-hidden="true"
+                      size={17}
+                      className="transition-transform duration-300 group-open:rotate-180 motion-reduce:transition-none"
+                    />
+                  </span>
+                </summary>
+                <div className="pb-5 text-[15px] leading-7 text-[#625747] sm:pr-12 sm:text-base">
+                  <p>{a}</p>
+                  {href && (
+                    <Link href={href} className={`${textLink} mt-2`}>
+                      {link}
+                      <ArrowUpRight size={15} aria-hidden="true" />
+                    </Link>
+                  )}
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* Custom Premium Range Slider */}
 

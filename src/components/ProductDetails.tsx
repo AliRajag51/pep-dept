@@ -949,187 +949,160 @@ function ProductInformation({
             const selected = selectedBatch === index;
             const batchResults = getResults(item);
 
-            return (
-              <article
-                key={item.id}
-                className={`group/batch relative isolate flex w-[88%] min-w-0 shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] p-5 transition-all duration-500 ease-out sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)] ${
-                  selected
-                    ? "border-[#DDB77C] shadow-[0_8px_24px_rgba(137,100,42,0.20)]"
-                    : "border-[#E5C58E]/15 shadow-[0_4px_14px_rgba(35,29,20,0.08)] hover:border-[#D4AF74]/50 hover:shadow-[0_10px_24px_rgba(35,29,20,0.15)]"
-                }`}
-              >
-                {/* Ambient Gold Glow */}
+           return (
+             <article
+               key={item.id}
+               className={`group/batch relative isolate flex w-[88%] min-w-0 shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border p-5 transition-all duration-500 ease-out sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)] ${
+                 selected
+                   ? "border-[#C9A366] bg-linear-to-b from-[#FFFDF8] via-[#FFFEFC] to-[#FCF6E9] shadow-[0_6px_18px_rgba(137,100,42,0.10)]"
+                   : "border-[#EDE3D2] bg-[#FFFEFC] shadow-[0_3px_10px_rgba(112,80,30,0.035)] hover:border-[#D7BB8D] hover:shadow-[0_8px_20px_rgba(137,100,42,0.08)]"
+               }`}
+             >
+               {/* Selected Top Accent */}
 
-                <div
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute -top-28 -right-24 -z-10 size-[300px] rounded-full bg-[radial-gradient(circle,rgba(218,178,112,0.20)_0%,transparent_70%)] transition-all duration-700 ease-out group-hover/batch:scale-110 ${
-                    selected ? "opacity-100" : "opacity-40"
-                  }`}
-                />
+               <span
+                 aria-hidden="true"
+                 className={`absolute inset-x-6 top-0 h-[3px] origin-center rounded-b-full bg-linear-to-r from-[#EAD1A7] via-[#BE9253] to-[#EAD1A7] transition-transform duration-500 ${
+                   selected ? "scale-x-100" : "scale-x-0"
+                 }`}
+               />
 
-                {/* Subtle Scientific Texture */}
+               {/* Product Header */}
 
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(232,205,157,0.12)_0.7px,transparent_0.7px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_55%)]"
-                />
+               <div className="flex items-start justify-between gap-2">
+                 <h4 className="min-w-0 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#29251F] sm:text-[18px]">
+                   {product.name}
+                 </h4>
 
-                {/* Selected Top Accent */}
+                 <span
+                   className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 font-sans text-[10px] leading-none font-bold transition-all duration-300 ${
+                     selected
+                       ? "border-[#E1C28D] bg-[#F5E4C5] text-[#765221]"
+                       : "border-[#EDE5D8] bg-[#FAF7F0] text-[#80735F]"
+                   }`}
+                 >
+                   {selected && <Check size={11} strokeWidth={2.4} />}
 
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-6 top-0 h-[3px] origin-center rounded-b-full bg-linear-to-r from-[#B58A4D] via-[#F6DFB5] to-[#B58A4D] transition-transform duration-500 ${
-                    selected ? "scale-x-100" : "scale-x-0"
-                  }`}
-                />
+                   {selected ? "Selected" : "Sample"}
+                 </span>
+               </div>
 
-                {/* ==========================================
-        PRODUCT HEADER
-    ========================================== */}
+               {/* Lot and Date */}
 
-                <div className="flex items-start justify-between gap-2">
-                  <h4 className="min-w-0 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#FFF9EF] transition-colors duration-300 group-hover/batch:text-[#EAC993] sm:text-[18px]">
-                    {product.name}
-                  </h4>
+               <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-[12px] font-medium text-[#746B5E]">
+                 <span>
+                   Lot{" "}
+                   <span className="font-mono font-semibold text-[#654F2C]">
+                     {item.id}
+                   </span>
+                 </span>
 
-                  <span
-                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1.5 font-sans text-[10px] leading-none font-bold transition-all duration-300 ${
-                      selected
-                        ? "border-[#E5C58E]/40 bg-[#E5C58E]/15 text-[#F0D5A7]"
-                        : "border-white/10 bg-white/5 text-[#C8BCA9]"
-                    }`}
-                  >
-                    {selected && (
-                      <Check size={11} strokeWidth={2.4} aria-hidden="true" />
-                    )}
+                 <span className="text-[#C6A36A]">·</span>
 
-                    {selected ? "Selected" : "Sample"}
-                  </span>
-                </div>
+                 <span>{item.date}</span>
+               </p>
 
-                {/* Lot and Date */}
-
-                <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-[12px] font-medium text-[#C8BCA9]">
-                  <span>
-                    Lot{" "}
-                    <span className="font-mono font-semibold text-[#E5C58E]">
-                      {item.id}
-                    </span>
-                  </span>
-
-                  <span className="text-[#A58A60]">·</span>
-
-                  <span>{item.date}</span>
-                </p>
-
-                {/* ==========================================
+               {/* ==========================================
         PURITY
     ========================================== */}
 
-                <div className="mt-5">
-                  <p className="bg-linear-to-r from-[#FFF0D2] via-[#EAC993] to-[#D4AB6A] bg-clip-text font-heading text-[36px] leading-none font-extrabold tracking-[-0.06em] text-transparent tabular-nums sm:text-[40px]">
-                    {item.purity.toFixed(2)}
-                    <span className="ml-0.5 text-[25px]">%</span>
-                  </p>
+               <div className="mt-5">
+                 <p className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text font-heading text-[36px] leading-none font-extrabold tracking-[-0.06em] text-transparent tabular-nums sm:text-[40px]">
+                   {item.purity.toFixed(2)}
+                   <span className="text-[25px]">%</span>
+                 </p>
 
-                  <p className="mt-2 font-sans text-[12px] font-medium text-[#C8BCA9]">
-                    Sample purity
-                  </p>
+                 <p className="mt-2 font-sans text-[12px] font-medium text-[#746B5E]">
+                   Sample purity
+                 </p>
 
-                  {/* Purity Progress */}
+                 <div className="mt-3 h-[4px] w-full overflow-hidden rounded-full bg-[#EFE8DC]">
+                   <div
+                     className="h-full rounded-full bg-linear-to-r from-[#AD8449] via-[#D1AD73] to-[#E4C591] transition-[width] duration-700"
+                     style={{ width: `${item.purity}%` }}
+                   />
+                 </div>
+               </div>
 
-                  <div className="mt-3 h-[4px] w-full overflow-hidden rounded-full bg-white/10">
-                    <div
-                      className="relative h-full overflow-hidden rounded-full bg-linear-to-r from-[#AE8348] via-[#DDB77C] to-[#F7DEB2] transition-[width] duration-700 ease-out"
-                      style={{ width: `${item.purity}%` }}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-linear-to-r from-transparent via-white/50 to-transparent transition-transform duration-1000 ease-in-out group-hover/batch:translate-x-[350%] motion-reduce:hidden"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* ==========================================
+               {/* ==========================================
         ALL SEVEN TEST RESULTS
     ========================================== */}
 
-                <dl className="mt-4 flex-1 divide-y divide-white/10">
-                  {batchResults.map(({ title, method, value }, resultIndex) => (
-                    <div
-                      key={title}
-                      className="group/result flex items-center justify-between gap-2 py-3"
-                    >
-                      <dt className="min-w-0 font-sans text-[12px] leading-snug font-medium text-[#C8BCA9] transition-colors duration-300 group-hover/result:text-[#F0E4D1]">
-                        {title}
+               <dl className="mt-4 flex-1 divide-y divide-[#EFE8DC]">
+                 {batchResults.map(({ title, method, value }, resultIndex) => (
+                   <div
+                     key={title}
+                     className="flex items-center justify-between gap-2 py-3"
+                   >
+                     <dt className="min-w-0 font-sans text-[12px] leading-snug font-medium text-[#746B5E]">
+                       {title}
 
-                        {method && (
-                          <span className="ml-1 text-[10px] text-[#B3A58F]">
-                            ({method})
-                          </span>
-                        )}
-                      </dt>
+                       {method && (
+                         <span className="ml-1 text-[10px] text-[#81735E]">
+                           ({method})
+                         </span>
+                       )}
+                     </dt>
 
-                      <dd
-                        className={`max-w-[55%] text-right font-sans text-[12px] leading-snug font-bold wrap-anywhere tabular-nums sm:text-[13px] ${
-                          resultIndex >= 3 ? "text-[#E5C58E]" : "text-[#FFF9EF]"
-                        }`}
-                      >
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
+                     <dd
+                       className={`max-w-[55%] text-right font-sans text-[12px] leading-snug font-bold wrap-anywhere tabular-nums sm:text-[13px] ${
+                         resultIndex >= 3 ? "text-[#896531]" : "text-[#29251F]"
+                       }`}
+                     >
+                       {value}
+                     </dd>
+                   </div>
+                 ))}
 
-                  {/* Laboratory */}
+                 {/* Laboratory */}
 
-                  <div className="flex items-center justify-between gap-2 border-b border-white/10 py-3">
-                    <dt className="font-sans text-[12px] font-medium text-[#C8BCA9]">
-                      Laboratory
-                    </dt>
+                 <div className="flex items-center justify-between gap-2 border-b border-[#EFE8DC] py-3">
+                   <dt className="font-sans text-[12px] font-medium text-[#746B5E]">
+                     Laboratory
+                   </dt>
 
-                    <dd className="max-w-[62%] text-right font-sans text-[12px] leading-snug font-bold text-[#FFF9EF] sm:text-[13px]">
-                      {item.laboratory}
-                    </dd>
-                  </div>
-                </dl>
+                   <dd className="max-w-[62%] text-right font-sans text-[12px] leading-snug font-bold text-[#29251F] sm:text-[13px]">
+                     {item.laboratory}
+                   </dd>
+                 </div>
+               </dl>
 
-                {/* ==========================================
+               {/* ==========================================
         REVIEW BATCH
     ========================================== */}
 
-                <button
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => selectBatch(index, true)}
-                  className="group/review mt-4 inline-flex w-fit items-center gap-1.5 rounded-sm font-sans text-[13px] font-bold text-[#E5C58E] transition-colors duration-300 hover:text-[#FFF0D2] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5C58E]"
-                >
-                  <span className="relative">
-                    Review this batch
-                    <span
-                      aria-hidden="true"
-                      className="absolute right-0 -bottom-0.5 left-0 h-px origin-left bg-[#D4AF74]/60 transition-transform duration-500 group-hover/review:scale-x-75"
-                    />
-                  </span>
+               <button
+                 type="button"
+                 aria-pressed={selected}
+                 onClick={() => selectBatch(index, true)}
+                 className="group/review mt-4 inline-flex w-fit items-center gap-1.5 rounded-sm font-sans text-[13px] font-bold text-[#896531] transition-colors duration-300 hover:text-[#49371F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A48250]"
+               >
+                 <span className="relative">
+                   Review this batch
+                   <span
+                     aria-hidden="true"
+                     className="absolute right-0 -bottom-0.5 left-0 h-px origin-left bg-[#B68C4F] transition-transform duration-500 group-hover/review:scale-x-75"
+                   />
+                 </span>
 
-                  <ArrowUpRight
-                    size={15}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                    className="transition-transform duration-300 group-hover/review:translate-x-0.5 group-hover/review:-translate-y-0.5"
-                  />
-                </button>
+                 <ArrowUpRight
+                   size={15}
+                   strokeWidth={1.8}
+                   aria-hidden="true"
+                   className="transition-transform duration-300 group-hover/review:translate-x-0.5 group-hover/review:-translate-y-0.5"
+                 />
+               </button>
 
-                {/* Certificate Library */}
+               {/* Certificate Library */}
 
-                <Link
-                  href="/coa"
-                  className="btn-primary mt-5 h-11! w-full text-[13px]!"
-                >
-                  View COA Library
-                </Link>
-              </article>
-            );
+               <Link
+                 href="/coa"
+                 className="btn-primary mt-5 h-11! w-full text-[13px]!"
+               >
+                 View COA Library
+               </Link>
+             </article>
+           );
           })}
         </div>
 

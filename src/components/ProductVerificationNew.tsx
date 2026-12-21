@@ -201,7 +201,7 @@ export default function ProductVerificationNew({
   return (
     <section
       aria-labelledby="verification-heading"
-      className=" px-4 py-12 text-[#30291f] sm:px-6 lg:px-8 md:py-14"
+      className=" px-4 py-12 text-[#30291f] sm:px-6 lg:px-8 md:py-14 bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9]"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-6 max-lg:max-w-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_auto_auto] lg:gap-x-10 xl:gap-x-16">
         <header className="text-center lg:text-left">
