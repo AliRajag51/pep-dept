@@ -186,7 +186,7 @@ function CertificateCard({ item }: { item: (typeof catalog)[number] }) {
      PREVIEW DATA
   ========================================== */
 
-  const preview = !record && process.env.NODE_ENV === "development";
+ const preview = !record;
 
   const previewRecords = [
     {
