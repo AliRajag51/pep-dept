@@ -343,15 +343,7 @@ export default function QuickView({
 
                       {/* Free Vials Badge */}
 
-                      <span
-                        className={`mt-2 inline-flex items-center justify-center rounded-md border px-2 py-1 font-sans text-[11px] leading-none font-bold whitespace-nowrap transition-all duration-300 sm:px-2.5 sm:text-[12px] ${
-                          item.freeQuantity > 0
-                            ? selected
-                              ? "border-[#D4AF73] bg-[#E5C58E] text-[#493113]"
-                              : "border-[#E9D4AC] bg-[#F5E8CF] text-[#805D2D]"
-                            : "border-[#E8E0D2] bg-[#F1ECE3] text-[#746955]"
-                        }`}
-                      >
+                      <span className="mt-2 inline-flex items-center justify-center rounded-md border border-[#2b2721] bg-[#2b2721] px-2 py-1 font-sans text-[11px] leading-none font-semibold whitespace-nowrap text-white transition-all duration-300 sm:px-2.5 sm:text-[12px]">
                         {item.freeQuantity > 0
                           ? `${item.freeQuantity} Free`
                           : "Standard"}

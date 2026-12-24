@@ -303,15 +303,7 @@ function Packs({
 
                 {/* Free Vials Badge */}
 
-                <span
-                  className={`mt-2 inline-flex items-center justify-center rounded-md border px-2 py-1 font-sans text-[11px] leading-none font-bold whitespace-nowrap transition-all duration-300 sm:px-2.5 sm:text-[12px] ${
-                    item.freeQuantity > 0
-                      ? selected
-                        ? "border-[#D4AF73] bg-[#E5C58E] text-[#493113]"
-                        : "border-[#E9D4AC] bg-[#F5E8CF] text-[#805D2D]"
-                      : "border-[#E8E0D2] bg-[#F1ECE3] text-[#746955]"
-                  }`}
-                >
+                <span className="mt-2 inline-flex items-center justify-center rounded-md border border-[#2b2721] bg-[#2b2721] px-2 py-1 font-sans text-[11px] leading-none font-semibold whitespace-nowrap text-white transition-all duration-300 sm:px-2.5 sm:text-[12px]">
                   {item.freeQuantity > 0
                     ? `${item.freeQuantity} Free`
                     : "Standard"}
@@ -949,160 +941,160 @@ function ProductInformation({
             const selected = selectedBatch === index;
             const batchResults = getResults(item);
 
-           return (
-             <article
-               key={item.id}
-               className={`group/batch relative isolate flex w-[88%] min-w-0 shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border p-5 transition-all duration-500 ease-out sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)] ${
-                 selected
-                   ? "border-[#C9A366] bg-linear-to-b from-[#FFFDF8] via-[#FFFEFC] to-[#FCF6E9] shadow-[0_6px_18px_rgba(137,100,42,0.10)]"
-                   : "border-[#EDE3D2] bg-[#FFFEFC] shadow-[0_3px_10px_rgba(112,80,30,0.035)] hover:border-[#D7BB8D] hover:shadow-[0_8px_20px_rgba(137,100,42,0.08)]"
-               }`}
-             >
-               {/* Selected Top Accent */}
+            return (
+              <article
+                key={item.id}
+                className={`group/batch relative isolate flex w-[88%] min-w-0 shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border p-5 transition-all duration-500 ease-out sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)] ${
+                  selected
+                    ? "border-[#C9A366] bg-linear-to-b from-[#FFFDF8] via-[#FFFEFC] to-[#FCF6E9] shadow-[0_6px_18px_rgba(137,100,42,0.10)]"
+                    : "border-[#EDE3D2] bg-[#FFFEFC] shadow-[0_3px_10px_rgba(112,80,30,0.035)] hover:border-[#D7BB8D] hover:shadow-[0_8px_20px_rgba(137,100,42,0.08)]"
+                }`}
+              >
+                {/* Selected Top Accent */}
 
-               <span
-                 aria-hidden="true"
-                 className={`absolute inset-x-6 top-0 h-[3px] origin-center rounded-b-full bg-linear-to-r from-[#EAD1A7] via-[#BE9253] to-[#EAD1A7] transition-transform duration-500 ${
-                   selected ? "scale-x-100" : "scale-x-0"
-                 }`}
-               />
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-6 top-0 h-[3px] origin-center rounded-b-full bg-linear-to-r from-[#EAD1A7] via-[#BE9253] to-[#EAD1A7] transition-transform duration-500 ${
+                    selected ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
 
-               {/* Product Header */}
+                {/* Product Header */}
 
-               <div className="flex items-start justify-between gap-2">
-                 <h4 className="min-w-0 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#29251F] sm:text-[18px]">
-                   {product.name}
-                 </h4>
+                <div className="flex items-start justify-between gap-2">
+                  <h4 className="min-w-0 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#29251F] sm:text-[18px]">
+                    {product.name}
+                  </h4>
 
-                 <span
-                   className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 font-sans text-[10px] leading-none font-bold transition-all duration-300 ${
-                     selected
-                       ? "border-[#E1C28D] bg-[#F5E4C5] text-[#765221]"
-                       : "border-[#EDE5D8] bg-[#FAF7F0] text-[#80735F]"
-                   }`}
-                 >
-                   {selected && <Check size={11} strokeWidth={2.4} />}
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 font-sans text-[10px] leading-none font-bold transition-all duration-300 ${
+                      selected
+                        ? "border-[#E1C28D] bg-[#F5E4C5] text-[#765221]"
+                        : "border-[#EDE5D8] bg-[#FAF7F0] text-[#80735F]"
+                    }`}
+                  >
+                    {selected && <Check size={11} strokeWidth={2.4} />}
 
-                   {selected ? "Selected" : "Sample"}
-                 </span>
-               </div>
+                    {selected ? "Selected" : "Sample"}
+                  </span>
+                </div>
 
-               {/* Lot and Date */}
+                {/* Lot and Date */}
 
-               <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-[12px] font-medium text-[#746B5E]">
-                 <span>
-                   Lot{" "}
-                   <span className="font-mono font-semibold text-[#654F2C]">
-                     {item.id}
-                   </span>
-                 </span>
+                <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-[12px] font-medium text-[#746B5E]">
+                  <span>
+                    Lot{" "}
+                    <span className="font-mono font-semibold text-[#654F2C]">
+                      {item.id}
+                    </span>
+                  </span>
 
-                 <span className="text-[#C6A36A]">·</span>
+                  <span className="text-[#C6A36A]">·</span>
 
-                 <span>{item.date}</span>
-               </p>
+                  <span>{item.date}</span>
+                </p>
 
-               {/* ==========================================
+                {/* ==========================================
         PURITY
     ========================================== */}
 
-               <div className="mt-5">
-                 <p className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text font-heading text-[36px] leading-none font-extrabold tracking-[-0.06em] text-transparent tabular-nums sm:text-[40px]">
-                   {item.purity.toFixed(2)}
-                   <span className="text-[25px]">%</span>
-                 </p>
+                <div className="mt-5">
+                  <p className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text font-heading text-[36px] leading-none font-extrabold tracking-[-0.06em] text-transparent tabular-nums sm:text-[40px]">
+                    {item.purity.toFixed(2)}
+                    <span className="text-[25px]">%</span>
+                  </p>
 
-                 <p className="mt-2 font-sans text-[12px] font-medium text-[#746B5E]">
-                   Sample purity
-                 </p>
+                  <p className="mt-2 font-sans text-[12px] font-medium text-[#746B5E]">
+                    Sample purity
+                  </p>
 
-                 <div className="mt-3 h-[4px] w-full overflow-hidden rounded-full bg-[#EFE8DC]">
-                   <div
-                     className="h-full rounded-full bg-linear-to-r from-[#AD8449] via-[#D1AD73] to-[#E4C591] transition-[width] duration-700"
-                     style={{ width: `${item.purity}%` }}
-                   />
-                 </div>
-               </div>
+                  <div className="mt-3 h-[4px] w-full overflow-hidden rounded-full bg-[#EFE8DC]">
+                    <div
+                      className="h-full rounded-full bg-linear-to-r from-[#AD8449] via-[#D1AD73] to-[#E4C591] transition-[width] duration-700"
+                      style={{ width: `${item.purity}%` }}
+                    />
+                  </div>
+                </div>
 
-               {/* ==========================================
+                {/* ==========================================
         ALL SEVEN TEST RESULTS
     ========================================== */}
 
-               <dl className="mt-4 flex-1 divide-y divide-[#EFE8DC]">
-                 {batchResults.map(({ title, method, value }, resultIndex) => (
-                   <div
-                     key={title}
-                     className="flex items-center justify-between gap-2 py-3"
-                   >
-                     <dt className="min-w-0 font-sans text-[12px] leading-snug font-medium text-[#746B5E]">
-                       {title}
+                <dl className="mt-4 flex-1 divide-y divide-[#EFE8DC]">
+                  {batchResults.map(({ title, method, value }, resultIndex) => (
+                    <div
+                      key={title}
+                      className="flex items-center justify-between gap-2 py-3"
+                    >
+                      <dt className="min-w-0 font-sans text-[12px] leading-snug font-medium text-[#746B5E]">
+                        {title}
 
-                       {method && (
-                         <span className="ml-1 text-[10px] text-[#81735E]">
-                           ({method})
-                         </span>
-                       )}
-                     </dt>
+                        {method && (
+                          <span className="ml-1 text-[10px] text-[#81735E]">
+                            ({method})
+                          </span>
+                        )}
+                      </dt>
 
-                     <dd
-                       className={`max-w-[55%] text-right font-sans text-[12px] leading-snug font-bold wrap-anywhere tabular-nums sm:text-[13px] ${
-                         resultIndex >= 3 ? "text-[#896531]" : "text-[#29251F]"
-                       }`}
-                     >
-                       {value}
-                     </dd>
-                   </div>
-                 ))}
+                      <dd
+                        className={`max-w-[55%] text-right font-sans text-[12px] leading-snug font-bold wrap-anywhere tabular-nums sm:text-[13px] ${
+                          resultIndex >= 3 ? "text-[#896531]" : "text-[#29251F]"
+                        }`}
+                      >
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
 
-                 {/* Laboratory */}
+                  {/* Laboratory */}
 
-                 <div className="flex items-center justify-between gap-2 border-b border-[#EFE8DC] py-3">
-                   <dt className="font-sans text-[12px] font-medium text-[#746B5E]">
-                     Laboratory
-                   </dt>
+                  <div className="flex items-center justify-between gap-2 border-b border-[#EFE8DC] py-3">
+                    <dt className="font-sans text-[12px] font-medium text-[#746B5E]">
+                      Laboratory
+                    </dt>
 
-                   <dd className="max-w-[62%] text-right font-sans text-[12px] leading-snug font-bold text-[#29251F] sm:text-[13px]">
-                     {item.laboratory}
-                   </dd>
-                 </div>
-               </dl>
+                    <dd className="max-w-[62%] text-right font-sans text-[12px] leading-snug font-bold text-[#29251F] sm:text-[13px]">
+                      {item.laboratory}
+                    </dd>
+                  </div>
+                </dl>
 
-               {/* ==========================================
+                {/* ==========================================
         REVIEW BATCH
     ========================================== */}
 
-               <button
-                 type="button"
-                 aria-pressed={selected}
-                 onClick={() => selectBatch(index, true)}
-                 className="group/review mt-4 inline-flex w-fit items-center gap-1.5 rounded-sm font-sans text-[13px] font-bold text-[#896531] transition-colors duration-300 hover:text-[#49371F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A48250]"
-               >
-                 <span className="relative">
-                   Review this batch
-                   <span
-                     aria-hidden="true"
-                     className="absolute right-0 -bottom-0.5 left-0 h-px origin-left bg-[#B68C4F] transition-transform duration-500 group-hover/review:scale-x-75"
-                   />
-                 </span>
+                <button
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => selectBatch(index, true)}
+                  className="group/review mt-4 inline-flex w-fit items-center gap-1.5 rounded-sm font-sans text-[13px] font-bold text-[#896531] transition-colors duration-300 hover:text-[#49371F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A48250]"
+                >
+                  <span className="relative">
+                    Review this batch
+                    <span
+                      aria-hidden="true"
+                      className="absolute right-0 -bottom-0.5 left-0 h-px origin-left bg-[#B68C4F] transition-transform duration-500 group-hover/review:scale-x-75"
+                    />
+                  </span>
 
-                 <ArrowUpRight
-                   size={15}
-                   strokeWidth={1.8}
-                   aria-hidden="true"
-                   className="transition-transform duration-300 group-hover/review:translate-x-0.5 group-hover/review:-translate-y-0.5"
-                 />
-               </button>
+                  <ArrowUpRight
+                    size={15}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover/review:translate-x-0.5 group-hover/review:-translate-y-0.5"
+                  />
+                </button>
 
-               {/* Certificate Library */}
+                {/* Certificate Library */}
 
-               <Link
-                 href="/coa"
-                 className="btn-primary mt-5 h-11! w-full text-[13px]!"
-               >
-                 View COA Library
-               </Link>
-             </article>
-           );
+                <Link
+                  href="/coa"
+                  className="btn-primary mt-5 h-11! w-full text-[13px]!"
+                >
+                  View COA Library
+                </Link>
+              </article>
+            );
           })}
         </div>
 

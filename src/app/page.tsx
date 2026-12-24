@@ -41,8 +41,6 @@ export default function HomePage() {
 
       <WhyChooseUs />
 
-      <ProductGrid variant="new" />
-
       <VerificationCenter />
 
       <CardSlider />
