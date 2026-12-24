@@ -146,7 +146,7 @@ export default function FAQ() {
     <section
       id="faqs"
       aria-labelledby="faq-heading"
-      className="relative w-full overflow-hidden bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9] px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+      className="relative w-full overflow-hidden bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9] px-4 py-10 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-[900px]">
         {/* Section Heading */}

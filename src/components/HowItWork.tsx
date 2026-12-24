@@ -167,7 +167,7 @@ export default function HowItWork() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative isolate w-full overflow-hidden  px-4 py-12 sm:px-6 lg:px-8 md:py-14"
+      className="relative isolate w-full overflow-hidden  px-4 py-10 sm:px-6 lg:px-8"
     >
       <div className="relative mx-auto w-full max-w-7xl">
         {/* Section Header */}

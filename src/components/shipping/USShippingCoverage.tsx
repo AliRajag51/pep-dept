@@ -208,7 +208,7 @@ export default function USShippingCoverage() {
     <section
       ref={sectionRef}
       aria-labelledby="shipping-coverage-title"
-      className={`relative isolate overflow-hidden px-4 py-12 sm:px-6 lg:px-8 ${inView ? "" : "map-paused"}`}
+      className={`relative isolate overflow-hidden px-4 pb-12 pt-6 sm:px-6 lg:px-8 ${inView ? "" : "map-paused"}`}
     >
       <div className="mx-auto max-w-7xl">
         {/* ==========================================

@@ -201,7 +201,7 @@ export default function ProductVerificationNew({
   return (
     <section
       aria-labelledby="verification-heading"
-      className=" px-4 py-12 text-[#30291f] sm:px-6 lg:px-8 md:py-14 bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9]"
+      className=" px-4 py-10 text-[#30291f] sm:px-6 lg:px-8 bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9]"
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-y-6 max-lg:max-w-2xl lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:grid-rows-[auto_auto_auto] lg:gap-x-10 xl:gap-x-16">
         <header className="text-center lg:text-left">
@@ -326,74 +326,104 @@ export default function ProductVerificationNew({
     VERIFICATION STEPS
 ========================================== */}
 
-        <ol className="flex min-w-0 flex-col gap-3 lg:col-start-1 lg:row-start-2">
+        <ol className="relative flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#E9DFCE] bg-linear-to-br from-[#FFFEFB] via-[#FCF9F3] to-[#F8F0E1] px-4 py-5 shadow-[0_5px_20px_rgba(112,80,30,0.05)] sm:gap-3 sm:overflow-visible sm:rounded-none sm:border-0 sm:bg-none sm:p-0 sm:shadow-none lg:col-start-1 lg:row-start-2">
           {steps.map(([title, description], i) => (
             <li
               key={title}
               data-aos="fade-up"
               data-aos-delay={i * 80}
-              className="group/step relative isolate flex min-w-0 items-center gap-4 overflow-hidden rounded-[20px] border border-[#EDE5D8] bg-linear-to-r from-[#FCF8F0] via-[#FFFDF9] to-white px-4 py-5 shadow-[0_3px_12px_rgba(112,80,30,0.025)] transition-all duration-500 ease-out hover:border-[#DCC297] hover:shadow-[0_8px_24px_rgba(137,100,42,0.08)] sm:gap-6 sm:rounded-[24px] sm:px-6 sm:py-6"
+              className="group/step relative isolate flex min-w-0 items-start gap-4 pb-6 last:pb-0 sm:items-center sm:gap-6 sm:overflow-hidden sm:rounded-[24px] sm:border sm:border-[#EDE5D8] sm:bg-linear-to-r sm:from-[#FCF8F0] sm:via-[#FFFDF9] sm:to-white sm:px-6 sm:py-6 sm:shadow-[0_3px_12px_rgba(112,80,30,0.025)] sm:transition-all sm:duration-500 sm:ease-out sm:last:pb-6 sm:hover:border-[#DCC297] sm:hover:shadow-[0_8px_24px_rgba(137,100,42,0.08)]"
             >
+              {/* ==========================================
+          MOBILE TIMELINE
+      ========================================== */}
+
+              {i < steps.length - 1 && (
+                <div
+                  aria-hidden="true"
+                  className="absolute top-10 bottom-0 left-5 flex w-px items-center justify-center bg-linear-to-b from-[#D4B47E] via-[#E5D0A8] to-[#D4B47E] sm:hidden"
+                >
+                  <span className="size-1.5 shrink-0 rotate-45 rounded-[1px] bg-[#C6A36A] ring-4 ring-[#FCF9F3]" />
+                </div>
+              )}
+
+              {/* Mobile Step Number */}
+
+              <div
+                aria-hidden="true"
+                className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-[#D8B77F]/40 bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] shadow-[0_3px_8px_rgba(35,29,20,0.12)] ring-4 ring-[#F5EAD5] sm:hidden"
+              >
+                <span className="bg-linear-to-br from-[#FFF0D2] via-[#EAC993] to-[#D4AB6A] bg-clip-text font-heading text-[16px] leading-none font-extrabold tracking-[-0.035em] text-transparent tabular-nums">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+              </div>
+
+              {/* ==========================================
+          DESKTOP DESIGN
+      ========================================== */}
+
               {/* Sliding Hover Background */}
 
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 bg-linear-to-r from-[#F8EBD3] via-[#FCF5E8] to-[#FFFDF9] transition-transform duration-700 ease-out group-hover/step:scale-x-100 motion-reduce:transition-none"
+                className="pointer-events-none absolute inset-0 -z-10 hidden origin-left scale-x-0 bg-linear-to-r from-[#F8EBD3] via-[#FCF5E8] to-[#FFFDF9] transition-transform duration-700 ease-out group-hover/step:scale-x-100 motion-reduce:transition-none sm:block"
               />
 
               {/* Gold Accent */}
 
               <span
                 aria-hidden="true"
-                className="absolute top-1/2 left-0 h-0 w-[3px] -translate-y-1/2 rounded-r-full bg-linear-to-b from-[#EAD1A7] to-[#B58A4D] transition-all duration-500 group-hover/step:h-[55%]"
+                className="absolute top-1/2 left-0 hidden h-0 w-[3px] -translate-y-1/2 rounded-r-full bg-linear-to-b from-[#EAD1A7] to-[#B58A4D] transition-all duration-500 group-hover/step:h-[55%] sm:block"
               />
 
-              {/* Step Number */}
+              {/* Desktop Step Number */}
 
               <div
                 aria-hidden="true"
-                className="relative flex w-12 shrink-0 flex-col items-center justify-center sm:w-16"
+                className="relative hidden w-16 shrink-0 flex-col items-center justify-center sm:flex"
               >
                 <span className="font-sans text-[10px] leading-none font-bold tracking-[0.18em] text-[#967344] uppercase">
                   Step
                 </span>
 
-                <span className="mt-1.5 bg-linear-to-b from-[#B18A50] to-[#805B29] bg-clip-text font-heading text-[34px] leading-none font-extrabold tracking-[-0.065em] text-transparent tabular-nums transition-transform duration-500 ease-out motion-safe:group-hover/step:-translate-y-0.5 sm:text-[44px]">
+                <span className="mt-1.5 bg-linear-to-b from-[#B18A50] to-[#805B29] bg-clip-text font-heading text-[44px] leading-none font-extrabold tracking-[-0.065em] text-transparent tabular-nums transition-transform duration-500 ease-out motion-safe:group-hover/step:-translate-y-0.5">
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
 
-              {/* Vertical Divider */}
+              {/* Desktop Vertical Divider */}
 
               <div
                 aria-hidden="true"
-                className="relative flex h-14 w-px shrink-0 items-center justify-center bg-linear-to-b from-transparent via-[#DCC39A] to-transparent sm:h-16"
+                className="relative hidden h-16 w-px shrink-0 items-center justify-center bg-linear-to-b from-transparent via-[#DCC39A] to-transparent sm:flex"
               >
                 <span className="absolute size-1.5 rotate-45 rounded-[1px] bg-[#D4B47E] transition-all duration-500 group-hover/step:rotate-[135deg] group-hover/step:bg-[#A77A3C]" />
               </div>
 
-              {/* Step Content */}
+              {/* ==========================================
+          STEP CONTENT
+      ========================================== */}
 
-              <div className="min-w-0 flex-1 transition-transform duration-500 ease-out motion-safe:group-hover/step:translate-x-1">
+              <div className="min-w-0 flex-1 pt-0.5 transition-transform duration-500 ease-out sm:pt-0 sm:motion-safe:group-hover/step:translate-x-1">
                 <h3 className="font-heading text-[17px] leading-tight font-extrabold tracking-[-0.035em] text-[#29251F] transition-colors duration-300 group-hover/step:text-[#896531] sm:text-[20px]">
                   {title}
                 </h3>
 
-                <p className="mt-1.5 font-sans text-[14px] leading-[1.65] font-medium text-[#746B5E] sm:text-[15px]">
+                <p className="mt-1.5 font-sans text-[14px] leading-[1.6] font-medium text-[#6D6252] sm:text-[15px] sm:leading-[1.65] sm:text-[#746B5E]">
                   {description}
                 </p>
               </div>
 
-              {/* Decorative Corner Rings */}
+              {/* Desktop Decorative Corner Rings */}
 
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-12 -bottom-12 -z-10 size-28 rounded-full border border-[#DAB980]/15 transition-transform duration-700 ease-out group-hover/step:scale-125"
+                className="pointer-events-none absolute -right-12 -bottom-12 -z-10 hidden size-28 rounded-full border border-[#DAB980]/15 transition-transform duration-700 ease-out group-hover/step:scale-125 sm:block"
               />
 
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-8 -bottom-8 -z-10 size-20 rounded-full border border-[#DAB980]/20 transition-transform duration-700 ease-out group-hover/step:scale-125"
+                className="pointer-events-none absolute -right-8 -bottom-8 -z-10 hidden size-20 rounded-full border border-[#DAB980]/20 transition-transform duration-700 ease-out group-hover/step:scale-125 sm:block"
               />
             </li>
           ))}

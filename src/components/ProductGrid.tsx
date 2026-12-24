@@ -34,7 +34,7 @@ export default function ProductGrid() {
     <section
       id="shop"
       aria-labelledby="collection-heading"
-      className="relative overflow-hidden px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+      className="relative overflow-hidden px-4 py-10 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Header */}

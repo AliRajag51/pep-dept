@@ -130,12 +130,7 @@ const productData: Product[] = [
     badge: null,
 
     variants: createVariants("cjc-1295-ipamorelin", [
-      [
-        "10mg",
-        "pep-dept-cjc-1295-ipamorelin-10mg.webp",
-        89,
-        89,
-      ],
+      ["10mg", "pep-dept-cjc-1295-ipamorelin-10mg.webp", 89, 89],
     ]),
 
     defaultVariant: 0,
@@ -317,6 +312,107 @@ const productData: Product[] = [
     defaultVariant: 0,
   },
   {
+    id: "pep-dept-glp-1",
+    slug: "glp-1",
+    name: "GLP-1",
+    category: "Research Peptides",
+    description:
+      "Pep Dept. GLP-1 listed for laboratory research and scientific analysis only.",
+    image: "/new-product/glps/pep-dept-glp-1-20mg.webp",
+    badge: null,
+
+    variants: [
+      {
+        id: "glp-1-20mg",
+        label: "20mg",
+        price: 119,
+        compareAt: 119,
+        image: "/new-product/glps/pep-dept-glp-1-20mg.webp",
+      },
+    ],
+
+    defaultVariant: 0,
+  },
+  {
+    id: "pep-dept-glp-2",
+    slug: "glp-2",
+    name: "GLP-2",
+    category: "Research Peptides",
+    description:
+      "Pep Dept. GLP-2 listed for laboratory research and scientific analysis only.",
+    image: "/new-product/glps/pep-dept-glp-2-10mg.webp",
+    badge: null,
+
+    variants: [
+      {
+        id: "glp-2-10mg",
+        label: "10mg",
+        price: 79,
+        compareAt: 79,
+        image: "/new-product/glps/pep-dept-glp-2-10mg.webp",
+      },
+      {
+        id: "glp-2-30mg",
+        label: "30mg",
+        price: 149,
+        compareAt: 149,
+        image: "/new-product/glps/pep-dept-glp-2-30mg.webp",
+      },
+      {
+        id: "glp-2-60mg",
+        label: "60mg",
+        price: 229,
+        compareAt: 229,
+        image: "/new-product/glps/pep-dept-glp-2-60mg.webp",
+      },
+    ],
+
+    defaultVariant: 0,
+  },
+  {
+    id: "pep-dept-glp-3",
+    slug: "glp-3",
+    name: "GLP-3",
+    category: "Research Peptides",
+    description:
+      "Pep Dept. GLP-3 listed for laboratory research and scientific analysis only.",
+    image: "/new-product/glps/pep-dept-glp-3-10mg.webp",
+    badge: null,
+
+    variants: [
+      {
+        id: "glp-3-10mg",
+        label: "10mg",
+        price: 99,
+        compareAt: 99,
+        image: "/new-product/glps/pep-dept-glp-3-10mg.webp",
+      },
+      {
+        id: "glp-3-20mg",
+        label: "20mg",
+        price: 149,
+        compareAt: 149,
+        image: "/new-product/glps/pep-dept-glp-3-20mg.webp",
+      },
+      {
+        id: "glp-3-30mg",
+        label: "30mg",
+        price: 199,
+        compareAt: 199,
+        image: "/new-product/glps/pep-dept-glp-3-30mg.webp",
+      },
+      {
+        id: "glp-3-60mg",
+        label: "60mg",
+        price: 299,
+        compareAt: 299,
+        image: "/new-product/glps/pep-dept-glp-3-60mg.webp",
+      },
+    ],
+
+    defaultVariant: 0,
+  },
+  {
     id: "pep-dept-glutathione",
     slug: "glutathione",
     name: "Glutathione",
@@ -327,12 +423,7 @@ const productData: Product[] = [
     badge: null,
 
     variants: createVariants("glutathione", [
-      [
-        "600mg",
-        "pep-dept-glutathione-600mg.webp",
-        49,
-        49,
-      ],
+      ["600mg", "pep-dept-glutathione-600mg.webp", 49, 49],
     ]),
 
     defaultVariant: 0,
@@ -396,12 +487,7 @@ const productData: Product[] = [
     badge: null,
 
     variants: createVariants("l-carnitine", [
-      [
-        "600mg/mL, 10mL",
-        "pep-dept-l-carnitine-600mg-ml-10ml.webp",
-        59,
-        59,
-      ],
+      ["600mg/mL, 10mL", "pep-dept-l-carnitine-600mg-ml-10ml.webp", 59, 59],
     ]),
 
     defaultVariant: 0,
@@ -417,12 +503,7 @@ const productData: Product[] = [
     badge: null,
 
     variants: createVariants("lipo-c-with-b12", [
-      [
-        "10mL",
-        "pep-dept-lipo-c-with-b12-10ml.webp",
-        69,
-        69,
-      ],
+      ["10mL", "pep-dept-lipo-c-with-b12-10ml.webp", 69, 69],
     ]),
 
     defaultVariant: 0,
@@ -520,12 +601,7 @@ const productData: Product[] = [
     badge: null,
 
     variants: createVariants("reconstitution-solution", [
-      [
-        "3mL",
-        "pep-dept-reconstitution-solution-3ml.webp",
-        15,
-        15,
-      ],
+      ["3mL", "pep-dept-reconstitution-solution-3ml.webp", 15, 15],
     ]),
 
     defaultVariant: 0,
@@ -654,18 +730,8 @@ const productData: Product[] = [
     badge: null,
 
     variants: createVariants("tb-500-bpc-157", [
-      [
-        "10mg",
-        "pep-dept-tb-500-bpc-157-10mg.webp",
-        79,
-        79,
-      ],
-      [
-        "20mg",
-        "pep-dept-tb-500-bpc-157-20mg.webp",
-        129,
-        129,
-      ],
+      ["10mg", "pep-dept-tb-500-bpc-157-10mg.webp", 79, 79],
+      ["20mg", "pep-dept-tb-500-bpc-157-20mg.webp", 129, 129],
     ]),
 
     defaultVariant: 0,
@@ -697,12 +763,7 @@ const productData: Product[] = [
     badge: null,
 
     variants: createVariants("thymosin-alpha-1", [
-      [
-        "10mg",
-        "pep-dept-thymosin-alpha-1-10mg.webp",
-        119,
-        119,
-      ],
+      ["10mg", "pep-dept-thymosin-alpha-1-10mg.webp", 119, 119],
     ]),
 
     defaultVariant: 0,
@@ -724,6 +785,9 @@ const productOrder = [
   "ara-290",
   "b12",
   "cagrilintide",
+  "glp-1",
+  "glp-2",
+  "glp-3",
   "glutathione",
   "igf-1-lr3",
   "ipamorelin",

@@ -106,7 +106,7 @@ export default function WhyChooseUs() {
     <section
       id="why"
       aria-labelledby="why-title"
-      className="relative overflow-hidden bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9] px-4 py-12 sm:px-6 md:py-14 lg:px-8"
+      className="relative overflow-hidden bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9] px-4 py-10 sm:px-6 lg:px-8"
     >
       <Script
         src="https://cdn.lordicon.com/lordicon.js"
