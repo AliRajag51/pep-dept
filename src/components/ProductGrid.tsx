@@ -1,20 +1,31 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ArrowDown } from "lucide-react";
 
 import { products } from "@/data/products";
 import type { Product } from "@/data/products";
 import ProductCard from "./ProductCard";
+import ProductCardNew from "./ProductCardNew";
 import QuickView from "./QuickView";
 
 const PRODUCTS_PER_PAGE = 8;
 
-export default function ProductGrid() {
+interface ProductGridProps {
+  variant?: "default" | "new";
+}
+
+export default function ProductGrid({ variant = "default" }: ProductGridProps) {
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(
     null
   );
+
   const [visibleCount, setVisibleCount] = useState(PRODUCTS_PER_PAGE);
+
+  const uniqueId = useId();
+
+  const headingId = `collection-heading-${uniqueId}`;
+  const gridId = `collection-products-${uniqueId}`;
 
   const activeProducts = products.filter((product) => product.active !== false);
 
@@ -22,18 +33,14 @@ export default function ProductGrid() {
 
   const hasMoreProducts = visibleCount < activeProducts.length;
 
-  const progress = activeProducts.length
-    ? (displayedProducts.length / activeProducts.length) * 100
-    : 0;
-
   const handleLoadMore = () => {
-    setVisibleCount((prev) => prev + PRODUCTS_PER_PAGE);
+    setVisibleCount((previous) => previous + PRODUCTS_PER_PAGE);
   };
 
   return (
     <section
-      id="shop"
-      aria-labelledby="collection-heading"
+      id={variant === "new" ? "shop-new" : "shop"}
+      aria-labelledby={headingId}
       className="relative overflow-hidden px-4 py-10 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
@@ -44,7 +51,7 @@ export default function ProductGrid() {
           className="mx-auto mb-8 max-w-2xl text-center sm:mb-10"
         >
           <h2
-            id="collection-heading"
+            id={headingId}
             className="section-heading tracking-[-0.055em] text-text"
           >
             Our{" "}
@@ -63,7 +70,7 @@ export default function ProductGrid() {
         {displayedProducts.length > 0 ? (
           <>
             <div
-              id="collection-products"
+              id={gridId}
               className="grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-x-5 sm:gap-y-7 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-8"
             >
               {displayedProducts.map((product, index) => (
@@ -73,10 +80,17 @@ export default function ProductGrid() {
                   data-aos-delay={(index % 4) * 80}
                   className="h-full min-w-0"
                 >
-                  <ProductCard
-                    product={product}
-                    onQuickView={setQuickViewProduct}
-                  />
+                  {variant === "new" ? (
+                    <ProductCardNew
+                      product={product}
+                      onQuickView={setQuickViewProduct}
+                    />
+                  ) : (
+                    <ProductCard
+                      product={product}
+                      onQuickView={setQuickViewProduct}
+                    />
+                  )}
                 </div>
               ))}
             </div>
@@ -90,7 +104,7 @@ export default function ProductGrid() {
                 <button
                   type="button"
                   onClick={handleLoadMore}
-                  aria-controls="collection-products"
+                  aria-controls={gridId}
                   className="group relative inline-flex h-[52px] shrink-0 items-center justify-center gap-5 overflow-hidden rounded-full border border-[#d9c4a0] bg-[#faf5eb] pr-1.5 pl-6 shadow-[0_4px_14px_rgba(134,99,51,0.06)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#c6a36a] hover:bg-[#f3e6cf] hover:shadow-[0_8px_22px_rgba(134,99,51,0.13)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a48250] motion-reduce:transform-none sm:h-[58px] sm:gap-7 sm:pr-2 sm:pl-8"
                 >
                   <span className="font-heading text-[15px] font-bold tracking-[-0.025em] text-[#3c3020] sm:text-base">

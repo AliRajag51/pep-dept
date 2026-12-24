@@ -133,12 +133,11 @@ export default function ProductCard({
         </button>
       </div>
 
-      {/* Floating Strength Selector */}
+      {/* All Product Variations */}
 
       <div className="relative z-10 -mt-4 flex min-h-8 justify-center px-2 sm:-mt-[18px] sm:min-h-9">
-        <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[20px] border border-[#e8dfd1] bg-[#fffdf8] p-[3px] shadow-[0_3px_10px_rgba(100,75,35,0.09)]">
-          {(variants.length === 1 ? [0] : visibleIndices).map((index) => {
-            const item = variants[index];
+        <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[20px] border border-[#E8DFD1] bg-[#FFFDF8] p-[3px] shadow-[0_3px_10px_rgba(100,75,35,0.09)]">
+          {variants.map((item, index) => {
             const selected = variants.length === 1 || selectedVariant === index;
 
             const unavailable =
@@ -156,27 +155,20 @@ export default function ProductCard({
                 }}
                 aria-pressed={selected}
                 title={item.label}
-                className={`inline-flex h-[26px] shrink-0 items-center justify-center rounded-full px-2.5 font-sans text-xs leading-none font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#a48250] sm:h-7 sm:px-3.5 sm:text-[13px] ${
+                className={`inline-flex h-[26px] shrink-0 items-center justify-center rounded-full px-2 font-sans text-[12px] leading-none font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#A48250] sm:h-7 sm:px-3 sm:text-[13px] ${
                   selected
-                    ? "bg-linear-to-br from-[#ead1a7] to-[#d9b77f] text-[#3b2a12] shadow-[0_1px_4px_rgba(137,100,42,0.12)]"
-                    : "text-[#675a46] hover:bg-[#f2e7d3] hover:text-[#362713]"
-                } ${unavailable ? "cursor-not-allowed opacity-40" : ""}`}
+                    ? "bg-linear-to-br from-[#EAD1A7] to-[#D9B77F] text-[#3B2A12] shadow-[0_1px_4px_rgba(137,100,42,0.12)]"
+                    : "text-[#675A46] hover:bg-[#F2E7D3] hover:text-[#362713]"
+                } ${
+                  unavailable
+                    ? "cursor-not-allowed opacity-40"
+                    : "cursor-pointer"
+                }`}
               >
                 {item.label}
               </button>
             );
           })}
-
-          {hiddenCount > 0 && (
-            <button
-              type="button"
-              onClick={() => onQuickView?.(product)}
-              aria-label={`View ${hiddenCount} more variants of ${product.name}`}
-              className="inline-flex h-[26px] items-center justify-center rounded-full px-2.5 font-sans text-xs font-bold text-[#695d4c] transition-colors duration-300 hover:bg-[#f2e7d3] sm:h-7 sm:px-3 sm:text-[13px]"
-            >
-              +{hiddenCount}
-            </button>
-          )}
         </div>
       </div>
 
@@ -187,9 +179,9 @@ export default function ProductCard({
 
         <Link
           href={`/products/${product.slug}`}
-          className="block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48250]"
+          className="block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250]"
         >
-          <h3 className="line-clamp-2 font-heading text-[16px] leading-[1.3] font-extrabold tracking-[-0.035em] text-[#29251f] transition-colors duration-300 hover:text-[#98713b] sm:text-[20px] xl:text-[21px]">
+          <h3 className="font-heading text-[16px] leading-[1.3] font-extrabold tracking-[-0.035em] text-[#29251F] transition-colors duration-300 hover:text-[#98713B] sm:text-[20px] xl:text-[21px]">
             {product.name}
           </h3>
         </Link>
