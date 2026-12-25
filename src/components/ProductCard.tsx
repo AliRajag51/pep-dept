@@ -1,26 +1,26 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Plus, Eye, FlaskConical, FileCheck2 } from "lucide-react";
+import { Plus, Eye, FlaskConical } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import type { Product } from "@/data/products";
 
-const MAX_VISIBLE_VARIANTS = 2;
+const usd = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
 
 const formatPrice = (price: number) => {
   if (price == null || !Number.isFinite(Number(price))) {
     return null;
   }
 
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(Number(price));
+  return usd.format(Number(price));
 };
 
-export default function ProductCard({
+function ProductCard({
   product,
   onQuickView,
 }: {
@@ -31,10 +31,7 @@ export default function ProductCard({
     product.defaultVariant ?? 0
   );
 
-  const [adding, setAdding] = useState(false);
   const [error, setError] = useState("");
-
-  const { addItem } = useCart();
 
   const variants = product.variants ?? [];
   const variant = variants[selectedVariant];
@@ -46,40 +43,8 @@ export default function ProductCard({
   const hasPrice =
     variant?.price != null && Number.isFinite(Number(variant.price));
 
-  const canAdd = Boolean(variant && inStock && hasPrice);
-
-  // Always include selected dosage in the visible list.
-  const visibleIndices = Array.from(
-    { length: Math.min(MAX_VISIBLE_VARIANTS, variants.length) },
-    (_, index) => index
-  );
-
-  if (
-    selectedVariant >= MAX_VISIBLE_VARIANTS &&
-    visibleIndices.length === MAX_VISIBLE_VARIANTS
-  ) {
-    visibleIndices[MAX_VISIBLE_VARIANTS - 1] = selectedVariant;
-  }
-
-  const hiddenCount = Math.max(0, variants.length - MAX_VISIBLE_VARIANTS);
-
-  const handleAddToCart = () => {
-    if (!canAdd || adding) return;
-
-    try {
-      setAdding(true);
-      setError("");
-
-      addItem(product, variant, 1);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to add to cart.");
-    } finally {
-      setAdding(false);
-    }
-  };
-
   return (
-    <article className="group @container relative flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.035)] transition-all duration-500 hover:-translate-y-1 hover:border-[#B8C8DE] hover:shadow-[0_12px_32px_rgba(15,23,42,0.10)] motion-reduce:transform-none sm:rounded-[28px]">
+    <article className="group @container relative flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.035)] transition-[translate,border-color] duration-200 ease-out motion-safe:hover:-translate-y-1 hover:border-[#B8C8DE] sm:rounded-[28px]">
       {/* Product Image */}
 
       <div className="relative isolate aspect-square overflow-hidden rounded-t-[21px] bg-[#F1F4F8] sm:rounded-t-[27px]">
@@ -94,7 +59,7 @@ export default function ProductCard({
               alt={product.name}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.045] motion-reduce:transform-none"
+              className="object-cover object-center transition-transform duration-300 ease-out motion-safe:group-hover:scale-[1.045]"
             />
           ) : (
             <div className="flex size-full items-center justify-center">
@@ -112,7 +77,7 @@ export default function ProductCard({
         <Link
           href="/coa"
           aria-label="View COA"
-          className="group/coa absolute top-2 left-2 z-20 inline-flex h-6 items-center justify-center gap-1 rounded-full border border-white/80 bg-white/90 px-2 font-sans text-[9px] leading-none font-semibold whitespace-nowrap text-[#101D30] shadow-sm backdrop-blur-md transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white sm:top-3 sm:left-3 sm:h-7 sm:px-2.5 sm:text-[11px]"
+          className="group/coa absolute top-2 left-2 z-20 inline-flex h-6 items-center justify-center gap-1 rounded-full border border-white/80 bg-white/95 px-2 font-sans text-[9px] leading-none font-semibold whitespace-nowrap text-[#101D30] shadow-sm transition-colors duration-150 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white sm:top-3 sm:left-3 sm:h-7 sm:px-2.5 sm:text-[11px]"
         >
           View COA
         </Link>
@@ -123,12 +88,12 @@ export default function ProductCard({
           type="button"
           onClick={() => onQuickView?.(product)}
           aria-label={`Quick view ${product.name}`}
-          className="group/eye absolute top-2.5 right-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#101D30] shadow-[0_3px_10px_rgba(15,23,42,0.08)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:top-3.5 sm:right-3.5 sm:size-10"
+          className="group/eye absolute top-2.5 right-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-white/80 bg-white/95 text-[#101D30] shadow-[0_3px_10px_rgba(15,23,42,0.08)] transition-[scale,color,background-color,border-color] duration-150 hover:scale-105 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:top-3.5 sm:right-3.5 sm:size-10"
         >
           <Eye
             size={18}
             strokeWidth={1.8}
-            className="transition-transform duration-300 group-hover/eye:scale-110"
+            className="transition-transform duration-150 motion-safe:group-hover/eye:scale-110"
           />
         </button>
       </div>
@@ -155,7 +120,7 @@ export default function ProductCard({
                 }}
                 aria-pressed={selected}
                 title={item.label}
-                className={`inline-flex h-[26px] shrink-0 items-center justify-center rounded-full px-2 font-sans text-[12px] leading-none font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-primary sm:h-7 sm:px-3 sm:text-[13px] ${
+                className={`inline-flex h-[26px] shrink-0 items-center justify-center rounded-full px-2 font-sans text-[12px] leading-none font-bold whitespace-nowrap transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-primary sm:h-7 sm:px-3 sm:text-[13px] ${
                   selected
                     ? "bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_2px_5px_rgba(8,15,27,0.16)]"
                     : "text-[#526176] hover:bg-[#EEF2F7] hover:text-[#101D30]"
@@ -181,7 +146,7 @@ export default function ProductCard({
           href={`/products/${product.slug}`}
           className="block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <h3 className="font-heading text-[16px] leading-[1.3] font-extrabold tracking-[-0.035em] text-[#080F1B] transition-colors duration-300 hover:text-[#24558F] sm:text-[20px] xl:text-[21px]">
+          <h3 className="font-heading text-[16px] leading-[1.3] font-extrabold tracking-[-0.035em] text-[#080F1B] transition-colors duration-150 hover:text-[#24558F] sm:text-[20px] xl:text-[21px]">
             {product.name}
           </h3>
         </Link>
@@ -207,56 +172,13 @@ export default function ProductCard({
 
           {/* Expanding Add to Cart */}
 
-          <button
-            type="button"
-            onClick={handleAddToCart}
-            disabled={!canAdd || adding}
-            aria-label={
-              !inStock
-                ? `${product.name} is out of stock`
-                : !hasPrice
-                  ? `${product.name} is unavailable`
-                  : `Add ${product.name} to cart`
-            }
-            title={
-              !inStock
-                ? "Out of Stock"
-                : !hasPrice
-                  ? "Unavailable"
-                  : "Add to Cart"
-            }
-            className="group/cart relative inline-flex h-10 shrink-0 items-center justify-end overflow-hidden rounded-full bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_3px_10px_rgba(8,15,27,0.14)] transition-all duration-500 hover:shadow-[0_6px_18px_rgba(8,15,27,0.25)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-12"
-          >
-            {/* Expanding Label */}
-
-            <span className="hidden max-w-0 overflow-hidden font-sans text-sm font-bold whitespace-nowrap opacity-0 transition-all duration-500 ease-out group-hover/cart:max-w-[115px] group-hover/cart:pl-4 group-hover/cart:opacity-100 group-focus-visible/cart:max-w-[115px] group-focus-visible/cart:pl-4 group-focus-visible/cart:opacity-100 motion-reduce:transition-none @min-[290px]:block">
-              {adding
-                ? "Adding..."
-                : !inStock
-                  ? "Out of Stock"
-                  : !hasPrice
-                    ? "Unavailable"
-                    : "Add to Cart"}
-            </span>
-
-            {/* Plus Icon */}
-
-            <span className="flex size-10 shrink-0 items-center justify-center sm:size-12">
-              {adding ? (
-                <span
-                  aria-hidden="true"
-                  className="size-5 animate-spin rounded-full border-2 border-white/25 border-t-white"
-                />
-              ) : (
-                <Plus
-                  size={23}
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                  className="transition-transform duration-500 group-hover/cart:rotate-180 motion-reduce:transform-none"
-                />
-              )}
-            </span>
-          </button>
+          <CartAction
+            product={product}
+            selectedVariant={selectedVariant}
+            inStock={inStock}
+            hasPrice={hasPrice}
+            setError={setError}
+          />
         </div>
 
         {/* Availability */}
@@ -278,3 +200,91 @@ export default function ProductCard({
     </article>
   );
 }
+
+// Keep cart context updates separate from the image, price and variant list.
+function CartAction({
+  product,
+  selectedVariant,
+  inStock,
+  hasPrice,
+  setError,
+}: {
+  product: Product;
+  selectedVariant: number;
+  inStock: boolean;
+  hasPrice: boolean;
+  setError: (message: string) => void;
+}) {
+  const { addItem } = useCart();
+  const [adding, setAdding] = useState(false);
+  const variant = product.variants?.[selectedVariant];
+  const canAdd = Boolean(variant && inStock && hasPrice);
+
+  const handleAddToCart = async () => {
+    if (!variant || !canAdd || adding) return;
+
+    try {
+      setAdding(true);
+      setError("");
+
+      await addItem(product, variant, 1);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to add to cart.");
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  return (
+    <div className="flex min-w-10 flex-1 justify-end sm:min-w-12">
+      <button
+        type="button"
+        onClick={handleAddToCart}
+        disabled={!canAdd || adding}
+        aria-label={
+          !inStock
+            ? `${product.name} is out of stock`
+            : !hasPrice
+              ? `${product.name} is unavailable`
+              : `Add ${product.name} to cart`
+        }
+        title={
+          !inStock ? "Out of Stock" : !hasPrice ? "Unavailable" : "Add to Cart"
+        }
+        className="group/cart relative inline-flex h-10 max-w-full items-center justify-end overflow-hidden rounded-full bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white [--cart-size:2.5rem] sm:[--cart-size:3rem] @min-[290px]:[clip-path:inset(0_0_0_calc(100%_-_var(--cart-size))_round_999px)] @min-[290px]:hover:[clip-path:inset(0_0_0_0_round_999px)] @min-[290px]:focus-visible:[clip-path:inset(0_0_0_0_round_999px)] transition-[clip-path,scale] duration-200 ease-out motion-reduce:transition-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white sm:h-12"
+      >
+        {/* Expanding Label */}
+
+        <span className="hidden min-w-0 truncate pl-4 font-sans text-sm font-bold opacity-0 transition-opacity duration-150 group-hover/cart:opacity-100 group-focus-visible/cart:opacity-100 motion-reduce:transition-none @min-[290px]:block">
+          {adding
+            ? "Adding..."
+            : !inStock
+              ? "Out of Stock"
+              : !hasPrice
+                ? "Unavailable"
+                : "Add to Cart"}
+        </span>
+
+        {/* Plus Icon */}
+
+        <span className="flex size-10 shrink-0 items-center justify-center sm:size-12">
+          {adding ? (
+            <span
+              aria-hidden="true"
+              className="size-5 animate-spin rounded-full border-2 border-white/25 border-t-white"
+            />
+          ) : (
+            <Plus
+              size={23}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="transition-transform duration-200 motion-safe:group-hover/cart:rotate-180"
+            />
+          )}
+        </span>
+      </button>
+    </div>
+  );
+}
+
+export default memo(ProductCard);
