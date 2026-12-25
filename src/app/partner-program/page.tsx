@@ -405,7 +405,7 @@ function EarningsCalculator({
     >
       {/* Main Calculator */}
 
-      <div className="relative isolate overflow-hidden rounded-[28px] border border-[#DFE7F4] bg-[#FAFBFF]/95 p-5 shadow-[0_20px_60px_rgba(15,23,42,0.10),0_4px_12px_rgba(15,23,42,0.04),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:rounded-[34px] sm:p-7">
+      <div className="relative isolate overflow-hidden rounded-[28px] border border-[#DFE7F4] bg-[#FAFBFF]/95 p-5 shadow-[0_20px_60px_rgba(15,23,42,0.10),0_4px_12px_rgba(15,23,42,0.04),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl max-sm:p-4 sm:rounded-[34px] sm:p-7">
         {/* Calculator Header */}
 
         <header className="flex items-center justify-between gap-3">
@@ -429,7 +429,7 @@ function EarningsCalculator({
 
         {/* Interactive Meter */}
 
-        <div className="mt-6">
+        <div className="mt-6 max-sm:mt-3">
           <EarningsMeter percentage={percentage} commission={commission} />
         </div>
 
@@ -437,7 +437,7 @@ function EarningsCalculator({
             SALES SLIDER
         ========================================== */}
 
-        <div className="mt-6">
+        <div className="mt-6 max-sm:mt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="referral-sales"
@@ -462,7 +462,7 @@ function EarningsCalculator({
             value={referralSales}
             onChange={(event) => setReferralSales(Number(event.target.value))}
             aria-valuetext={formatCurrency(referralSales)}
-            className="pep-earnings-slider mt-5 block h-2 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#3268A8]"
+            className="pep-earnings-slider mt-5 block h-2 w-full cursor-pointer appearance-none rounded-full max-sm:mt-3 focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#3268A8]"
             style={{
               background: `linear-gradient(to right, #173D70 0%, #729ED8 ${percentage}%, #E5ECF7 ${percentage}%, #E5ECF7 100%)`,
             }}
@@ -481,7 +481,7 @@ function EarningsCalculator({
             COMMISSION DETAILS
         ========================================== */}
 
-        <dl className="mt-6 grid grid-cols-2 divide-x divide-[#DFE7F4] rounded-[20px] border border-[#DFE7F4] bg-linear-to-br from-[#F5F7FD] to-[#EBEDFB] py-4 sm:py-5">
+        <dl className="mt-6 grid max-sm:mt-4 max-sm:py-3 grid-cols-2 divide-x divide-[#DFE7F4] rounded-[20px] border border-[#DFE7F4] bg-linear-to-br from-[#F5F7FD] to-[#EBEDFB] py-4 sm:py-5">
           {/* Commission Rate */}
 
           <div className="px-3 text-center sm:px-5">
@@ -528,7 +528,7 @@ function PartnerHero({
   activeRate,
 }: EarningsCalculatorProps) {
   return (
-    <header className="relative isolate overflow-hidden border-b border-[#DFE7F4] bg-[#F5F7FD] px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-12 sm:px-6 lg:px-8 lg:pb-16">
+    <header className="relative isolate overflow-hidden border-b border-[#DFE7F4] bg-[#F5F7FD] px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-12 max-sm:pt-[calc(var(--header-offset,88px)+10px)] max-sm:pb-8 sm:px-6 lg:px-8 lg:pb-16">
       {/* Background Gradient */}
 
       <div
@@ -536,29 +536,29 @@ function PartnerHero({
         className="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(115deg,#F8FAFE_0%,#F3F6FD_38%,#F1F2FC_72%,#EFEDFA_100%)]"
       />
 
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 xl:gap-20">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 max-sm:gap-4 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 xl:gap-20">
         {/* Left Content */}
 
         <div data-aos="fade-up" className="min-w-0 text-center lg:text-left">
           {/* Heading */}
 
-          <h1 className="font-heading text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.06em] text-[#080F1B]">
+          <h1 className="font-heading text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.06em] text-[#080F1B] max-sm:text-[34px]">
             Shared Vision.
-            <span className="mt-1 block">
+            <span className="mt-1 block max-sm:mt-0">
               Greater Reach.
             </span>
           </h1>
 
           {/* Description */}
 
-          <p className="mx-auto mt-4 max-w-lg font-sans text-[15px] leading-[1.8] font-medium tracking-[-0.015em] text-[#526176] sm:text-[17px] lg:mx-0">
+          <p className="mx-auto mt-4 max-w-lg font-sans text-[15px] leading-[1.8] font-medium tracking-[-0.015em] text-[#526176] max-sm:mt-2 max-sm:text-[14px] max-sm:leading-[1.5] sm:text-[17px] lg:mx-0">
             Connect your research community with Pep Dept. and explore
             commission opportunities through qualifying referrals.
           </p>
 
           {/* Action Buttons */}
 
-          <div className="mt-7 flex flex-nowrap items-center justify-center gap-2 sm:gap-3 lg:justify-start">
+          <div className="mt-7 flex flex-nowrap max-sm:mt-3.5 items-center justify-center gap-2 sm:gap-3 lg:justify-start">
             <Link
               href="/contact"
               className="btn-primary h-11! min-w-0! flex-1 px-2! text-[13px]! whitespace-nowrap sm:h-[52px]! sm:flex-none sm:px-7! sm:text-[15px]!"
@@ -581,9 +581,9 @@ function PartnerHero({
             </a>
           </div>
 
-          {/* Program Statistics */}
+          {/* Program Statistics — hidden on phones; the same rates follow below */}
 
-          <dl className="mx-auto mt-9 grid max-w-[500px] grid-cols-3 divide-x divide-[#CBD9ED] border-t border-[#DFE7F4] pt-7 lg:mx-0">
+          <dl className="mx-auto mt-9 grid max-w-[500px] grid-cols-3 divide-x divide-[#CBD9ED] border-t border-[#DFE7F4] pt-7 max-sm:hidden lg:mx-0">
             {[
               ["20%", "First order"],
               ["10%", "Recurring"],

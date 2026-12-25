@@ -149,7 +149,7 @@ function PhoneFrame({ children }: { children: ReactNode }) {
 
             {/* Scrollable Screen */}
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="min-h-0 flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {children}
             </div>
 

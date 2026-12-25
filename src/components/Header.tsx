@@ -386,7 +386,7 @@ export default function Header() {
         <div className="px-3 pt-2 sm:px-6">
           {/* Existing Navigation */}
           <div
-            className={`site-header-container relative isolate mx-auto w-full rounded-full border border-white/80 shadow-[0_6px_24px_rgba(100,80,45,0.06),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-1px_1px_rgba(255,255,255,0.65)] backdrop-saturate-[120%] ${
+            className={`site-header-container ${pathname === "/" ? "" : "site-header-shine"} relative isolate mx-auto w-full rounded-full border border-white/80 shadow-[0_6px_24px_rgba(100,80,45,0.06),inset_0_1.5px_1px_rgba(255,255,255,0.95),inset_0_-1px_1px_rgba(255,255,255,0.65)] backdrop-saturate-[120%] ${
               scrolled
                 ? "max-w-5xl bg-white/70 backdrop-blur-[14px]"
                 : "max-w-7xl bg-white/40 backdrop-blur-[3px]"
