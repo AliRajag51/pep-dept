@@ -108,11 +108,11 @@ const groups = [
 
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   return (
-    <details className="group/faq border-b border-[#EBE5DA] transition-colors duration-300 last:border-b-0 open:bg-[#FCF8F0] hover:bg-[#FCF9F3]">
+    <details className="group/faq border-b border-[#E5ECF7] transition-colors duration-300 last:border-b-0 open:bg-[#F3F5FF] hover:bg-[#F7F9FE]">
       {/* Question */}
 
-      <summary className="flex min-h-[68px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left marker:content-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#A48250] sm:min-h-[76px] sm:px-7 sm:py-5 [&::-webkit-details-marker]:hidden">
-        <span className="font-heading text-[15px] leading-[1.5] font-semibold tracking-[-0.025em] text-[#29251F] transition-colors duration-300 group-open/faq:text-[#896531] sm:text-[17px] lg:text-[18px]">
+      <summary className="flex min-h-[68px] cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left marker:content-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#3268A8] sm:min-h-[76px] sm:px-7 sm:py-5 [&::-webkit-details-marker]:hidden">
+        <span className="font-heading text-[15px] leading-[1.5] font-semibold tracking-[-0.025em] text-[#101D30] transition-colors duration-300 group-open/faq:text-[#24558F] sm:text-[17px] lg:text-[18px]">
           {question}
         </span>
 
@@ -120,7 +120,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
 
         <span
           aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#E9DFCE] bg-[#F8F4EC] text-[#896531] transition-all duration-300 group-hover/faq:border-[#D9B77F] group-open/faq:border-[#D9B77F] group-open/faq:bg-linear-to-br group-open/faq:from-[#EAD1A7] group-open/faq:to-[#D9B77F] group-open/faq:text-[#3B2A12] sm:size-9"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#DFE7F4] bg-[#F1F5FC] text-[#24558F] transition-all duration-300 group-hover/faq:border-[#BFD4F2] group-open/faq:border-[#BFD4F2] group-open/faq:bg-linear-to-br group-open/faq:from-[#E7EAFB] group-open/faq:to-[#BFD4F2] group-open/faq:text-[#102B50] sm:size-9"
         >
           <Plus
             size={18}
@@ -133,7 +133,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
       {/* Answer */}
 
       <div className="px-5 pb-6 sm:px-7 sm:pr-20">
-        <p className="max-w-3xl font-sans text-[14px] leading-[1.85] font-medium tracking-[-0.01em] text-[#6B6050] sm:text-[16px]">
+        <p className="max-w-3xl font-sans text-[14px] leading-[1.85] font-medium tracking-[-0.01em] text-[#485970] sm:text-[16px]">
           {answer}
         </p>
       </div>
@@ -147,7 +147,7 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
 
 export default function FAQsPage() {
   return (
-    <main className="min-h-screen bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white">
+    <main className="min-h-screen bg-linear-to-b from-[#F5F8FE] via-[#FAFBFF] to-white">
       {/* Page Hero */}
 
       <PageHero
@@ -174,13 +174,13 @@ export default function FAQsPage() {
             aria-label="FAQ topics"
             className="mb-9 flex w-full min-w-0 justify-center sm:mb-12"
           >
-            <div className="w-full max-w-full rounded-full border border-[#E9DFCE] bg-[#F7F3EB] p-1 sm:w-fit sm:p-1.5">
+            <div className="w-full max-w-full rounded-full border border-[#DFE7F4] bg-[#F1F3FC] p-1 sm:w-fit sm:p-1.5">
               <div className="faq-topics relative isolate grid w-full grid-cols-3 sm:w-max">
                 {/* Sliding Background */}
 
                 <span
                   aria-hidden="true"
-                  className="faq-slider pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/3 rounded-full border border-[#E9DFCE] bg-white shadow-[0_2px_8px_rgba(137,100,42,0.10)]"
+                  className="faq-slider pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/3 rounded-full border border-[#DFE7F4] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.10)]"
                 />
 
                 {/* Navigation Items */}
@@ -189,13 +189,13 @@ export default function FAQsPage() {
                   <a
                     key={id}
                     href={`#${id}`}
-                    className="faq-topic group/topic relative inline-flex h-10 min-w-0 items-center justify-center gap-2 rounded-full px-1 font-sans text-[12px] font-semibold whitespace-nowrap text-[#675A46] transition-colors duration-300 hover:text-[#352B1D] focus-visible:outline-2 focus-visible:outline-[#A48250] sm:h-11 sm:px-5 sm:text-[14px]"
+                    className="faq-topic group/topic relative inline-flex h-10 min-w-0 items-center justify-center gap-2 rounded-full px-1 font-sans text-[12px] font-semibold whitespace-nowrap text-[#40516B] transition-colors duration-300 hover:text-[#080F1B] focus-visible:outline-2 focus-visible:outline-[#3268A8] sm:h-11 sm:px-5 sm:text-[14px]"
                   >
                     <Icon
                       size={17}
                       strokeWidth={1.7}
                       aria-hidden="true"
-                      className="hidden shrink-0 text-[#A48250] transition-all duration-300 group-hover/topic:scale-110 group-hover/topic:text-[#896531] sm:block"
+                      className="hidden shrink-0 text-[#3268A8] transition-all duration-300 group-hover/topic:scale-110 group-hover/topic:text-[#24558F] sm:block"
                     />
 
                     {/* Mobile Label */}
@@ -232,13 +232,13 @@ export default function FAQsPage() {
                 {/* Category Heading */}
 
                 <header className="mb-4 flex items-center gap-3 sm:mb-5">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-[#E5D1AC] bg-linear-to-br from-[#FBF3E5] to-[#EAD1A7] text-[#896531] sm:size-12">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-[14px] border border-[#DAE4F7] bg-linear-to-br from-[#F5F8FE] to-[#E7EAFB] text-[#24558F] sm:size-12">
                     <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
                   </span>
 
                   <h2
                     id={`${id}-heading`}
-                    className="font-heading text-[22px] leading-tight font-bold tracking-[-0.045em] text-[#211D18] sm:text-[28px]"
+                    className="font-heading text-[22px] leading-tight font-bold tracking-[-0.045em] text-[#080F1B] sm:text-[28px]"
                   >
                     {title}
                   </h2>
@@ -246,7 +246,7 @@ export default function FAQsPage() {
 
                 {/* Accordion Container */}
 
-                <div className="overflow-hidden rounded-[22px] border border-[#E7DCC8] bg-white shadow-[0_5px_20px_rgba(112,80,30,0.035)] sm:rounded-[26px]">
+                <div className="overflow-hidden rounded-[22px] border border-[#DFE7F4] bg-white shadow-[0_5px_20px_rgba(15,23,42,0.035)] sm:rounded-[26px]">
                   {items.map((item) => (
                     <FAQItem
                       key={item.question}
@@ -263,15 +263,15 @@ export default function FAQsPage() {
               CONTACT SUPPORT
           ========================================== */}
 
-          <div className="mt-12 border-t border-[#E9DFCE] pt-10 text-center sm:mt-14 sm:pt-12">
-            <h2 className="font-heading text-[28px] leading-tight font-bold tracking-[-0.05em] text-[#211D18] sm:text-[36px]">
+          <div className="mt-12 border-t border-[#DFE7F4] pt-10 text-center sm:mt-14 sm:pt-12">
+            <h2 className="font-heading text-[28px] leading-tight font-bold tracking-[-0.05em] text-[#080F1B] sm:text-[36px]">
               Still Have{" "}
-              <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
+              <span className="bg-linear-to-r from-[#24558F] via-[#376BA7] to-[#24558F] bg-clip-text text-transparent">
                 Questions?
               </span>
             </h2>
 
-            <p className="mx-auto mt-3 max-w-md font-sans text-[14px] leading-relaxed font-medium text-[#746B5E] sm:text-[16px]">
+            <p className="mx-auto mt-3 max-w-md font-sans text-[14px] leading-relaxed font-medium text-[#526176] sm:text-[16px]">
               Our team is here to help with your inquiries.
             </p>
 

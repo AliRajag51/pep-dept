@@ -79,14 +79,14 @@ export default function ProductCard({
   };
 
   return (
-    <article className="group @container relative flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#e5ddcf] bg-[#fffefa] shadow-[0_2px_8px_rgba(112,87,48,0.035)] transition-all duration-500 hover:-translate-y-1 hover:border-[#cdb184] hover:shadow-[0_12px_32px_rgba(125,94,48,0.12)] motion-reduce:transform-none sm:rounded-[28px]">
+    <article className="group @container relative flex h-full min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.035)] transition-all duration-500 hover:-translate-y-1 hover:border-[#B8C8DE] hover:shadow-[0_12px_32px_rgba(15,23,42,0.10)] motion-reduce:transform-none sm:rounded-[28px]">
       {/* Product Image */}
 
-      <div className="relative isolate aspect-square overflow-hidden rounded-t-[21px] bg-[#f5f1e9] sm:rounded-t-[27px]">
+      <div className="relative isolate aspect-square overflow-hidden rounded-t-[21px] bg-[#F1F4F8] sm:rounded-t-[27px]">
         <Link
           href={`/products/${product.slug}`}
           aria-label={`View ${product.name}`}
-          className="absolute inset-0 block rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#a48250]"
+          className="absolute inset-0 block rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
         >
           {product.image ? (
             <Image
@@ -101,7 +101,7 @@ export default function ProductCard({
               <FlaskConical
                 size={48}
                 strokeWidth={1.2}
-                className="text-[#b6996c]"
+                className="text-[#94A3B8]"
               />
             </div>
           )}
@@ -112,7 +112,7 @@ export default function ProductCard({
         <Link
           href="/coa"
           aria-label="View COA"
-          className="group/coa absolute top-2 left-2 z-20 inline-flex h-6 items-center justify-center gap-1 rounded-full border border-white/70 bg-white/90 px-2 font-sans text-[9px] leading-none font-semibold whitespace-nowrap text-[#49371f] shadow-sm transition-colors duration-300 hover:border-[#d9b77f] hover:bg-[#f7ecda] sm:top-3 sm:left-3 sm:h-7 sm:px-2.5 sm:text-[11px]"
+          className="group/coa absolute top-2 left-2 z-20 inline-flex h-6 items-center justify-center gap-1 rounded-full border border-white/80 bg-white/90 px-2 font-sans text-[9px] leading-none font-semibold whitespace-nowrap text-[#101D30] shadow-sm backdrop-blur-md transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white sm:top-3 sm:left-3 sm:h-7 sm:px-2.5 sm:text-[11px]"
         >
           View COA
         </Link>
@@ -123,7 +123,7 @@ export default function ProductCard({
           type="button"
           onClick={() => onQuickView?.(product)}
           aria-label={`Quick view ${product.name}`}
-          className="group/eye absolute top-2.5 right-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#403629] shadow-[0_3px_10px_rgba(90,65,30,0.08)] transition-all duration-300 hover:scale-105 hover:bg-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48250] sm:top-3.5 sm:right-3.5 sm:size-10"
+          className="group/eye absolute top-2.5 right-2.5 z-20 flex size-8 items-center justify-center rounded-full border border-white/80 bg-white/90 text-[#101D30] shadow-[0_3px_10px_rgba(15,23,42,0.08)] backdrop-blur-md transition-all duration-300 hover:scale-105 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:top-3.5 sm:right-3.5 sm:size-10"
         >
           <Eye
             size={18}
@@ -136,7 +136,7 @@ export default function ProductCard({
       {/* All Product Variations */}
 
       <div className="relative z-10 -mt-4 flex min-h-8 justify-center px-2 sm:-mt-[18px] sm:min-h-9">
-        <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[20px] border border-[#E8DFD1] bg-[#FFFDF8] p-[3px] shadow-[0_3px_10px_rgba(100,75,35,0.09)]">
+        <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-0.5 rounded-[20px] border border-[#E2E8F0] bg-white p-[3px] shadow-[0_3px_10px_rgba(15,23,42,0.08)]">
           {variants.map((item, index) => {
             const selected = variants.length === 1 || selectedVariant === index;
 
@@ -155,10 +155,10 @@ export default function ProductCard({
                 }}
                 aria-pressed={selected}
                 title={item.label}
-                className={`inline-flex h-[26px] shrink-0 items-center justify-center rounded-full px-2 font-sans text-[12px] leading-none font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#A48250] sm:h-7 sm:px-3 sm:text-[13px] ${
+                className={`inline-flex h-[26px] shrink-0 items-center justify-center rounded-full px-2 font-sans text-[12px] leading-none font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-primary sm:h-7 sm:px-3 sm:text-[13px] ${
                   selected
-                    ? "bg-linear-to-br from-[#EAD1A7] to-[#D9B77F] text-[#3B2A12] shadow-[0_1px_4px_rgba(137,100,42,0.12)]"
-                    : "text-[#675A46] hover:bg-[#F2E7D3] hover:text-[#362713]"
+                    ? "bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_2px_5px_rgba(8,15,27,0.16)]"
+                    : "text-[#526176] hover:bg-[#EEF2F7] hover:text-[#101D30]"
                 } ${
                   unavailable
                     ? "cursor-not-allowed opacity-40"
@@ -179,9 +179,9 @@ export default function ProductCard({
 
         <Link
           href={`/products/${product.slug}`}
-          className="block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250]"
+          className="block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <h3 className="font-heading text-[16px] leading-[1.3] font-extrabold tracking-[-0.035em] text-[#29251F] transition-colors duration-300 hover:text-[#98713B] sm:text-[20px] xl:text-[21px]">
+          <h3 className="font-heading text-[16px] leading-[1.3] font-extrabold tracking-[-0.035em] text-[#080F1B] transition-colors duration-300 hover:text-[#24558F] sm:text-[20px] xl:text-[21px]">
             {product.name}
           </h3>
         </Link>
@@ -192,14 +192,14 @@ export default function ProductCard({
           {/* Pricing */}
 
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="font-heading text-[19px] leading-tight font-extrabold tracking-[-0.04em] text-[#866333] tabular-nums sm:text-[23px]">
+            <span className="font-heading text-[19px] leading-tight font-extrabold tracking-[-0.04em] text-[#101D30] tabular-nums sm:text-[23px]">
               {hasPrice ? formatPrice(variant.price) : "Price pending"}
             </span>
 
             {hasPrice &&
               variant.compareAt != null &&
               Number(variant.compareAt) > Number(variant.price) && (
-                <span className="font-sans text-[12px] leading-none font-medium text-[#897e6e] line-through decoration-[#a99b84] tabular-nums sm:text-[14px]">
+                <span className="font-sans text-[12px] leading-none font-medium text-[#64748B] line-through decoration-[#94A3B8] tabular-nums sm:text-[14px]">
                   {formatPrice(variant.compareAt)}
                 </span>
               )}
@@ -225,7 +225,7 @@ export default function ProductCard({
                   ? "Unavailable"
                   : "Add to Cart"
             }
-            className="group/cart relative inline-flex h-10 shrink-0 items-center justify-end overflow-hidden rounded-full bg-linear-to-br from-[#ead0a4] via-[#dfbd86] to-[#cfa566] text-[#392910] shadow-[0_3px_10px_rgba(153,108,42,0.14)] transition-all duration-500 hover:shadow-[0_6px_18px_rgba(153,108,42,0.22)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48250] sm:h-12"
+            className="group/cart relative inline-flex h-10 shrink-0 items-center justify-end overflow-hidden rounded-full bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_3px_10px_rgba(8,15,27,0.14)] transition-all duration-500 hover:shadow-[0_6px_18px_rgba(8,15,27,0.25)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-12"
           >
             {/* Expanding Label */}
 
@@ -245,7 +245,7 @@ export default function ProductCard({
               {adding ? (
                 <span
                   aria-hidden="true"
-                  className="size-5 animate-spin rounded-full border-2 border-[#493318]/25 border-t-[#493318]"
+                  className="size-5 animate-spin rounded-full border-2 border-white/25 border-t-white"
                 />
               ) : (
                 <Plus

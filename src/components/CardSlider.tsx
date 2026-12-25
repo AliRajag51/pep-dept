@@ -62,13 +62,13 @@ function ShowcaseCard({ product }: { product: Product }) {
   };
 
   return (
-    <article className="group relative flex h-[168px] w-[320px] shrink-0 items-stretch gap-3 overflow-hidden rounded-[24px] border border-[#e5d8c1] bg-linear-to-br from-white via-[#fffefa] to-[#faf5ec] p-2 shadow-[0_4px_12px_rgba(128,95,43,0.05)] transition-all duration-500 hover:-translate-y-1 hover:border-[#ccaa73] hover:shadow-[0_12px_30px_rgba(137,100,42,0.14)] motion-reduce:transform-none sm:h-[190px] sm:w-[400px] sm:gap-4 sm:rounded-[28px] sm:p-2.5 lg:h-[204px] lg:w-[430px]">
+    <article className="group relative flex h-[168px] w-[320px] shrink-0 items-stretch gap-3 overflow-hidden rounded-[24px] border border-[#E2E8F0] bg-linear-to-br from-white via-[#FCFDFF] to-[#F5F8FC] p-2 shadow-[0_4px_12px_rgba(15,23,42,0.05)] transition-all duration-500 hover:-translate-y-1 hover:border-[#B8C8DE] hover:shadow-[0_12px_30px_rgba(15,23,42,0.12)] motion-reduce:transform-none sm:h-[190px] sm:w-[400px] sm:gap-4 sm:rounded-[28px] sm:p-2.5 lg:h-[204px] lg:w-[430px]">
       {/* Product Image */}
 
       <Link
         href={productUrl}
         aria-label={`View ${product.name}`}
-        className="relative block w-[125px] shrink-0 overflow-hidden rounded-[18px] bg-[#f5efe4] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#a48250] sm:w-[158px] sm:rounded-[21px] lg:w-[176px]"
+        className="relative block w-[125px] shrink-0 overflow-hidden rounded-[18px] bg-[#F1F4F8] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:w-[158px] sm:rounded-[21px] lg:w-[176px]"
       >
         {product.image ? (
           <Image
@@ -83,7 +83,7 @@ function ShowcaseCard({ product }: { product: Product }) {
             <FlaskConical
               size={44}
               strokeWidth={1.3}
-              className="text-[#b6996c]"
+              className="text-[#94A3B8]"
             />
           </div>
         )}
@@ -95,7 +95,7 @@ function ShowcaseCard({ product }: { product: Product }) {
         <div className="min-w-0">
           {/* Category */}
 
-          <p className="truncate font-sans text-[11px] font-semibold tracking-[0.09em] text-[#89734e] uppercase sm:text-xs">
+          <p className="truncate font-sans text-[11px] font-semibold tracking-[0.09em] text-[#526176] uppercase sm:text-xs">
             {product.category || "Research Peptides"}
           </p>
 
@@ -103,9 +103,9 @@ function ShowcaseCard({ product }: { product: Product }) {
 
           <Link
             href={productUrl}
-            className="mt-1.5 block rounded-sm focus-visible:outline-2 focus-visible:outline-[#a48250]"
+            className="mt-1.5 block rounded-sm focus-visible:outline-2 focus-visible:outline-primary"
           >
-            <h3 className="line-clamp-2 font-heading text-[17px] leading-[1.2] font-extrabold tracking-[-0.04em] text-[#29251f] transition-colors duration-300 group-hover:text-[#876231] sm:text-[21px] lg:text-[22px]">
+            <h3 className="line-clamp-2 font-heading text-[17px] leading-[1.2] font-extrabold tracking-[-0.04em] text-[#080F1B] transition-colors duration-300 group-hover:text-[#24558F] sm:text-[21px] lg:text-[22px]">
               {product.name}
             </h3>
           </Link>
@@ -114,7 +114,7 @@ function ShowcaseCard({ product }: { product: Product }) {
 
           {strength && (
             <div className="mt-2.5 flex items-center gap-1.5 sm:mt-3">
-              <span className="inline-flex min-h-7 items-center justify-center rounded-full border border-[#e3cca4] bg-linear-to-br from-[#f5e8d0] to-[#ead3a9] px-3 py-1 font-sans text-xs leading-tight font-bold text-[#63471e] sm:min-h-[30px] sm:px-3.5 sm:text-[13px]">
+              <span className="inline-flex min-h-7 items-center justify-center rounded-full border border-[#172B46] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] px-3 py-1 font-sans text-xs leading-tight font-bold text-white shadow-[0_2px_5px_rgba(8,15,27,0.10)] sm:min-h-[30px] sm:px-3.5 sm:text-[13px]">
                 {strength}
               </span>
 
@@ -122,7 +122,7 @@ function ShowcaseCard({ product }: { product: Product }) {
                 <Link
                   href={productUrl}
                   aria-label={`View ${variants.length - 1} more strengths`}
-                  className="inline-flex h-7 items-center justify-center rounded-full border border-[#e8dfd0] bg-[#faf7f0] px-2.5 font-sans text-xs font-semibold text-[#78664a] transition-colors duration-300 hover:border-[#ceb07c] hover:bg-[#f1e3ca] sm:h-[30px]"
+                  className="inline-flex h-7 items-center justify-center rounded-full border border-[#DCE3ED] bg-[#F1F4F8] px-2.5 font-sans text-xs font-semibold text-[#526176] transition-colors duration-300 hover:border-[#B8C8DE] hover:bg-[#E5ECF5] hover:text-[#101D30] sm:h-[30px]"
                 >
                   +{variants.length - 1}
                 </Link>
@@ -139,12 +139,12 @@ function ShowcaseCard({ product }: { product: Product }) {
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
             {formatPrice(price) ? (
               <>
-                <span className="font-heading text-[19px] leading-none font-extrabold tracking-[-0.04em] text-[#866333] tabular-nums sm:text-[23px]">
+                <span className="font-heading text-[19px] leading-none font-extrabold tracking-[-0.04em] text-[#101D30] tabular-nums sm:text-[23px]">
                   {formatPrice(price)}
                 </span>
 
                 {hasDiscount && (
-                  <span className="font-sans text-xs leading-none font-medium text-[#938675] line-through decoration-[#ae9d83] tabular-nums sm:text-sm">
+                  <span className="font-sans text-xs leading-none font-medium text-[#64748B] line-through decoration-[#94A3B8] tabular-nums sm:text-sm">
                     {formatPrice(compareAt)}
                   </span>
                 )}
@@ -164,12 +164,13 @@ function ShowcaseCard({ product }: { product: Product }) {
             disabled={!canAdd}
             aria-label={`Add ${product.name} to cart`}
             title={canAdd ? "Add to Cart" : "Unavailable"}
-            className="group/cart relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#ecd5ac] via-[#dfbc83] to-[#cba064] text-[#3b2a12] shadow-[0_3px_10px_rgba(153,108,42,0.14)] transition-all duration-300 enabled:hover:scale-105 enabled:hover:shadow-[0_6px_16px_rgba(153,108,42,0.25)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48250] sm:size-12"
+            className="group/cart relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_3px_10px_rgba(8,15,27,0.14)] transition-all duration-300 enabled:hover:scale-105 enabled:hover:shadow-[0_6px_16px_rgba(8,15,27,0.25)] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-12"
           >
             <ShoppingBag
               size={20}
               strokeWidth={1.8}
-              className="absolute transition-transform duration-500 group-hover/cart:-translate-y-12 motion-reduce:translate-y-0"
+              aria-hidden="true"
+              className="absolute transition-transform duration-500 motion-safe:group-hover/cart:-translate-y-12"
             />
 
             <Plus
@@ -214,80 +215,53 @@ export default function CardSlider({
 
   if (!sortedProducts.length) return null;
 
-return (
-  <section
-    id="research-favorites"
-    aria-labelledby="research-favorites-title"
-    className="relative isolate overflow-hidden bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] py-12 md:py-14"
-  >
-    {/* Section Header */}
-
-    <header className="mx-auto mb-5 max-w-3xl px-5 text-center sm:mb-7">
-      <h2
-        id="research-favorites-title"
-        data-aos="fade-up"
-        className="section-heading tracking-[-0.055em] text-[#FFF9EF]!"
-      >
-        Discover{" "}
-        <span className="bg-linear-to-r from-[#EAD1A7] via-[#F5DFB8] to-[#D4AB6A] bg-clip-text text-transparent!">
-          More.
-        </span>
-      </h2>
-
-      <p
-        data-aos="fade-up"
-        data-aos-delay="100"
-        className="mx-auto mt-3 max-w-[520px] font-sans text-[15px] leading-relaxed font-medium tracking-[-0.015em] text-[#D5C9B7] sm:text-[17px]"
-      >
-        Explore more from the Pep Dept. collection.
-      </p>
-    </header>
-
-    {/* Continuous Product Marquee */}
-
-    <div
-      data-aos="fade-up"
-      data-aos-delay="150"
-      className="relative mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 lg:px-8"
+  return (
+    <section
+      id="research-favorites"
+      aria-labelledby="research-favorites-title"
+      className="relative isolate overflow-hidden bg-linear-to-b from-transparent via-[#EEF3FA] to-transparent py-6"
     >
-      <div
-        onFocusCapture={() => setIsFocused(true)}
-        onBlurCapture={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) {
-            setIsFocused(false);
-          }
-        }}
-        className="flex w-full flex-col gap-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] motion-reduce:hidden lg:[mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
-      >
-        {/* First Row — Left */}
+      {/* Section Header */}
 
-        <Marquee
-          speed={38}
-          direction="left"
-          pauseOnHover
-          pauseOnClick
-          play={!isFocused}
-          gradient={false}
-          autoFill
+      <header className="mx-auto mb-5 max-w-3xl px-5 text-center sm:mb-7">
+        <h2
+          id="research-favorites-title"
+          data-aos="fade-up"
+          className="section-heading tracking-[-0.055em] text-[#080F1B]!"
         >
-          {sortedProducts
-            .filter((_, index) => index % 2 === 0)
-            .map((product) => (
-              <div
-                key={product.id ?? product.slug}
-                className="mx-2 py-2 sm:mx-2.5 sm:py-2.5 lg:mx-3"
-              >
-                <ShowcaseCard product={product} />
-              </div>
-            ))}
-        </Marquee>
+          Discover <span className="!">More.</span>
+        </h2>
 
-        {/* Second Row — Right */}
+        <p
+          data-aos="fade-up"
+          data-aos-delay="100"
+          className="mx-auto mt-3 max-w-[520px] font-sans text-base leading-relaxed font-medium tracking-[-0.015em] text-muted md:text-xl"
+        >
+          Explore more from the Pep Dept. collection.
+        </p>
+      </header>
 
-        {sortedProducts.length > 1 && (
+      {/* Continuous Product Marquee */}
+
+      <div
+        data-aos="fade-up"
+        data-aos-delay="150"
+        className="relative mx-auto max-w-7xl overflow-hidden px-4 sm:px-6 lg:px-8"
+      >
+        <div
+          onFocusCapture={() => setIsFocused(true)}
+          onBlurCapture={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) {
+              setIsFocused(false);
+            }
+          }}
+          className="flex w-full flex-col gap-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)] motion-reduce:hidden lg:[mask-image:linear-gradient(to_right,transparent,black_7%,black_93%,transparent)]"
+        >
+          {/* First Row — Left */}
+
           <Marquee
             speed={38}
-            direction="right"
+            direction="left"
             pauseOnHover
             pauseOnClick
             play={!isFocused}
@@ -295,7 +269,7 @@ return (
             autoFill
           >
             {sortedProducts
-              .filter((_, index) => index % 2 !== 0)
+              .filter((_, index) => index % 2 === 0)
               .map((product) => (
                 <div
                   key={product.id ?? product.slug}
@@ -305,32 +279,59 @@ return (
                 </div>
               ))}
           </Marquee>
-        )}
+
+          {/* Second Row — Right */}
+
+          {sortedProducts.length > 1 && (
+            <Marquee
+              speed={38}
+              direction="right"
+              pauseOnHover
+              pauseOnClick
+              play={!isFocused}
+              gradient={false}
+              autoFill
+            >
+              {sortedProducts
+                .filter((_, index) => index % 2 !== 0)
+                .map((product) => (
+                  <div
+                    key={product.id ?? product.slug}
+                    className="mx-2 py-2 sm:mx-2.5 sm:py-2.5 lg:mx-3"
+                  >
+                    <ShowcaseCard product={product} />
+                  </div>
+                ))}
+            </Marquee>
+          )}
+        </div>
+
+        {/* Reduced Motion — Manual Scrolling */}
+
+        <div className="hidden snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-5 motion-reduce:flex">
+          {sortedProducts.map((product) => (
+            <div
+              key={product.id ?? product.slug}
+              className="shrink-0 snap-start"
+            >
+              <ShowcaseCard product={product} />
+            </div>
+          ))}
+        </div>
       </div>
 
-      {/* Reduced Motion — Manual Scrolling */}
+      {/* Explore Collection */}
 
-      <div className="hidden snap-x snap-mandatory gap-4 overflow-x-auto px-4 py-5 motion-reduce:flex">
-        {sortedProducts.map((product) => (
-          <div key={product.id ?? product.slug} className="shrink-0 snap-start">
-            <ShowcaseCard product={product} />
-          </div>
-        ))}
+      <div
+        data-aos="fade-up"
+        data-aos-delay="200"
+        className="mt-5 flex justify-center sm:mt-7"
+      >
+        <Link href="/shop" className="btn-primary">
+          Explore All Products
+          <ArrowUpRight size={20} strokeWidth={2} aria-hidden="true" />
+        </Link>
       </div>
-    </div>
-
-    {/* Explore Collection */}
-
-    <div
-      data-aos="fade-up"
-      data-aos-delay="200"
-      className="mt-5 flex justify-center sm:mt-7"
-    >
-      <Link href="/shop" className="btn-primary">
-        Explore All Products
-        <ArrowUpRight size={20} strokeWidth={2} />
-      </Link>
-    </div>
-  </section>
-);
+    </section>
+  );
 }

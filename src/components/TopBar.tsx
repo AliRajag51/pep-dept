@@ -19,13 +19,13 @@ function OfferContent() {
         <BadgePercent
           size={19}
           strokeWidth={1.8}
-          className="shrink-0 text-[#E5C58E]"
+          className="shrink-0 text-[#A9C8F5]"
           aria-hidden="true"
         />
 
-        <span className="font-heading text-[14px] leading-none font-extrabold tracking-[-0.035em] text-[#FFF9EF] xl:text-[15px]">
+        <span className="font-heading text-[14px] leading-none font-extrabold tracking-[-0.035em] text-white xl:text-[15px]">
           Buy More,{" "}
-          <span className="bg-linear-to-r from-[#EAD1A7] via-[#F5DFB8] to-[#D4AB6A] bg-clip-text text-transparent">
+          <span className="bg-linear-to-r from-[#B8D5FF] via-[#E1EDFF] to-[#A5C7FA] bg-clip-text text-transparent">
             Save More
           </span>
         </span>
@@ -36,18 +36,18 @@ function OfferContent() {
       {offers.map((offer) => (
         <div
           key={offer.quantity}
-          className="group/offer relative isolate flex h-[29px] shrink-0 items-center justify-center gap-2.5 overflow-hidden rounded-full border border-[#E5C58E]/20 bg-linear-to-b from-white/8 to-white/3 px-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.04)] transition-all duration-500 ease-out hover:border-[#E5C58E]/40 hover:from-[#E5C58E]/15 hover:to-[#E5C58E]/5 sm:px-4"
+          className="group/offer relative isolate flex h-[29px] shrink-0 items-center justify-center gap-2.5 overflow-hidden rounded-full border border-[#B8D5FF]/20 bg-linear-to-b from-white/10 to-white/4 px-3.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.06)] transition-all duration-500 ease-out hover:border-[#B8D5FF]/40 hover:from-[#B8D5FF]/20 hover:to-[#B8D5FF]/8 sm:px-4"
         >
           {/* Smooth Hover Shine */}
 
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/3 -translate-x-[150%] -skew-x-12 bg-linear-to-r from-transparent via-[#F7DEB2]/10 to-transparent transition-transform duration-700 ease-out group-hover/offer:translate-x-[400%] motion-reduce:hidden"
+            className="pointer-events-none absolute inset-y-0 left-0 -z-10 w-1/3 -translate-x-[150%] -skew-x-12 bg-linear-to-r from-transparent via-white/12 to-transparent transition-transform duration-700 ease-out group-hover/offer:translate-x-[400%] motion-reduce:hidden"
           />
 
           {/* Quantity */}
 
-          <span className="font-sans text-[13px] leading-none font-semibold tracking-[-0.015em] text-[#F0E7D9] transition-colors duration-300 group-hover/offer:text-white sm:text-[14px]">
+          <span className="font-sans text-[13px] leading-none font-semibold tracking-[-0.015em] text-[#E2E8F0] transition-colors duration-300 group-hover/offer:text-white sm:text-[14px]">
             {offer.quantity}
           </span>
 
@@ -55,7 +55,7 @@ function OfferContent() {
 
           <span
             aria-hidden="true"
-            className="h-3.5 w-px shrink-0 bg-[#E5C58E]/25"
+            className="h-3.5 w-px shrink-0 bg-[#B8D5FF]/25"
           />
 
           {/* Offer */}
@@ -63,8 +63,8 @@ function OfferContent() {
           <span
             className={`font-heading leading-none font-extrabold tracking-[-0.025em] transition-colors duration-300 ${
               offer.discount === "Standard"
-                ? "text-[12px] text-[#C8BCA9] sm:text-[13px]"
-                : "text-[14px] text-[#EAC993] group-hover/offer:text-[#FFF0D2] sm:text-[15px]"
+                ? "text-[12px] text-[#B4C2D6] sm:text-[13px]"
+                : "text-[14px] text-[#B8D5FF] group-hover/offer:text-[#E1EDFF] sm:text-[15px]"
             }`}
           >
             {offer.discount}
@@ -77,7 +77,7 @@ function OfferContent() {
 
 export default function TopBar() {
   return (
-    <div className="relative isolate flex h-10 w-full shrink-0 items-center overflow-hidden bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)]">
+    <div className="relative isolate flex h-10 w-full shrink-0 items-center overflow-hidden bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)]">
       {/* Desktop */}
 
       <div className="mx-auto hidden h-full w-full max-w-7xl items-center justify-center lg:flex">
@@ -107,11 +107,11 @@ export default function TopBar() {
         </div>
       </div>
 
-      {/* Champagne Bottom Border */}
+      {/* Subtle Blue Bottom Border */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-[#E5C58E]/40 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-[#B8D5FF]/35 to-transparent"
       />
     </div>
   );

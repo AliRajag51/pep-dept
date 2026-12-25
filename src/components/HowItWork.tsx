@@ -167,7 +167,7 @@ export default function HowItWork() {
       ref={sectionRef}
       id="how-it-works"
       aria-labelledby="how-it-works-heading"
-      className="relative isolate w-full overflow-hidden  px-4 py-10 sm:px-6 lg:px-8"
+      className="relative isolate w-full overflow-hidden px-4 py-10 sm:px-6 lg:px-8"
     >
       <div className="relative mx-auto w-full max-w-7xl">
         {/* Section Header */}
@@ -176,18 +176,15 @@ export default function HowItWork() {
           <h2
             id="how-it-works-heading"
             data-aos="fade-up"
-            className="section-heading tracking-[-0.055em] text-text"
+            className="section-heading tracking-[-0.055em] text-[#080F1B]!"
           >
-            From Cart to{" "}
-            <span className="bg-linear-to-r from-[#896531] via-[#ae8952] to-[#896531] bg-clip-text text-transparent">
-              Doorstep.
-            </span>
+            From Cart to <span className="!">Doorstep.</span>
           </h2>
 
           <p
             data-aos="fade-up"
             data-aos-delay="100"
-            className="mx-auto mt-3 max-w-xl font-sans text-md leading-relaxed tracking-[-0.015em] text-[#746b5e] md:text-xl"
+            className="mx-auto mt-3 max-w-xl font-sans text-base leading-relaxed tracking-[-0.015em] text-muted md:text-xl"
           >
             Five simple steps from checkout to delivery.
           </p>
@@ -197,61 +194,75 @@ export default function HowItWork() {
 
         <ol
           ref={journeyRef}
-          className="relative mx-auto mt-10 grid max-w-[560px] grid-cols-1 lg:mt-14 lg:max-w-none lg:grid-cols-5"
+          className="relative mx-auto mt-8 grid max-w-[560px] grid-cols-1 gap-7 lg:mt-12 lg:max-w-none lg:grid-cols-5 lg:gap-6 xl:gap-8"
         >
           {steps.map((step, index) => {
             const Icon = step.icon;
             const isLast = index === steps.length - 1;
 
             return (
-              <li
-                key={step.number}
-                className={`group relative flex min-w-0 items-start gap-5 lg:flex-col lg:items-center lg:gap-0 ${
-                  !isLast ? "pb-8 lg:pb-0" : ""
-                }`}
-              >
-                {/* Connecting Journey Line */}
+              <li key={step.number} className="group relative flex min-w-0">
+                {/* Connecting Line */}
 
                 {!isLast && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute top-8 bottom-[-32px] left-8 z-0 w-[2px] -translate-x-1/2 overflow-hidden bg-[#e9dfce] lg:top-10 lg:bottom-auto lg:left-1/2 lg:h-[2px] lg:w-full lg:translate-x-0 lg:-translate-y-1/2"
+                    className="pointer-events-none absolute top-full left-1/2 z-10 flex h-7 w-px -translate-x-1/2 items-center justify-center lg:top-1/2 lg:left-full lg:h-px lg:w-6 lg:translate-x-0 lg:-translate-y-1/2 xl:w-8"
                   >
-                    <div className="journey-line size-full bg-linear-to-b from-[#d9bc88] via-[#b98f50] to-[#ddc597] lg:bg-linear-to-r" />
+                    {/* Journey Line */}
+
+                    <div className="absolute inset-0 overflow-hidden bg-[#D6E0EE]">
+                      <div className="journey-line size-full bg-linear-to-b from-[#B8C9DF] via-[#6486B0] to-[#B8C9DF] lg:bg-linear-to-r" />
+                    </div>
+
+                    {/* Directional Arrow */}
+
+                    <span className="relative z-10 flex size-5 shrink-0 items-center justify-center rounded-full border border-[#DCE5F1] bg-[#F8FAFC] text-[#24558F] transition-all duration-300 group-hover:border-[#173D70] group-hover:bg-[#173D70] group-hover:text-white xl:size-6">
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="rotate-90 lg:rotate-0"
+                      >
+                        <path d="M5 12h14" />
+                        <path d="m12 5 7 7-7 7" />
+                      </svg>
+                    </span>
                   </div>
                 )}
 
-                {/* Icon Container */}
+                {/* Step Card */}
 
-                <div className="journey-icon relative z-10 shrink-0">
-                  <div className="relative flex size-16 items-center justify-center rounded-[22px] border border-[#dfc79e] bg-linear-to-br from-[#fffaf1] via-[#f3e5ca] to-[#e5c894] shadow-[0_6px_18px_rgba(151,112,52,0.12),inset_0_2px_2px_rgba(255,255,255,0.85)] transition-all duration-500 group-hover:-translate-y-1.5 group-hover:shadow-[0_12px_24px_rgba(151,112,52,0.2)] motion-reduce:transform-none lg:size-20 lg:rounded-[26px]">
-                    {/* Lucide Icon */}
+                <div className="relative flex w-full min-w-0 items-center gap-4 overflow-hidden rounded-[20px] border border-[#E2E8F0] bg-linear-to-br from-white via-[#FCFDFF] to-[#F5F8FC] p-4 shadow-[0_3px_12px_rgba(15,23,42,0.035)] transition-all duration-500 ease-out group-hover:border-[#B8C8DE] group-hover:shadow-[0_10px_28px_rgba(15,23,42,0.09)] sm:gap-5 sm:p-5 lg:flex-col lg:items-center lg:gap-0 lg:rounded-[24px] lg:px-4 lg:py-7 lg:text-center xl:px-5 xl:py-8">
+                  {/* Icon Container */}
 
-                    <Icon
-                      size={32}
-                      strokeWidth={1.55}
-                      aria-hidden="true"
-                      className="size-7 text-[#735126] transition-transform duration-500 group-hover:scale-110 motion-reduce:transform-none lg:size-[35px]"
-                    />
-
-                    {/* Step Number */}
-
-                    <span className="journey-number absolute -top-2 -right-2 flex size-7 items-center justify-center rounded-full border-[3px] border-[#faf6ef] bg-linear-to-br from-[#e4c48f] to-[#c99d5d] font-sans text-[11px] leading-none font-extrabold text-[#392810] lg:size-8 lg:text-xs">
-                      {step.number}
-                    </span>
+                  <div className="journey-icon relative shrink-0">
+                    <div className="flex size-[52px] items-center justify-center rounded-[16px] border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] shadow-[0_4px_12px_rgba(8,15,27,0.12)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_8px_20px_rgba(8,15,27,0.18)] motion-reduce:transform-none sm:size-[56px] lg:size-[62px] lg:rounded-[19px]">
+                      <Icon
+                        size={28}
+                        strokeWidth={1.6}
+                        aria-hidden="true"
+                        className="size-6 text-[#E2EDFF] transition-transform duration-500 group-hover:scale-110 motion-reduce:transform-none sm:size-7 lg:size-[29px]"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                {/* Step Content */}
+                  {/* Step Content */}
 
-                <div className="journey-content relative min-w-0 flex-1 pt-0.5 lg:mt-6 lg:w-full lg:px-4 lg:pt-0 lg:text-center">
-                  <h3 className="font-heading text-[18px] leading-tight font-extrabold tracking-[-0.035em] text-[#30291f] transition-colors duration-300 group-hover:text-[#926c34] lg:text-[19px] xl:text-[21px]">
-                    {step.title}
-                  </h3>
+                  <div className="journey-content relative min-w-0 flex-1 lg:mt-5 lg:w-full">
+                    <h3 className="pr-6 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.035em] text-[#080F1B] transition-colors duration-300 group-hover:text-primary sm:text-[18px] lg:pr-0 lg:text-[18px] xl:text-[20px]">
+                      {step.title}
+                    </h3>
 
-                  <p className="mt-2 max-w-[320px] font-sans text-[15px] leading-[1.6] tracking-[-0.01em] text-[#746b5e] lg:mx-auto lg:max-w-[220px]">
-                    {step.description}
-                  </p>
+                    <p className="mt-1.5 max-w-[340px] font-sans text-[14px] leading-[1.6] tracking-[-0.01em] text-muted sm:text-[15px] lg:mx-auto lg:mt-2 lg:max-w-[210px]">
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
               </li>
             );

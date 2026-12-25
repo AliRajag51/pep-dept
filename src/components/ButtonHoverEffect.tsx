@@ -25,13 +25,13 @@ export default function ButtonHoverEffect() {
           border-radius: 9999px;
 
           background: linear-gradient(
-            120deg,
-            #c69d62 0%,
-            #dfbc85 45%,
-            #d4aa6d 100%
+            125deg,
+            #101d30 0%,
+            #080f1b 45%,
+            #030609 100%
           );
 
-          color: #302211;
+          color: #f8fafc;
 
           font-family: var(--font-figtree), sans-serif;
           font-size: 15px;
@@ -43,7 +43,9 @@ export default function ButtonHoverEffect() {
 
           cursor: pointer;
 
-          box-shadow: 0 5px 14px rgba(144, 101, 39, 0.12);
+          box-shadow:
+            0 5px 14px rgba(8, 15, 27, 0.14),
+            inset 0 0 0 1px rgba(148, 184, 232, 0.12);
 
           transition:
             transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
@@ -60,7 +62,7 @@ export default function ButtonHoverEffect() {
           padding-right: 62px;
         }
 
-        /* Expanding Ivory Circle */
+        /* Expanding Navy Circle */
 
         .btn-primary::before {
           content: "";
@@ -76,7 +78,14 @@ export default function ButtonHoverEffect() {
           border-radius: 9999px;
           pointer-events: none;
 
-          background: linear-gradient(135deg, #fffaf1 0%, #f5e8d1 100%);
+          background: linear-gradient(
+            135deg,
+            #223b5c 0%,
+            #172b46 50%,
+            #101d30 100%
+          );
+
+          box-shadow: inset 0 0 0 1px rgba(184, 213, 255, 0.18);
 
           transform: translateY(-50%) scale(0);
 
@@ -101,23 +110,28 @@ export default function ButtonHoverEffect() {
           width: 20px;
           height: 20px;
 
-          color: #493318;
+          color: #dbeafe;
 
           transform: translateY(-50%);
 
-          transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+          transition:
+            transform 0.6s cubic-bezier(0.65, 0, 0.35, 1),
+            color 0.4s ease;
         }
 
-        /* Hover Interaction */
+        /* ==========================================
+           HOVER INTERACTION
+        ========================================== */
 
         @media (hover: hover) and (pointer: fine) {
           .btn-primary:not(:disabled):not([aria-disabled="true"]):hover {
             transform: translateY(-2px);
-            color: #35240f;
+            color: #ffffff;
 
             box-shadow:
-              0 8px 22px rgba(144, 101, 39, 0.15),
-              0 2px 5px rgba(144, 101, 39, 0.05);
+              0 8px 22px rgba(8, 15, 27, 0.2),
+              0 2px 5px rgba(8, 15, 27, 0.08),
+              inset 0 0 0 1px rgba(184, 213, 255, 0.22);
           }
 
           .btn-primary:not(:disabled):not(
@@ -131,6 +145,7 @@ export default function ButtonHoverEffect() {
 
           .btn-primary:not(:disabled):not([aria-disabled="true"]):hover
             > svg:last-child {
+            color: #ffffff;
             transform: translateY(-50%) rotate(360deg);
           }
         }
@@ -146,7 +161,7 @@ export default function ButtonHoverEffect() {
         /* Keyboard Accessibility */
 
         .btn-primary:focus-visible {
-          outline: 2px solid #aa8247;
+          outline: 2px solid #3268a8;
           outline-offset: 4px;
         }
 
@@ -159,7 +174,9 @@ export default function ButtonHoverEffect() {
           box-shadow: none;
         }
 
-        /* Desktop */
+        /* ==========================================
+           DESKTOP
+        ========================================== */
 
         @media (min-width: 640px) {
           .btn-primary {
@@ -182,7 +199,9 @@ export default function ButtonHoverEffect() {
           }
         }
 
-        /* Reduced Motion */
+        /* ==========================================
+           REDUCED MOTION
+        ========================================== */
 
         @media (prefers-reduced-motion: reduce) {
           .btn-primary,

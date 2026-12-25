@@ -2,7 +2,7 @@
 
 import { useState, useId } from "react";
 import Link from "next/link";
-import { Plus, ArrowUpRight } from "lucide-react";
+import { Plus } from "lucide-react";
 
 const faqs = [
   {
@@ -29,7 +29,7 @@ const faqs = [
         or quality issue, please{" "}
         <Link
           href="/contact"
-          className="font-semibold text-[#89642e] underline decoration-[#d5b681] underline-offset-2 transition-colors hover:text-[#49371f]"
+          className="font-semibold text-[#24558F] underline decoration-[#94B8E8] underline-offset-2 transition-colors duration-300 hover:text-[#080F1B] hover:decoration-[#080F1B]"
         >
           contact our team
         </Link>{" "}
@@ -65,8 +65,8 @@ function FAQItem({
     <article
       className={`group relative overflow-hidden rounded-[18px] border transition-all duration-500 sm:rounded-[22px] ${
         isOpen
-          ? "border-[#dfc79d] bg-linear-to-br from-[#fffefa] via-[#faf4e9] to-[#f4e7cf] shadow-[0_6px_22px_rgba(137,100,42,0.07)]"
-          : "border-[#eae3d7] bg-[#fffefa] hover:border-[#d8bd8e] hover:bg-[#fcf8f1]"
+          ? "border-[#B8CDE8] bg-linear-to-br from-white via-[#F5F8FC] to-[#E9F1FC] shadow-[0_6px_22px_rgba(15,23,42,0.065)]"
+          : "border-[#E2E8F0] bg-white hover:border-[#B8C8DE] hover:bg-[#F8FAFC] hover:shadow-[0_4px_14px_rgba(15,23,42,0.04)]"
       }`}
     >
       {/* Question */}
@@ -78,13 +78,13 @@ function FAQItem({
           aria-expanded={isOpen}
           aria-controls={contentId}
           onClick={onToggle}
-          className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#b28d53] sm:px-6 sm:py-5"
+          className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:px-6 sm:py-5"
         >
           <span
             className={`min-w-0 flex-1 font-heading text-[16px] leading-[1.4] font-bold tracking-[-0.03em] transition-colors duration-300 sm:text-[19px] ${
               isOpen
-                ? "text-[#805b28]"
-                : "text-[#30291f] group-hover:text-[#89642e]"
+                ? "text-[#173D70]"
+                : "text-[#080F1B] group-hover:text-[#24558F]"
             }`}
           >
             {faq.question}
@@ -94,10 +94,10 @@ function FAQItem({
 
           <span
             aria-hidden="true"
-            className={`flex size-9 shrink-0 items-center justify-center rounded-full transition-all duration-500 sm:size-10 ${
+            className={`flex size-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 sm:size-10 ${
               isOpen
-                ? "bg-linear-to-br from-[#ead1a5] to-[#d2aa6c] text-[#3b2a12] shadow-[0_3px_10px_rgba(153,108,42,0.12)]"
-                : "bg-[#f5eee1] text-[#8b6935] group-hover:bg-[#ecdbbc]"
+                ? "border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_3px_10px_rgba(8,15,27,0.15)]"
+                : "border-[#E2E8F0] bg-[#F1F4F8] text-[#173D70] group-hover:border-[#B8CDE8] group-hover:bg-[#E5EEF9]"
             }`}
           >
             <Plus
@@ -125,7 +125,7 @@ function FAQItem({
       >
         <div className="min-h-0 overflow-hidden">
           <div className="px-4 pb-5 sm:px-6 sm:pb-6">
-            <p className="max-w-[740px] font-sans text-[15px] leading-[1.7] tracking-[-0.01em] text-[#706655] sm:text-base">
+            <p className="max-w-[740px] font-sans text-[15px] leading-[1.7] tracking-[-0.01em] text-muted sm:text-base">
               {faq.answer}
             </p>
           </div>
@@ -146,7 +146,7 @@ export default function FAQ() {
     <section
       id="faqs"
       aria-labelledby="faq-heading"
-      className="relative w-full overflow-hidden bg-linear-to-b from-[#fffdfb] via-[#F8F1E4] to-[#FFFDF9] px-4 py-10 sm:px-6 lg:px-8"
+      className="relative isolate w-full overflow-hidden bg-linear-to-b from-transparent via-[#EEF3FA] to-transparent px-4 py-10 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-[900px]">
         {/* Section Heading */}
@@ -157,15 +157,12 @@ export default function FAQ() {
         >
           <h2
             id="faq-heading"
-            className="section-heading tracking-[-0.055em] text-text"
+            className="section-heading tracking-[-0.055em] text-[#080F1B]!"
           >
-            Common{" "}
-            <span className="bg-linear-to-r from-[#896531] via-[#ae8952] to-[#896531] bg-clip-text text-transparent">
-              Questions.
-            </span>
+            Common <span className="!">Questions.</span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-xl font-sans text-md leading-relaxed tracking-[-0.015em] text-[#746b5e] md:text-xl">
+          <p className="mx-auto mt-3 max-w-xl font-sans text-base leading-relaxed tracking-[-0.015em] text-muted md:text-xl">
             Find answers about our products, shipping and policies.
           </p>
         </header>

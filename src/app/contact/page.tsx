@@ -55,10 +55,10 @@ const subjects = [
 ========================================== */
 
 const inputClass =
-  "h-[52px] w-full rounded-2xl border border-[#E6DCCB] bg-[#FAF7F0] px-4 font-sans text-base font-medium text-[#29251F] transition-all duration-300 outline-none placeholder:text-[#958875] hover:border-[#D6BE94] focus:border-[#C6A36A] focus:bg-white focus:shadow-[0_0_0_4px_rgba(198,163,106,0.12)] sm:text-[15px]";
+  "h-[52px] w-full rounded-2xl border border-[#DFE7F4] bg-[#F5F8FE] px-4 font-sans text-base font-medium text-[#101D30] transition-all duration-300 outline-none placeholder:text-[#617089] hover:border-[#B6CBE8] focus:border-[#3268A8] focus:bg-white sm:text-[15px]";
 
 const labelClass =
-  "mb-2.5 block font-sans text-[14px] font-bold text-[#352B1D]";
+  "mb-2.5 block font-sans text-[14px] font-bold text-[#101D30]";
 
 /* ==========================================
    CONTACT METHOD CARD
@@ -83,18 +83,18 @@ function ContactMethod({
     <>
       {/* Icon */}
 
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-[15px] border border-[#E5D1AC] bg-linear-to-br from-[#FFFDF9] to-[#F0DFC0] text-[#896531] shadow-[0_3px_8px_rgba(137,101,49,0.06)] transition-all duration-300 group-hover:border-[#D9B77F] group-hover:from-[#F5E9D5] group-hover:to-[#EAD1A7] sm:size-12">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-[15px] border border-[#D4E1F5] bg-linear-to-br from-[#FAFBFF] to-[#DCE9FA] text-[#24558F] shadow-[0_3px_8px_rgba(15,23,42,0.06)] transition-all duration-300 group-hover:border-[#B6CBE8] group-hover:from-[#EFEDFC] group-hover:to-[#DCE9FA] sm:size-12">
         <Icon size={22} strokeWidth={1.7} />
       </span>
 
       {/* Content */}
 
       <div className="min-w-0 flex-1">
-        <h3 className="font-sans text-[11px] font-bold tracking-[0.12em] text-[#896531] uppercase">
+        <h3 className="font-sans text-[11px] font-bold tracking-[0.12em] text-[#24558F] uppercase">
           {title}
         </h3>
 
-        <div className="mt-1 font-sans text-[14px] leading-[1.6] font-semibold wrap-break-word text-[#30291F] sm:text-[15px]">
+        <div className="mt-1 font-sans text-[14px] leading-[1.6] font-semibold wrap-break-word text-[#101D30] sm:text-[15px]">
           {children}
         </div>
       </div>
@@ -105,14 +105,14 @@ function ContactMethod({
         <ArrowUpRight
           size={19}
           strokeWidth={1.7}
-          className="shrink-0 text-[#A48250] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="shrink-0 text-[#3268A8] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       )}
     </>
   );
 
   const className =
-    "group flex min-w-0 items-center gap-3.5 rounded-[20px] border border-[#E9DFCE] bg-[#FFFDF9]/80 p-4 shadow-[0_3px_10px_rgba(112,80,30,0.025)] backdrop-blur-md transition-all duration-300 hover:border-[#D6BE94] hover:bg-white hover:shadow-[0_6px_18px_rgba(112,80,30,0.06)] sm:gap-4 sm:p-5";
+    "group flex min-w-0 items-center gap-3.5 rounded-[20px] border border-[#DFE7F4] bg-[#FAFBFF]/80 p-4 shadow-[0_3px_10px_rgba(15,23,42,0.025)] backdrop-blur-md transition-all duration-300 hover:border-[#B6CBE8] hover:bg-white hover:shadow-[0_6px_18px_rgba(15,23,42,0.06)] sm:gap-4 sm:p-5";
 
   if (!href) {
     return <div className={className}>{content}</div>;
@@ -188,7 +188,7 @@ ${form.message}`;
   };
 
   return (
-    <main className="min-h-screen bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white">
+    <main className="min-h-screen bg-linear-to-b from-[#F5F8FE] via-[#FAFBFF] to-white">
       {/* ==========================================
           PAGE HERO
       ========================================== */}
@@ -212,40 +212,19 @@ ${form.message}`;
 
           <aside
             data-aos="fade-up"
-            className="relative isolate order-2 flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#E7DCC8] bg-linear-to-br from-[#FCF9F3] via-[#FAF5EB] to-[#F1E3CB] p-5 shadow-[0_8px_30px_rgba(128,95,43,0.05)] sm:rounded-[32px] sm:p-8 lg:order-1 lg:p-9"
+            className="relative isolate order-2 flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#DFE7F4] bg-linear-to-br from-[#F5F8FE] via-[#EEF4FC] to-[#EFEDFC] p-5 shadow-[0_8px_30px_rgba(15,23,42,0.05)] sm:rounded-[32px] sm:p-8 lg:order-1 lg:p-9"
           >
-            {/* Ambient Gold Glow */}
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -right-32 -bottom-32 -z-10 size-[450px] rounded-full bg-[radial-gradient(circle,rgba(217,183,127,0.35)_0%,transparent_70%)]"
-            />
-
-            {/* Top Ivory Highlight */}
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-32 -left-32 -z-10 size-[400px] rounded-full bg-white/70 blur-[80px]"
-            />
-
-            {/* Scientific Dot Texture */}
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(153,115,58,0.18)_0.8px,transparent_0.8px)] [background-size:16px_16px] [mask-image:linear-gradient(to_right,transparent_15%,black_100%)]"
-            />
-
             {/* Contact Heading */}
 
             <header>
-              <h2 className="font-heading text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.12] font-bold tracking-[-0.05em] text-[#211D18]">
+              <h2 className="font-heading text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.12] font-bold tracking-[-0.05em] text-[#080F1B]">
                 Let&apos;s Start a{" "}
-                <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-[#24558F] via-[#3268A8] to-[#24558F] bg-clip-text text-transparent">
                   Conversation.
                 </span>
               </h2>
 
-              <p className="mt-3 max-w-sm font-sans text-[14px] leading-[1.8] font-medium text-[#746B5E] sm:text-[15px]">
+              <p className="mt-3 max-w-sm font-sans text-[14px] leading-[1.8] font-medium text-[#526176] sm:text-[15px]">
                 Whether you have a question about our compounds or need help
                 with an order, we&apos;re here to assist.
               </p>
@@ -275,7 +254,7 @@ ${form.message}`;
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <a
                     href={`tel:${phoneNumber}`}
-                    className="transition-colors duration-300 hover:text-[#896531]"
+                    className="transition-colors duration-300 hover:text-[#24558F]"
                   >
                     {contactPhone}
                   </a>
@@ -283,7 +262,7 @@ ${form.message}`;
                   <a
                     href={`sms:${phoneNumber}`}
                     aria-label="Send a text message"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#E5D1AC] bg-[#F8F1E5] px-3 py-1.5 font-sans text-[11px] font-bold text-[#76572B] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F0DFC0]"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[#D4E1F5] bg-[#EEF4FC] px-3 py-1.5 font-sans text-[11px] font-bold text-[#173D70] transition-all duration-300 hover:border-[#3268A8] hover:bg-[#DCE9FA]"
                   >
                     <MessageCircle size={13} strokeWidth={1.8} />
                     Text Us
@@ -313,12 +292,12 @@ ${form.message}`;
             ========================================== */}
 
             <div className="mt-auto pt-7">
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#DCC9A8] pt-5">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-[#B6CBE8] pt-5">
                 {/* Track Order */}
 
                 <Link
                   href="/track-order"
-                  className="group/link inline-flex items-center gap-2 font-sans text-[13px] font-bold text-[#76572B] transition-colors duration-300 hover:text-[#211D18]"
+                  className="group/link inline-flex items-center gap-2 font-sans text-[13px] font-bold text-[#173D70] transition-colors duration-300 hover:text-[#080F1B]"
                 >
                   <PackageSearch size={17} strokeWidth={1.7} />
                   Track Order
@@ -333,7 +312,7 @@ ${form.message}`;
 
                 <Link
                   href="/coa"
-                  className="group/link inline-flex items-center gap-2 font-sans text-[13px] font-bold text-[#76572B] transition-colors duration-300 hover:text-[#211D18]"
+                  className="group/link inline-flex items-center gap-2 font-sans text-[13px] font-bold text-[#173D70] transition-colors duration-300 hover:text-[#080F1B]"
                 >
                   <FileCheck2 size={17} strokeWidth={1.7} />
                   Lab Reports
@@ -355,22 +334,22 @@ ${form.message}`;
             data-aos="fade-up"
             data-aos-delay="100"
             aria-labelledby="contact-form-heading"
-            className="relative isolate order-1 min-w-0 rounded-[26px] border border-[#E7DCC8] bg-white p-5 shadow-[0_8px_30px_rgba(128,95,43,0.045)] sm:rounded-[32px] sm:p-8 lg:order-2 lg:p-10"
+            className="relative isolate order-1 min-w-0 rounded-[26px] border border-[#DFE7F4] bg-white p-5 shadow-[0_8px_30px_rgba(15,23,42,0.045)] sm:rounded-[32px] sm:p-8 lg:order-2 lg:p-10"
           >
             {/* Form Header */}
 
             <header className="mb-7">
               <h2
                 id="contact-form-heading"
-                className="font-heading text-[27px] leading-tight font-bold tracking-[-0.045em] text-[#211D18] sm:text-[34px]"
+                className="font-heading text-[27px] leading-tight font-bold tracking-[-0.045em] text-[#080F1B] sm:text-[34px]"
               >
                 Send Us a{" "}
-                <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
+                <span className="bg-linear-to-r from-[#24558F] via-[#3268A8] to-[#24558F] bg-clip-text text-transparent">
                   Message.
                 </span>
               </h2>
 
-              <p className="mt-2 font-sans text-[14px] leading-relaxed font-medium text-[#746B5E] sm:text-[15px]">
+              <p className="mt-2 font-sans text-[14px] leading-relaxed font-medium text-[#526176] sm:text-[15px]">
                 Share your inquiry and let us know how we can assist.
               </p>
             </header>
@@ -387,7 +366,7 @@ ${form.message}`;
 
                 <div>
                   <label htmlFor="contact-name" className={labelClass}>
-                    Full Name <span className="text-[#A47B3D]">*</span>
+                    Full Name <span className="text-[#3268A8]">*</span>
                   </label>
 
                   <input
@@ -407,7 +386,7 @@ ${form.message}`;
 
                 <div>
                   <label htmlFor="contact-email" className={labelClass}>
-                    Email Address <span className="text-[#A47B3D]">*</span>
+                    Email Address <span className="text-[#3268A8]">*</span>
                   </label>
 
                   <input
@@ -446,7 +425,7 @@ ${form.message}`;
                   }
                   placeholder="Choose your subject"
                   className="w-full"
-                  triggerClassName="h-[52px]! rounded-2xl! px-4! font-medium! text-[#29251F]!"
+                  triggerClassName="h-[52px]! rounded-2xl! px-4! font-medium! text-[#101D30]!"
                   options={subjects.map((subject) => ({
                     value: subject,
                     label: subject,
@@ -460,7 +439,7 @@ ${form.message}`;
 
               <div>
                 <label htmlFor="contact-message" className={labelClass}>
-                  Your Message <span className="text-[#A47B3D]">*</span>
+                  Your Message <span className="text-[#3268A8]">*</span>
                 </label>
 
                 <textarea
@@ -472,7 +451,7 @@ ${form.message}`;
                   value={form.message}
                   onChange={update}
                   placeholder="Tell us more about your inquiry..."
-                  className="min-h-[160px] w-full resize-y rounded-2xl border border-[#E6DCCB] bg-[#FAF7F0] px-4 py-4 font-sans text-base leading-relaxed font-medium text-[#29251F] transition-all duration-300 outline-none placeholder:text-[#958875] hover:border-[#D6BE94] focus:border-[#C6A36A] focus:bg-white focus:shadow-[0_0_0_4px_rgba(198,163,106,0.12)] sm:text-[15px]"
+                  className="min-h-[160px] w-full resize-y rounded-2xl border border-[#DFE7F4] bg-[#F5F8FE] px-4 py-4 font-sans text-base leading-relaxed font-medium text-[#101D30] transition-all duration-300 outline-none placeholder:text-[#617089] hover:border-[#B6CBE8] focus:border-[#3268A8] focus:bg-white sm:text-[15px]"
                 />
               </div>
 
@@ -498,7 +477,7 @@ ${form.message}`;
                 {notice && (
                   <div
                     role="status"
-                    className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#E6D4B5] bg-[#F8F1E5] p-4 font-sans text-[13px] leading-relaxed font-medium text-[#76572B]"
+                    className="mt-4 flex items-start gap-2.5 rounded-2xl border border-[#D4E1F5] bg-[#EEF4FC] p-4 font-sans text-[13px] leading-relaxed font-medium text-[#173D70]"
                   >
                     <CheckCircle2
                       size={18}
@@ -510,7 +489,7 @@ ${form.message}`;
                   </div>
                 )}
 
-                <p className="mt-3 text-center font-sans text-xs leading-relaxed font-medium text-[#81735E]">
+                <p className="mt-3 text-center font-sans text-xs leading-relaxed font-medium text-[#526176]">
                   Opens your email application to complete your inquiry.
                 </p>
               </div>

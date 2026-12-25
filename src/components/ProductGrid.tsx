@@ -48,16 +48,13 @@ export default function ProductGrid({ variant = "default" }: ProductGridProps) {
 
         <header
           data-aos="fade-up"
-          className="mx-auto mb-8 max-w-2xl text-center sm:mb-10"
+          className="mx-auto mb-8 max-w-2xl text-center  sm:mb-10"
         >
           <h2
             id={headingId}
             className="section-heading tracking-[-0.055em] text-text"
           >
-            Our{" "}
-            <span className="bg-linear-to-r from-[#896531] via-[#ae8952] to-[#896531] bg-clip-text text-transparent">
-              Collection.
-            </span>
+            Our <span>Collection.</span>
           </h2>
 
           <p className="mx-auto mt-3 max-w-[560px] font-sans text-md leading-relaxed tracking-[-0.01em] text-[#746b5e] md:text-xl">
@@ -105,15 +102,15 @@ export default function ProductGrid({ variant = "default" }: ProductGridProps) {
                   type="button"
                   onClick={handleLoadMore}
                   aria-controls={gridId}
-                  className="group relative inline-flex h-[52px] shrink-0 items-center justify-center gap-5 overflow-hidden rounded-full border border-[#d9c4a0] bg-[#faf5eb] pr-1.5 pl-6 shadow-[0_4px_14px_rgba(134,99,51,0.06)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#c6a36a] hover:bg-[#f3e6cf] hover:shadow-[0_8px_22px_rgba(134,99,51,0.13)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a48250] motion-reduce:transform-none sm:h-[58px] sm:gap-7 sm:pr-2 sm:pl-8"
+                  className="group relative inline-flex h-[52px] shrink-0 items-center justify-center gap-5 overflow-hidden rounded-full border border-[#DCE3ED] bg-[#F1F4F8] pr-1.5 pl-6 shadow-[0_4px_14px_rgba(8,15,27,0.05)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B8C8DE] hover:bg-[#E5ECF5] hover:shadow-[0_8px_22px_rgba(8,15,27,0.10)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none sm:h-[58px] sm:gap-7 sm:pr-2 sm:pl-8"
                 >
-                  <span className="font-heading text-[15px] font-bold tracking-[-0.025em] text-[#3c3020] sm:text-base">
+                  <span className="font-heading text-[15px] font-bold tracking-[-0.025em] text-[#080F1B] sm:text-base">
                     Explore More
                   </span>
 
                   {/* Animated Arrow */}
 
-                  <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br from-[#ead1a6] via-[#dfbd86] to-[#cda365] text-[#3c2b13] transition-transform duration-500 group-hover:scale-105 sm:size-[42px]">
+                  <span className="relative flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_3px_8px_rgba(8,15,27,0.15)] transition-transform duration-500 group-hover:scale-105 sm:size-[42px]">
                     <ArrowDown
                       size={20}
                       strokeWidth={1.9}

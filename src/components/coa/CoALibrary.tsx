@@ -186,7 +186,7 @@ function CertificateCard({ item }: { item: (typeof catalog)[number] }) {
      PREVIEW DATA
   ========================================== */
 
- const preview = !record;
+  const preview = !record;
 
   const previewRecords = [
     {
@@ -260,309 +260,252 @@ function CertificateCard({ item }: { item: (typeof catalog)[number] }) {
 
   const reportedCount = results.filter((result) => result.value).length;
 
+  /* ==========================================
+   LABELED CONTENT CALCULATION
+========================================== */
+
+  const netContent = results.find(
+    (result) => result.title === "Net Content"
+  )?.value;
+
+  const parseMg = (value?: string | null) => {
+    const match = value?.trim().match(/^(\d+(?:\.\d+)?)\s*mg$/i);
+
+    return match ? Number(match[1]) : null;
+  };
+
+  const labeledMg = parseMg(strength);
+  const measuredMg = parseMg(netContent);
+
+  const labeledContent =
+    labeledMg !== null && labeledMg > 0 && measuredMg !== null
+      ? (measuredMg / labeledMg) * 100
+      : null;
+
   return (
-    <article className="group relative flex min-w-0 flex-col overflow-hidden rounded-[22px] border border-[#E9DFCE] bg-[#FFFDF9] shadow-[0_4px_16px_rgba(112,80,30,0.045)] transition-all duration-500 ease-out hover:border-[#D4B47E] hover:shadow-[0_12px_30px_rgba(112,80,30,0.10)] motion-safe:hover:-translate-y-1 sm:rounded-[25px]">
+    <article className="group relative flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-[#E1E7F3] bg-linear-to-br from-white via-[#FDFDFF] to-[#F7F8FE] p-5 shadow-[0_3px_14px_rgba(15,23,42,0.035)] transition-all duration-500 ease-out hover:border-[#B8CDE8] hover:shadow-[0_10px_28px_rgba(36,85,143,0.09)] motion-safe:hover:-translate-y-1 sm:rounded-[28px] sm:p-6">
       {/* ==========================================
-          DARK PRODUCT HEADER
-      ========================================== */}
+        PRODUCT HEADER
+    ========================================== */}
 
-      <div className="relative isolate flex items-center justify-between gap-3 overflow-hidden bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] px-4 py-3 sm:px-5 sm:py-3.5">
-        {/* Ambient Light */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-14 -z-10 size-[230px] rounded-full bg-[radial-gradient(circle,rgba(222,184,119,0.17)_0%,transparent_70%)] transition-transform duration-700 group-hover:scale-125"
-        />
-
-        {/* Scientific Texture */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(232,205,157,0.14)_0.7px,transparent_0.7px)] [background-size:14px_14px] [mask-image:linear-gradient(to_left,black,transparent_85%)]"
-        />
-
-        {/* Product Details */}
-
-        <div className="min-w-0 flex-1">
-          <Link
-            href={`/products/${product.slug}`}
-            className="block w-fit max-w-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E5C58E]"
-          >
-            <h3 className="font-heading text-[20px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#FFF9EF] transition-colors duration-300 hover:text-[#EAC993] sm:text-[22px]">
-              {product.name}
-            </h3>
-          </Link>
-
-          {/* Strength and Lot */}
-
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            {strength && (
-              <span className="inline-flex items-center justify-center rounded-full border border-[#E5C58E]/25 bg-[#E5C58E]/10 px-2.5 py-1 font-sans text-[12px] leading-none font-bold text-[#EAC993]">
-                {strength}
-              </span>
-            )}
-
-            {lot && (
-              <span className="inline-flex min-w-0 items-center gap-1.5 font-sans text-[12px] font-medium text-[#D5C9B7]">
-                <ScanLine
-                  size={14}
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                  className="shrink-0 text-[#D4B47E]"
-                />
-
-                <span className="font-mono wrap-anywhere">{lot}</span>
-              </span>
-            )}
-          </div>
-        </div>
-
+      <Link
+        href={`/products/${product.slug}`}
+        className="group/product flex min-w-0 items-center gap-3.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      >
         {/* Product Image */}
 
-        <Link
-          href={`/products/${product.slug}`}
-          aria-label={`View ${product.name}`}
-          className="relative flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-[14px] border border-[#E5C58E]/30 bg-[#F8F3EA] shadow-[0_3px_10px_rgba(0,0,0,0.12)] transition-all duration-500 group-hover:border-[#E5C58E]/60 sm:size-[72px] sm:rounded-[16px]"
-        >
+        <div className="relative flex size-[54px] shrink-0 items-center justify-center overflow-hidden rounded-[17px] border border-[#E2E8F3] bg-[#F1F4FC] transition-all duration-500 group-hover/product:border-[#B8CDE8] sm:size-[60px] sm:rounded-[19px]">
           {product.image ? (
             <Image
               src={product.image}
               alt={product.name}
               fill
-              sizes="(min-width: 640px) 72px, 64px"
-              className="object-cover object-center transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.08]"
+              sizes="60px"
+              className="object-cover object-center transition-transform duration-700 ease-out motion-safe:group-hover/product:scale-110"
             />
           ) : (
             <FlaskConical
-              size={26}
+              size={25}
               strokeWidth={1.5}
               aria-hidden="true"
-              className="text-[#A48250]"
+              className="text-[#7399C9]"
             />
           )}
-        </Link>
+        </div>
+
+        {/* Product Information */}
+
+        <div className="min-w-0 flex-1">
+          <h3 className="font-heading text-[19px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#080F1B] transition-colors duration-300 group-hover/product:text-[#24558F] sm:text-[21px]">
+            {product.name}
+          </h3>
+
+          {strength && (
+            <p className="mt-1 font-sans text-[14px] leading-tight font-medium text-muted sm:text-[15px]">
+              {strength}
+            </p>
+          )}
+        </div>
+      </Link>
+
+      {/* ==========================================
+        ANALYTICAL SUMMARY
+    ========================================== */}
+
+      <div className="mt-6 flex items-end justify-between gap-3">
+        {/* HPLC Purity */}
+
+        <div className="min-w-0">
+          <p className="font-heading text-[34px] leading-none font-extrabold tracking-[-0.055em] text-[#080F1B] tabular-nums sm:text-[38px]">
+            {purity !== null ? (
+              <>
+                {purity.toFixed(2)}
+                <span className="text-[27px] sm:text-[30px]">%</span>
+              </>
+            ) : (
+              "—"
+            )}
+          </p>
+
+          <p className="mt-2 font-sans text-[13px] leading-none font-medium text-muted sm:text-[14px]">
+            HPLC purity
+          </p>
+        </div>
+
+        {/* Labeled Content */}
+
+        <div className="min-w-0 text-right">
+          <p className="font-heading text-[18px] leading-none font-extrabold tracking-[-0.035em] text-[#24558F] tabular-nums sm:text-[20px]">
+            {labeledContent !== null
+              ? `${labeledContent.toFixed(1)}%`
+              : netContent || "—"}
+          </p>
+
+          <p className="mt-2 font-sans text-[13px] leading-none font-medium text-muted sm:text-[14px]">
+            {labeledContent !== null ? "of labeled content" : "Net content"}
+          </p>
+        </div>
       </div>
 
       {/* ==========================================
-          CERTIFICATE BODY
-      ========================================== */}
+        LOT AND TEST DATE
+    ========================================== */}
 
-      <div className="flex flex-1 flex-col px-5 pt-4 pb-5 sm:px-6 sm:pb-6 bg-white">
-        {/* ==========================================
-            PURITY
-        ========================================== */}
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+        <p className="font-sans text-[13px] font-medium text-muted sm:text-[14px]">
+          Lot{" "}
+          <span className="font-mono text-[12px] font-semibold text-[#173D70] sm:text-[13px]">
+            {lot || "—"}
+          </span>
+        </p>
 
-        {purity !== null && (
-          <div className="mb-4">
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <FlaskConical
-                  size={17}
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                  className="text-[#A48250]"
-                />
+        <p className="font-sans text-[13px] font-medium text-muted tabular-nums sm:text-[14px]">
+          Tested{" "}
+          <span className="font-medium text-[#34445C]">
+            {testDate ? formatTestDate(testDate) : "—"}
+          </span>
+        </p>
+      </div>
 
-                <span className="font-heading text-[14px] font-bold tracking-[-0.025em] text-[#352B1D]">
-                  Purity
-                </span>
+      {/* ==========================================
+        EXPANDABLE TEST RESULTS
+    ========================================== */}
 
-                <span className="font-sans text-[11px] font-medium text-[#81735E]">
-                  HPLC-UV
-                </span>
-              </div>
+      <div className="mt-4 overflow-hidden rounded-[20px] border border-[#DFE7F4] bg-[#F3F6FD] transition-colors duration-300 hover:border-[#B8CDE8]">
+        {/* Dropdown Trigger */}
 
-              <span className="text-[#352B1D] font-heading text-[28px] leading-none font-extrabold tracking-[-0.055em]tabular-nums sm:text-[30px]">
-                {purity.toFixed(2)}
-                <span className="text-[19px]">%</span>
-              </span>
-            </div>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => setExpanded((prev) => !prev)}
+          aria-expanded={expanded}
+          aria-controls={`results-${item.key}`}
+          className="flex min-h-[46px] w-full items-center justify-between gap-3 px-4 py-3 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#DCE9FA] text-[#24558F]">
+              <FileCheck2 size={13} strokeWidth={1.8} aria-hidden="true" />
+            </span>
 
-        {/* ==========================================
-            LABORATORY DETAILS
-        ========================================== */}
+            <span className="font-sans text-[14px] font-bold tracking-[-0.015em] text-[#101D30]">
+              {reportedCount} results on this certificate
+            </span>
+          </span>
 
-        <dl className="divide-y divide-[#EEE6D8] border-t border-[#EEE6D8]">
-          {laboratory && (
-            <div className="flex items-center justify-between gap-3 py-3">
-              <dt className="flex shrink-0 items-center gap-2 font-sans text-[13px] font-medium text-[#746B5E]">
-                <Microscope
-                  size={16}
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                  className="text-[#A48250]"
-                />
-                Laboratory
-              </dt>
+          <ChevronDown
+            size={17}
+            strokeWidth={1.8}
+            aria-hidden="true"
+            className={`shrink-0 text-[#24558F] transition-transform duration-300 ease-out motion-reduce:transition-none ${
+              expanded ? "rotate-180" : "rotate-0"
+            }`}
+          />
+        </button>
 
-              <dd className="min-w-0 text-right font-sans text-[13px] font-bold wrap-anywhere text-[#352B1D]">
-                {laboratory}
-              </dd>
-            </div>
-          )}
-
-          {testDate && (
-            <div className="flex items-center justify-between gap-3 py-3">
-              <dt className="flex shrink-0 items-center gap-2 font-sans text-[13px] font-medium text-[#746B5E]">
-                <CalendarDays
-                  size={16}
-                  strokeWidth={1.7}
-                  aria-hidden="true"
-                  className="text-[#A48250]"
-                />
-                Test Date
-              </dt>
-
-              <dd className="text-right font-sans text-[13px] font-bold text-[#352B1D] tabular-nums">
-                {formatTestDate(testDate)}
-              </dd>
-            </div>
-          )}
-        </dl>
-
-        {/* ==========================================
-            EXPANDABLE TEST RESULTS
-        ========================================== */}
+        {/* Expandable Content */}
 
         <div
-          className={`mt-1 overflow-hidden rounded-[15px] border transition-all duration-500 ${
-            expanded
-              ? "border-[#DFC79D] bg-[#FCF7ED]"
-              : "border-[#EDE3D1] bg-[#FAF5EB] hover:border-[#DCC297]"
+          id={`results-${item.key}`}
+          aria-hidden={!expanded}
+          className={`grid transition-[grid-template-rows] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+            expanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
           }`}
         >
-          {/* Dropdown Trigger */}
+          <div className="min-h-0 overflow-hidden">
+            <dl className="mx-4 divide-y divide-[#E1E8F3] border-t border-[#DCE5F3] pb-2">
+              {results.map(({ title, method, value }, index) => (
+                <div
+                  key={title}
+                  className="flex items-center justify-between gap-3 py-2.5"
+                >
+                  {/* Test Name */}
 
-          <button
-            type="button"
-            aria-expanded={expanded}
-            aria-controls={`results-${item.key}`}
-            onClick={() => setExpanded((previous) => !previous)}
-            className="group/results flex min-h-12 w-full items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors duration-300 hover:bg-[#F7EEDC] focus-visible:outline-2 focus-visible:outline-[#A48250] focus-visible:outline-inset"
-          >
-            <span className="flex min-w-0 items-center gap-2">
-              <FileCheck2
-                size={17}
-                strokeWidth={1.7}
-                aria-hidden="true"
-                className="shrink-0 text-[#98713B]"
-              />
+                  <dt className="min-w-0 font-sans text-[14px] leading-snug font-medium text-[#526176]">
+                    {title}
 
-              <span className="font-heading text-[14px] font-bold tracking-[-0.025em] text-[#352B1D]">
-                {reportedCount > 0 ? "Test Results" : "Testing Parameters"}
-              </span>
+                    {method && (
+                      <span className="ml-1 text-[12px] text-[#64748B]">
+                        ({method})
+                      </span>
+                    )}
+                  </dt>
 
-              {/* Result Count */}
+                  {/* Test Value */}
 
-              <span className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#E5D0A9] bg-[#F3E3C6] px-2 py-1 font-sans text-[10px] leading-none font-bold text-[#765221] tabular-nums">
-                {reportedCount > 0
-                  ? `${reportedCount}/${testingParameters.length}`
-                  : `${testingParameters.length} Tests`}
-              </span>
-            </span>
-
-            {/* Dropdown Arrow */}
-
-            <span
-              className={`flex size-7 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
-                expanded
-                  ? "border-[#D4B47E] bg-[#E9D0A5] text-[#49371F]"
-                  : "border-[#E9DCC3] bg-[#FFFDF9] text-[#896531] group-hover/results:border-[#D9B77F]"
-              }`}
-            >
-              <ChevronDown
-                size={16}
-                strokeWidth={1.8}
-                aria-hidden="true"
-                className={`transition-transform duration-500 ease-out ${
-                  expanded ? "rotate-180" : "rotate-0"
-                }`}
-              />
-            </span>
-          </button>
-
-          {/* Smooth Dropdown */}
-
-          <div
-            id={`results-${item.key}`}
-            aria-hidden={!expanded}
-            className={`grid transition-[grid-template-rows,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-              expanded
-                ? "grid-rows-[1fr] opacity-100"
-                : "grid-rows-[0fr] opacity-0"
-            }`}
-          >
-            <div className="min-h-0 overflow-hidden">
-              <dl className="mx-3.5 divide-y divide-[#E9DFCE] border-t border-[#E5D5B8] pb-1">
-                {results.map(({ title, method, value }, index) => (
-                  <div
-                    key={title}
-                    className={`flex items-center justify-between gap-2 py-2.5 transition-all duration-300 motion-reduce:transition-none ${
-                      expanded
-                        ? "translate-y-0 opacity-100"
-                        : "-translate-y-1 opacity-0"
+                  <dd
+                    className={`max-w-[55%] text-right font-sans text-[14px] leading-snug font-bold wrap-anywhere tabular-nums ${
+                      index >= 3 ? "text-[#24558F]" : "text-[#080F1B]"
                     }`}
-                    style={{
-                      transitionDelay: expanded ? `${index * 30}ms` : "0ms",
-                    }}
                   >
-                    <dt className="min-w-0 font-sans text-[14px] leading-snug font-medium tracking-[-0.015em] text-[#51432E]">
-                      {title}
+                    {value || "—"}
+                  </dd>
+                </div>
+              ))}
 
-                      {method && (
-                        <span className="ml-1 text-[12px] font-medium text-[#81735E]">
-                          ({method})
-                        </span>
-                      )}
-                    </dt>
+              {/* Laboratory */}
 
-                    <dd
-                      className={`max-w-[52%] text-right font-sans text-[14px] leading-snug font-bold tracking-[-0.015em] wrap-anywhere tabular-nums ${
-                        index >= 3 ? "text-[#896531]" : "text-[#29251F]"
-                      }`}
-                    >
-                      {value || "—"}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+              {laboratory && (
+                <div className="flex items-center justify-between gap-3 py-2.5">
+                  <dt className="font-sans text-[14px] font-medium text-[#526176]">
+                    Laboratory
+                  </dt>
+
+                  <dd className="max-w-[60%] text-right font-sans text-[14px] leading-snug font-bold text-[#080F1B]">
+                    {laboratory}
+                  </dd>
+                </div>
+              )}
+            </dl>
           </div>
         </div>
+      </div>
 
-        {/* ==========================================
-            CERTIFICATE ACTION
-        ========================================== */}
+      {/* ==========================================
+        SINGLE CERTIFICATE BUTTON
+    ========================================== */}
 
-        <div className="mt-auto pt-4">
-          {pdfUrl ? (
-            <a
-              href={pdfUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`View certificate for ${product.name}`}
-              className="btn-primary h-11! w-full text-[14px]!"
-            >
-              View Certificate
-              <ArrowUpRight size={17} strokeWidth={1.8} aria-hidden="true" />
-            </a>
-          ) : (
-            <Link
-              href="/contact"
-              className="group/request inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-[#E2C99E] bg-linear-to-br from-[#EAD1A7] via-[#E1BF89] to-[#D4AA6E] px-4 font-sans text-[14px] font-bold text-[#35250F] shadow-[0_3px_8px_rgba(137,100,42,0.08)] transition-all duration-300 hover:shadow-[0_5px_16px_rgba(137,100,42,0.16)] active:scale-[0.98]"
-            >
-              Request Certificate
-              <ArrowUpRight
-                size={17}
-                strokeWidth={1.8}
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover/request:translate-x-0.5 group-hover/request:-translate-y-0.5"
-              />
-            </Link>
-          )}
-        </div>
+      <div className="mt-auto pt-4">
+        {pdfUrl ? (
+          <a
+            href={pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View certificate for ${product.name}`}
+            className="btn-primary h-12! w-full gap-2! text-[15px]!"
+          >
+            <FileCheck2 size={18} strokeWidth={1.8} aria-hidden="true" />
+
+            <span>View COA</span>
+          </a>
+        ) : (
+          <Link
+            href="/contact"
+            className="btn-primary h-12! w-full gap-2! text-[15px]!"
+          >
+            <FileCheck2 size={18} strokeWidth={1.8} aria-hidden="true" />
+
+            <span>Request Certificate</span>
+          </Link>
+        )}
       </div>
     </article>
   );
@@ -618,8 +561,8 @@ export default function CoALibrary({
   return (
     <main className="min-h-screen bg-white">
       {/* ==========================================
-          PAGE HERO
-      ========================================== */}
+        PAGE HERO
+    ========================================== */}
 
       <PageHero
         title="Certificates of"
@@ -629,12 +572,12 @@ export default function CoALibrary({
       />
 
       {/* ==========================================
-          CERTIFICATE LIBRARY
-      ========================================== */}
+        CERTIFICATE LIBRARY
+    ========================================== */}
 
       <section
         aria-labelledby="coa-library-heading"
-        className="relative isolate bg-linear-to-b from-white via-[#FFFDFA] to-white px-4 pt-6 pb-12 sm:px-6 sm:pt-8 lg:px-8 lg:pb-16"
+        className="relative isolate bg-transparent px-4 pt-6 pb-12 sm:px-6 sm:pt-8 lg:px-8 lg:pb-16"
       >
         <div className="mx-auto max-w-7xl">
           <h2 id="coa-library-heading" className="sr-only">
@@ -642,8 +585,8 @@ export default function CoALibrary({
           </h2>
 
           {/* ==========================================
-              SEARCH AND FILTERS
-          ========================================== */}
+            SEARCH AND FILTERS
+        ========================================== */}
 
           <div className="relative z-30 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-5">
             {/* Search */}
@@ -657,7 +600,7 @@ export default function CoALibrary({
                 size={19}
                 strokeWidth={1.8}
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-[#9A8057] transition-colors duration-300 group-focus-within/search:text-[#896531] sm:left-5"
+                className="pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-[#647D9F] transition-colors duration-300 group-focus-within/search:text-[#24558F] sm:left-5"
               />
 
               <input
@@ -667,7 +610,7 @@ export default function CoALibrary({
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search product or lot number..."
                 autoComplete="off"
-                className="h-12 w-full min-w-0 rounded-full border border-[#E9E2D6] bg-[#FFFDF9] pr-12 pl-12 font-sans text-base font-medium tracking-[-0.01em] text-[#29251F] shadow-[0_2px_6px_rgba(112,80,30,0.025)] transition-all duration-300 outline-none placeholder:text-[#8D8271] hover:border-[#DCC7A3] focus:border-[#C6A36A] focus:bg-white focus:shadow-[0_0_0_4px_rgba(198,163,106,0.09)] sm:h-[52px] sm:pl-13 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
+                className="h-12 w-full min-w-0 rounded-full border border-[#DCE5F3] bg-[#F1F5FC] pr-12 pl-12 font-sans text-base font-medium tracking-[-0.01em] text-[#080F1B] shadow-[0_2px_6px_rgba(15,23,42,0.025)] transition-all duration-300 outline-none placeholder:text-[#748399] hover:border-[#B8C8DE] focus:border-[#3268A8] focus:bg-[#F8FAFF] sm:h-[52px] sm:pl-13 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
               />
 
               {query && (
@@ -675,9 +618,9 @@ export default function CoALibrary({
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#EDE5D8] bg-white text-[#76572B] transition-all duration-300 hover:border-[#D9B77F] hover:bg-[#FAF4E9] active:scale-95"
+                  className="absolute top-1/2 right-2.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#DCE6F3] bg-white text-[#173D70] transition-all duration-300 hover:border-[#B8CDE8] hover:bg-[#E5EEF9] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <X size={15} strokeWidth={1.8} />
+                  <X size={15} strokeWidth={1.8} aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -690,8 +633,8 @@ export default function CoALibrary({
               onChange={(event) => setCategory(event.target.value)}
               placeholder="All Categories"
               className="w-full sm:w-[235px] sm:shrink-0"
-              triggerClassName="h-12! rounded-full! border-[#E9E2D6]! bg-[#FFFDF9]! px-5! text-[#49371F]! sm:h-[52px]!"
-              dropdownClassName="rounded-[20px]! border-[#E9DFCE]! bg-white! shadow-[0_12px_32px_rgba(112,80,30,0.08)]!"
+              triggerClassName="h-12! rounded-full! border-[#DCE5F3]! bg-[#F1F5FC]! px-5! text-[#101D30]! hover:border-[#B8C8DE]! sm:h-[52px]!"
+              dropdownClassName="rounded-[20px]! border-[#E1E7F3]! bg-[#FAFBFF]! shadow-[0_12px_32px_rgba(15,23,42,0.08)]!"
               options={[
                 {
                   value: "all",
@@ -706,16 +649,16 @@ export default function CoALibrary({
           </div>
 
           {/* ==========================================
-              RESULTS INFORMATION
-          ========================================== */}
+            RESULTS INFORMATION
+        ========================================== */}
 
-          <div className="mt-5 mb-6 flex min-h-9 flex-wrap items-center justify-between gap-3 border-b border-[#EFE9DE] pb-4 sm:mb-7">
+          <div className="mt-5 mb-6 flex min-h-9 flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-4 sm:mb-7">
             <p
               aria-live="polite"
-              className="font-sans text-[14px] font-medium text-[#746B5E]"
+              className="font-sans text-[14px] font-medium text-muted"
             >
               Showing{" "}
-              <strong className="font-bold text-[#352B1D]">
+              <strong className="font-bold text-[#080F1B]">
                 {filtered.length}
               </strong>{" "}
               {filtered.length === 1 ? "product" : "products"}
@@ -725,17 +668,17 @@ export default function CoALibrary({
               <button
                 type="button"
                 onClick={clearFilters}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#EDE2CF] bg-[#FCF8F0] px-3.5 py-2 font-sans text-xs font-semibold text-[#76572B] transition-all duration-300 hover:border-[#D9B77F] hover:bg-[#F8EEDC]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE6F3] bg-[#EEF4FC] px-3.5 py-2 font-sans text-xs font-semibold text-[#173D70] transition-all duration-300 hover:border-[#B8CDE8] hover:bg-[#E5EEF9] active:scale-95"
               >
-                <X size={14} strokeWidth={1.8} />
+                <X size={14} strokeWidth={1.8} aria-hidden="true" />
                 Clear Filters
               </button>
             )}
           </div>
 
           {/* ==========================================
-              CERTIFICATE GRID
-          ========================================== */}
+            CERTIFICATE GRID
+        ========================================== */}
 
           {filtered.length > 0 ? (
             <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-2 lg:grid-cols-3 xl:gap-6">
@@ -745,34 +688,31 @@ export default function CoALibrary({
             </div>
           ) : (
             /* ==========================================
-                EMPTY SEARCH STATE
-            ========================================== */
+              EMPTY SEARCH STATE
+          ========================================== */
 
-            <div className="relative isolate flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-[28px] border border-[#EDE5D8] bg-linear-to-b from-white via-[#FFFCF7] to-white px-5 py-12 text-center">
-              <span className="flex size-[72px] items-center justify-center rounded-[22px] border border-[#EDE0C8] bg-[#FCF7EE] shadow-[0_5px_14px_rgba(137,100,42,0.05)]">
+            <div className="relative isolate flex min-h-[320px] flex-col items-center justify-center overflow-hidden rounded-[28px] border border-[#E1E7F3] bg-linear-to-br from-[#F8FAFE] via-[#F3F6FD] to-[#EFEDFA] px-5 py-12 text-center">
+              <span className="flex size-[72px] items-center justify-center rounded-[22px] border border-[#D6E2F2] bg-linear-to-br from-[#F8FBFF] to-[#E5EEF9] shadow-[0_5px_14px_rgba(36,85,143,0.05)]">
                 <FileSearch
                   size={32}
                   strokeWidth={1.5}
                   aria-hidden="true"
-                  className="text-[#896531]"
+                  className="text-[#24558F]"
                 />
               </span>
 
-              <h3 className="mt-5 font-heading text-[26px] leading-tight font-bold tracking-[-0.045em] text-[#211D18] sm:text-[32px]">
-                No records{" "}
-                <span className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text text-transparent">
-                  found.
-                </span>
+              <h3 className="mt-5 font-heading text-[26px] leading-tight font-bold tracking-[-0.045em] text-[#080F1B] sm:text-[32px]">
+                No records <span className="">found.</span>
               </h3>
 
-              <p className="mt-2.5 font-sans text-[15px] leading-relaxed font-medium text-[#746B5E]">
+              <p className="mt-2.5 font-sans text-[15px] leading-relaxed font-medium text-muted">
                 Try another product name or lot number.
               </p>
 
               <button
                 type="button"
                 onClick={clearFilters}
-                className="btn-primary mt-6 h-12 px-7 text-sm"
+                className="btn-primary mt-6 h-12! px-7! text-sm!"
               >
                 Reset Filters
               </button>
@@ -780,28 +720,21 @@ export default function CoALibrary({
           )}
 
           {/* ==========================================
-              DOCUMENTATION NOTICE
-          ========================================== */}
+            DOCUMENTATION NOTICE
+        ========================================== */}
 
-          <aside className="relative isolate mt-9 flex flex-col gap-5 overflow-hidden rounded-[24px] border border-[#EDE5D8] bg-linear-to-r from-[#FFFDFA] via-[#FCF8F0] to-[#FFFDFA] p-5 sm:flex-row sm:items-center sm:p-6 lg:mt-12 lg:rounded-[28px] lg:p-7">
-            {/* Background Texture */}
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(153,115,58,0.12)_0.8px,transparent_0.8px)] [background-size:15px_15px] [mask-image:linear-gradient(to_right,transparent_45%,black_100%)]"
-            />
-
+          <aside className="relative isolate mt-9 flex flex-col gap-5 overflow-hidden rounded-[24px] border border-[#E1E7F3] bg-[linear-gradient(115deg,#F3F7FD_0%,#EEF3FC_50%,#EFEDFA_100%)] p-5 sm:flex-row sm:items-center sm:p-6 lg:mt-12 lg:rounded-[28px] lg:p-7">
             <div className="flex min-w-0 flex-1 items-start gap-4 sm:items-center">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[#EDE0C8] bg-white text-[#896531] shadow-[0_3px_10px_rgba(137,100,42,0.04)] sm:size-14">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-[#DCE6F3] bg-white/85 text-[#24558F] shadow-[0_3px_10px_rgba(36,85,143,0.05)] sm:size-14">
                 <FileCheck2 size={26} strokeWidth={1.6} aria-hidden="true" />
               </span>
 
               <div className="min-w-0 flex-1">
-                <h3 className="font-heading text-[18px] font-bold tracking-[-0.035em] text-[#29251F] sm:text-[21px]">
+                <h3 className="font-heading text-[18px] font-bold tracking-[-0.035em] text-[#080F1B] sm:text-[21px]">
                   Need a specific certificate?
                 </h3>
 
-                <p className="mt-1.5 max-w-2xl font-sans text-[14px] leading-relaxed font-medium text-[#746B5E] sm:text-[15px]">
+                <p className="mt-1.5 max-w-2xl font-sans text-[14px] leading-relaxed font-medium text-muted sm:text-[15px]">
                   Contact our team with your product name and lot number for
                   assistance.
                 </p>
@@ -810,7 +743,7 @@ export default function CoALibrary({
 
             <Link
               href="/contact"
-              className="group/contact inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#E2D0AE] bg-white px-6 font-sans text-[14px] font-bold whitespace-nowrap text-[#65491F] shadow-[0_3px_8px_rgba(137,100,42,0.04)] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#FAF2E3] active:scale-[0.98] sm:w-auto"
+              className="group/contact inline-flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full border border-[#CBD9ED] bg-white/85 px-6 font-sans text-[14px] font-bold whitespace-nowrap text-[#173D70] shadow-[0_3px_8px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
             >
               Contact Us
               <ArrowRight
@@ -824,7 +757,7 @@ export default function CoALibrary({
 
           {/* Certificate Disclaimer */}
 
-          <p className="mx-auto mt-6 max-w-3xl text-center font-sans text-[13px] leading-relaxed font-medium text-[#746B5E]">
+          <p className="mx-auto mt-6 max-w-3xl text-center font-sans text-[13px] leading-relaxed font-medium text-muted">
             Refer to the original certificate for assay methods, specifications
             and reporting limits. Always match the lot number printed on your
             vial.

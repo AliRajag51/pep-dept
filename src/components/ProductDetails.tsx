@@ -141,13 +141,17 @@ function Strengths({
 }) {
   return (
     <div>
+      {/* Strength Heading */}
+
       <div className="mb-3">
-        <span className="font-heading text-sm font-bold text-[#1C1917] sm:text-base">
+        <span className="font-heading text-sm font-bold tracking-[-0.025em] text-[#080F1B] sm:text-base">
           Select Strength
         </span>
       </div>
 
-      <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#e9dfce] bg-[#f7f3eb] p-1">
+      {/* Strength Options */}
+
+      <div className="inline-flex flex-wrap items-center gap-1 rounded-[22px] border border-[#E2E8F0] bg-[#F1F4F8] p-1">
         {variants.map((item, i) => {
           const selected = index === i;
           const soldOut = item.inStock === false;
@@ -159,10 +163,10 @@ function Strengths({
               disabled={soldOut}
               onClick={() => setIndex(i)}
               aria-pressed={selected}
-              className={`inline-flex h-8 shrink-0 items-center justify-center rounded-full px-4 font-sans text-[14px] leading-none font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48250] ${
+              className={`inline-flex h-8 shrink-0 items-center justify-center rounded-full px-4 font-sans text-[14px] leading-none font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
                 selected
-                  ? "bg-linear-to-br from-[#ead1a7] to-[#d9b77f] text-[#3b2a12] shadow-[0_2px_5px_rgba(137,100,42,0.12)]"
-                  : "text-[#675a46] hover:bg-white"
+                  ? "bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_2px_5px_rgba(8,15,27,0.14)]"
+                  : "text-[#526176] enabled:hover:bg-white enabled:hover:text-[#080F1B] enabled:hover:shadow-[0_2px_5px_rgba(15,23,42,0.06)]"
               } disabled:cursor-not-allowed disabled:opacity-40`}
             >
               {item.label}
@@ -194,14 +198,18 @@ function Packs({
 }) {
   return (
     <section aria-labelledby="packs-title">
+      {/* Bundle Heading */}
+
       <div className="mt-6 mb-4">
         <h2
           id="packs-title"
-          className="font-heading text-sm font-bold text-[#211D18] sm:text-base"
+          className="font-heading text-sm font-bold tracking-[-0.025em] text-[#080F1B] sm:text-base"
         >
           Bundle &amp; Save
         </h2>
       </div>
+
+      {/* Bundle Options */}
 
       <div className="grid grid-cols-2 gap-2.5">
         {PACK_OPTIONS.map((item) => {
@@ -235,10 +243,10 @@ function Packs({
               disabled={unavailable}
               aria-pressed={selected}
               onClick={() => setSelectedPack(item.quantity)}
-              className={`group relative flex min-w-0 items-center gap-2 overflow-hidden rounded-[17px] border p-2.5 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250] disabled:cursor-not-allowed disabled:opacity-40 sm:gap-3 sm:p-3.5 ${
+              className={`group relative flex min-w-0 items-center gap-2 overflow-hidden rounded-[17px] border p-2.5 text-left transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 sm:gap-3 sm:p-3.5 ${
                 selected
-                  ? "border-[#C6A36A] bg-linear-to-br from-[#FAF2E3] to-[#F0DFC0] shadow-[0_3px_12px_rgba(145,105,45,0.09)]"
-                  : "border-[#E9E1D5] bg-[#FDFBF7] enabled:hover:border-[#CFB17E] enabled:hover:bg-[#F8F1E5]"
+                  ? "border-[#24558F] bg-linear-to-br from-[#F1F6FD] to-[#DCE9FA] shadow-[0_3px_12px_rgba(36,85,143,0.09)]"
+                  : "border-[#E2E8F0] bg-[#F8FAFC] enabled:hover:border-[#A9BEDB] enabled:hover:bg-[#EEF4FC] enabled:hover:shadow-[0_3px_10px_rgba(15,23,42,0.05)]"
               }`}
             >
               {/* Selection Indicator */}
@@ -247,12 +255,12 @@ function Packs({
                 aria-hidden="true"
                 className={`absolute top-2 right-2 z-20 flex size-3.5 items-center justify-center rounded-full border transition-all duration-300 ${
                   selected
-                    ? "border-[#AD864B] bg-white"
-                    : "border-[#D8CDBB] bg-white/70"
+                    ? "border-[#173D70] bg-white"
+                    : "border-[#CBD5E1] bg-white/80"
                 }`}
               >
                 <span
-                  className={`size-2 rounded-full bg-[#AE8549] transition-transform duration-300 ${
+                  className={`size-2 rounded-full bg-[#101D30] transition-transform duration-300 ${
                     selected ? "scale-100" : "scale-0"
                   }`}
                 />
@@ -260,7 +268,7 @@ function Packs({
 
               {/* Vial Composition */}
 
-              <span className="relative hidden h-14 w-[64px] shrink-0 items-center justify-center transition-transform duration-500 ease-out group-hover:-translate-y-0.5 min-[380px]:flex sm:w-[82px]">
+              <span className="relative hidden h-14 w-[64px] shrink-0 items-center justify-center transition-transform duration-500 ease-out group-enabled:group-hover:-translate-y-0.5 motion-reduce:transform-none min-[380px]:flex sm:w-[82px]">
                 {positions.map((position, index) => (
                   <span
                     key={index}
@@ -288,14 +296,14 @@ function Packs({
               <span className="flex min-w-0 flex-col items-start">
                 {/* Pack Label */}
 
-                <span className="pr-3 font-heading text-[14px] leading-tight font-extrabold tracking-[-0.035em] whitespace-nowrap text-[#352B1D] sm:text-[16px]">
+                <span className="pr-3 font-heading text-[14px] leading-tight font-extrabold tracking-[-0.035em] whitespace-nowrap text-[#080F1B] sm:text-[16px]">
                   {item.label}
                 </span>
 
                 {/* Discounted Unit Price */}
 
-                <span className="mt-1.5 font-sans text-[12px] leading-tight font-medium text-[#756A58] sm:text-[13px]">
-                  <strong className="font-bold text-[#49381E] tabular-nums">
+                <span className="mt-1.5 font-sans text-[12px] leading-tight font-medium text-muted sm:text-[13px]">
+                  <strong className="font-bold text-[#173D70] tabular-nums">
                     {formatMoney(discountedUnitPrice)}
                   </strong>{" "}
                   each
@@ -303,7 +311,7 @@ function Packs({
 
                 {/* Free Vials Badge */}
 
-                <span className="mt-2 inline-flex items-center justify-center rounded-md border border-[#2b2721] bg-[#2b2721] px-2 py-1 font-sans text-[11px] leading-none font-semibold whitespace-nowrap text-white transition-all duration-300 sm:px-2.5 sm:text-[12px]">
+                <span className="mt-2 inline-flex items-center justify-center rounded-md bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] px-2 py-1 font-sans text-[11px] leading-none font-semibold whitespace-nowrap text-white shadow-[0_2px_5px_rgba(8,15,27,0.08)] transition-all duration-300 sm:px-2.5 sm:text-[12px]">
                   {item.freeQuantity > 0
                     ? `${item.freeQuantity} Free`
                     : "Standard"}
@@ -327,18 +335,18 @@ function Quantity({
   max: number;
 }) {
   return (
-    <div className="flex h-12 shrink-0 items-center rounded-full border border-[#e1d5bf] bg-[#f8f4ec] px-1">
+    <div className="flex h-12 shrink-0 items-center rounded-full border border-[#DCE3ED] bg-[#F1F4F8] px-1">
       <button
         type="button"
         onClick={() => onChange(Math.max(1, value - 1))}
         disabled={value <= 1}
         aria-label="Decrease quantity"
-        className="flex size-8 shrink-0 items-center justify-center rounded-full text-[#49371f] transition-colors duration-300 hover:bg-[#ead9bb] disabled:cursor-not-allowed disabled:opacity-30 sm:size-9"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full text-[#101D30] transition-all duration-300 enabled:hover:bg-[#101D30] enabled:hover:text-white enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-primary sm:size-9"
       >
-        <Minus size={17} strokeWidth={2} />
+        <Minus size={17} strokeWidth={2} aria-hidden="true" />
       </button>
 
-      <span className="w-6 text-center font-sans text-base font-bold text-[#35291c] tabular-nums sm:w-8">
+      <span className="w-6 text-center font-sans text-base font-bold text-[#080F1B] tabular-nums sm:w-8">
         {value}
       </span>
 
@@ -347,9 +355,9 @@ function Quantity({
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
         aria-label="Increase quantity"
-        className="flex size-8 shrink-0 items-center justify-center rounded-full text-[#49371f] transition-colors duration-300 hover:bg-[#ead9bb] disabled:cursor-not-allowed disabled:opacity-30 sm:size-9"
+        className="flex size-8 shrink-0 items-center justify-center rounded-full text-[#101D30] transition-all duration-300 enabled:hover:bg-[#101D30] enabled:hover:text-white enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 focus-visible:outline-2 focus-visible:outline-primary sm:size-9"
       >
-        <Plus size={17} strokeWidth={2} />
+        <Plus size={17} strokeWidth={2} aria-hidden="true" />
       </button>
     </div>
   );
@@ -553,11 +561,11 @@ function ProductInformation({
   return (
     <section
       aria-label="Product information and laboratory certificates"
-      className="mt-12 w-full min-w-0 border-t border-[#EDE5D8] pt-10 sm:mt-16 sm:pt-14"
+      className="mt-12 w-full min-w-0 border-t border-[#E2E8F0] pt-10 sm:mt-16 sm:pt-14"
     >
       {/* ==========================================
-          LABORATORY DASHBOARD
-      ========================================== */}
+        LABORATORY DASHBOARD
+    ========================================== */}
 
       <div
         ref={dashboardRef}
@@ -565,25 +573,25 @@ function ProductInformation({
       >
         <div className="grid min-w-0 items-stretch gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-6">
           {/* ==========================================
-              DARK CERTIFICATE SUMMARY
-          ========================================== */}
+            DARK CERTIFICATE SUMMARY
+        ========================================== */}
 
           <div
             data-aos="fade-up"
-            className="relative isolate flex min-w-0 flex-col overflow-hidden rounded-[26px] bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] p-6 shadow-[0_10px_28px_rgba(35,29,20,0.12)] sm:rounded-[30px] sm:p-8 lg:p-9"
+            className="relative isolate flex min-w-0 flex-col overflow-hidden rounded-[26px] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] p-6 shadow-[0_10px_28px_rgba(8,15,27,0.15)] sm:rounded-[30px] sm:p-8 lg:p-9"
           >
-            {/* Subtle Gold Light */}
+            {/* Subtle Blue Light */}
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-36 -right-24 -z-10 size-[400px] rounded-full bg-[radial-gradient(circle,rgba(222,184,119,0.15)_0%,transparent_70%)]"
+              className="pointer-events-none absolute -top-36 -right-24 -z-10 size-[400px] rounded-full bg-[radial-gradient(circle,rgba(94,145,211,0.18)_0%,transparent_70%)]"
             />
 
             {/* Scientific Dot Texture */}
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(232,205,157,0.16)_0.8px,transparent_0.8px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_55%)]"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(148,184,232,0.16)_0.8px,transparent_0.8px)] [background-size:16px_16px] [mask-image:linear-gradient(to_bottom_left,black,transparent_55%)]"
             />
 
             {/* Certificate Header */}
@@ -594,15 +602,15 @@ function ProductInformation({
                   size={19}
                   strokeWidth={1.6}
                   aria-hidden="true"
-                  className="shrink-0 text-[#E4C28B]"
+                  className="shrink-0 text-[#94B8E8]"
                 />
 
-                <span className="font-sans text-[10px] font-bold tracking-[0.15em] text-[#DDC39A] uppercase sm:text-[11px]">
+                <span className="font-sans text-[10px] font-bold tracking-[0.15em] text-[#C4D9F5] uppercase sm:text-[11px]">
                   Certificate of Analysis
                 </span>
               </div>
 
-              <span className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#E5C58E]/20 bg-[#E5C58E]/10 px-3 py-1.5 font-sans text-[10px] leading-none font-bold tracking-[0.06em] text-[#EACD9E] uppercase">
+              <span className="inline-flex shrink-0 items-center justify-center rounded-full border border-[#B8D5FF]/20 bg-[#94B8E8]/10 px-3 py-1.5 font-sans text-[10px] leading-none font-bold tracking-[0.06em] text-[#B8D5FF] uppercase">
                 {batch.demo ? "Sample" : "COA"}
               </span>
             </div>
@@ -610,48 +618,49 @@ function ProductInformation({
             {/* Product Name */}
 
             <div className="mt-7 sm:mt-9">
-              <h3 className="font-heading text-[32px] leading-[1.12] font-extrabold tracking-[-0.055em] wrap-break-word text-[#FFF9EF] sm:text-[40px] lg:text-[44px]">
+              <h3 className="font-heading text-[32px] leading-[1.12] font-extrabold tracking-[-0.055em] wrap-break-word text-[#F8FAFC] sm:text-[40px] lg:text-[44px]">
                 {product.name}
               </h3>
 
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <span className="inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                <span className="inline-flex items-center gap-1.5 font-sans text-[13px] font-medium text-[#B8C6DA] sm:text-[14px]">
                   <ScanLine
                     size={16}
                     strokeWidth={1.7}
-                    className="text-[#D6B47C]"
+                    aria-hidden="true"
+                    className="text-[#94B8E8]"
                   />
                   Lot
-                  <span className="font-mono font-semibold text-[#F0E4D1]">
+                  <span className="font-mono font-semibold text-[#E2EDFF]">
                     {batch.id}
                   </span>
                 </span>
 
                 <span
                   aria-hidden="true"
-                  className="size-1 rounded-full bg-[#A38B63]"
+                  className="size-1 rounded-full bg-[#6486B0]"
                 />
 
-                <span className="font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                <span className="font-sans text-[13px] font-medium text-[#B8C6DA] sm:text-[14px]">
                   {batch.date}
                 </span>
               </div>
             </div>
 
             {/* ==========================================
-                PURITY DISPLAY
-            ========================================== */}
+              PURITY DISPLAY
+          ========================================== */}
 
             <div className="my-7 sm:my-8">
-              <div className="flex items-end justify-between gap-3">
+              <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                  <p className="font-sans text-[13px] font-medium text-[#CBBDA7] sm:text-[14px]">
-                    Reported Purity
+                  <p className="font-sans text-[13px] font-medium text-[#B8C6DA] sm:text-[14px]">
+                    {batch.demo ? "Sample Purity" : "Reported Purity"}
                   </p>
 
                   <p
                     aria-live="polite"
-                    className="mt-1.5 bg-linear-to-r from-[#FFF0D2] via-[#EAC993] to-[#D4AB6A] bg-clip-text font-heading text-[52px] leading-none font-extrabold tracking-[-0.07em] text-transparent tabular-nums sm:text-[64px] lg:text-[68px]"
+                    className="mt-1.5 bg-linear-to-r from-white via-[#D6E8FF] to-[#94B8E8] bg-clip-text font-heading text-[52px] leading-none font-extrabold tracking-[-0.07em] text-transparent tabular-nums sm:text-[64px] lg:text-[68px]"
                   >
                     {batch.purity.toFixed(2)}
                     <span className="ml-1 text-[32px] tracking-[-0.045em] sm:text-[40px]">
@@ -662,7 +671,7 @@ function ProductInformation({
 
                 {/* Testing Method */}
 
-                <span className="mb-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E5C58E]/20 bg-[#E5C58E]/5 px-3 py-2 font-sans text-[11px] leading-none font-semibold text-[#E4C794] sm:text-[12px]">
+                <span className="mb-1.5 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B8D5FF]/20 bg-[#94B8E8]/8 px-3 py-2 font-sans text-[11px] leading-none font-semibold text-[#B8D5FF] sm:text-[12px]">
                   <FlaskConical
                     size={14}
                     strokeWidth={1.7}
@@ -676,14 +685,14 @@ function ProductInformation({
 
               <div
                 role="progressbar"
-                aria-label="Sample reported purity"
+                aria-label={batch.demo ? "Sample purity" : "Reported purity"}
                 aria-valuenow={batch.purity}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 className="mt-5 h-[6px] w-full overflow-hidden rounded-full bg-white/10"
               >
                 <div
-                  className="relative h-full overflow-hidden rounded-full bg-linear-to-r from-[#AE8348] via-[#DDB77C] to-[#F7DEB2] transition-[width] duration-1000 ease-out motion-reduce:transition-none"
+                  className="relative h-full overflow-hidden rounded-full bg-linear-to-r from-[#3268A8] via-[#79A7E3] to-[#D6E8FF] transition-[width] duration-1000 ease-out motion-reduce:transition-none"
                   style={{ width: `${batch.purity}%` }}
                 >
                   <span className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent" />
@@ -692,23 +701,24 @@ function ProductInformation({
             </div>
 
             {/* ==========================================
-                CERTIFICATE INFORMATION
-            ========================================== */}
+              CERTIFICATE INFORMATION
+          ========================================== */}
 
             <div className="mb-6 divide-y divide-white/10 border-y border-white/10">
               {/* Laboratory */}
 
               <div className="flex items-center justify-between gap-4 py-4">
-                <span className="flex shrink-0 items-center gap-2 font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                <span className="flex shrink-0 items-center gap-2 font-sans text-[13px] font-medium text-[#B8C6DA] sm:text-[14px]">
                   <Microscope
                     size={17}
                     strokeWidth={1.6}
-                    className="text-[#D4B47E]"
+                    aria-hidden="true"
+                    className="text-[#94B8E8]"
                   />
                   Laboratory
                 </span>
 
-                <span className="text-right font-sans text-[13px] font-semibold text-[#FFF9EF] sm:text-[15px]">
+                <span className="text-right font-sans text-[13px] font-semibold text-[#F8FAFC] sm:text-[15px]">
                   {batch.laboratory}
                 </span>
               </div>
@@ -716,16 +726,17 @@ function ProductInformation({
               {/* Net Content */}
 
               <div className="flex items-center justify-between gap-4 py-4">
-                <span className="flex items-center gap-2 font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                <span className="flex items-center gap-2 font-sans text-[13px] font-medium text-[#B8C6DA] sm:text-[14px]">
                   <Package
                     size={17}
                     strokeWidth={1.6}
-                    className="text-[#D4B47E]"
+                    aria-hidden="true"
+                    className="text-[#94B8E8]"
                   />
                   Net Content
                 </span>
 
-                <span className="font-sans text-[14px] font-bold text-[#FFF9EF] tabular-nums sm:text-[15px]">
+                <span className="font-sans text-[14px] font-bold text-[#F8FAFC] tabular-nums sm:text-[15px]">
                   {batch.netContent}
                 </span>
               </div>
@@ -733,16 +744,17 @@ function ProductInformation({
               {/* Test Date */}
 
               <div className="flex items-center justify-between gap-4 py-4">
-                <span className="flex items-center gap-2 font-sans text-[13px] font-medium text-[#C8BCA9] sm:text-[14px]">
+                <span className="flex items-center gap-2 font-sans text-[13px] font-medium text-[#B8C6DA] sm:text-[14px]">
                   <CalendarDays
                     size={17}
                     strokeWidth={1.6}
-                    className="text-[#D4B47E]"
+                    aria-hidden="true"
+                    className="text-[#94B8E8]"
                   />
                   Completed
                 </span>
 
-                <span className="font-sans text-[14px] font-semibold text-[#FFF9EF] sm:text-[15px]">
+                <span className="font-sans text-[14px] font-semibold text-[#F8FAFC] sm:text-[15px]">
                   {batch.date}
                 </span>
               </div>
@@ -753,7 +765,7 @@ function ProductInformation({
             <div className="mt-auto">
               <Link
                 href="/coa"
-                className="btn-primary h-[52px]! w-full text-[15px]!"
+                className="btn-primary h-[52px]! w-full border! border-[#94B8E8]/35! text-[15px]! shadow-[0_4px_16px_rgba(0,0,0,0.15)]! hover:border-[#B8D5FF]/60!"
               >
                 Explore COA Library
               </Link>
@@ -761,35 +773,37 @@ function ProductInformation({
           </div>
 
           {/* ==========================================
-              ANALYTICAL RESULTS
-          ========================================== */}
+            ANALYTICAL RESULTS
+        ========================================== */}
 
           <div
             data-aos="fade-up"
             data-aos-delay="100"
-            className="flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#EDE4D4] bg-linear-to-br from-[#FFFEFC] via-[#FFFDF9] to-[#FCF8F0] p-5 shadow-[0_4px_18px_rgba(112,80,30,0.035)] sm:rounded-[30px] sm:p-7 lg:p-8"
+            className="flex min-w-0 flex-col overflow-hidden rounded-[26px] border border-[#E2E8F0] bg-linear-to-br from-white via-[#FCFDFF] to-[#F5F8FC] p-5 shadow-[0_4px_18px_rgba(15,23,42,0.045)] sm:rounded-[30px] sm:p-7 lg:p-8"
           >
             {/* Header */}
 
-            <div className="flex items-center justify-between gap-3 border-b border-[#EDE3D1] pb-5">
+            <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-5">
               <div className="min-w-0">
-                <p className="mb-1.5 font-sans text-[10px] font-bold tracking-[0.16em] text-[#987341] uppercase sm:text-[11px]">
-                  Sample Analytical Report
+                <p className="mb-1.5 font-sans text-[10px] font-bold tracking-[0.16em] text-[#24558F] uppercase sm:text-[11px]">
+                  {batch.demo
+                    ? "Sample Analytical Report"
+                    : "Analytical Report"}
                 </p>
 
-                <h3 className="font-heading text-[24px] leading-tight font-extrabold tracking-[-0.045em] text-[#211D18] sm:text-[30px]">
-                  Batch <span className={goldText}>Results.</span>
+                <h3 className="font-heading text-[24px] leading-tight font-extrabold tracking-[-0.045em] text-[#080F1B] sm:text-[30px]">
+                  Batch <span className="">Results.</span>
                 </h3>
               </div>
 
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-[16px] border border-[#EAD9B9] bg-[#FAF1E0] text-[#98713B] sm:size-14">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-[16px] border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-[#E1EDFF] shadow-[0_4px_12px_rgba(8,15,27,0.12)] sm:size-14">
                 <Microscope size={26} strokeWidth={1.5} aria-hidden="true" />
               </span>
             </div>
 
             {/* Results List */}
 
-            <div className="flex flex-1 flex-col divide-y divide-[#EEE6D8]">
+            <div className="flex flex-1 flex-col divide-y divide-[#E8EDF4]">
               {results.map(({ title, method, value, status }, index) => (
                 <div
                   key={title}
@@ -798,17 +812,17 @@ function ProductInformation({
                   {/* Parameter */}
 
                   <div className="flex min-w-0 items-center gap-3">
-                    <span className="hidden size-8 shrink-0 items-center justify-center rounded-[10px] border border-[#ECE0C9] bg-[#FBF5E9] font-mono text-[11px] font-semibold text-[#987341] transition-all duration-300 group-hover/test:border-[#DCC194] group-hover/test:bg-[#F4E5C9] sm:flex">
+                    <span className="hidden size-8 shrink-0 items-center justify-center rounded-[10px] border border-[#DCE6F3] bg-[#EEF4FC] font-mono text-[11px] font-semibold text-[#24558F] transition-all duration-300 group-hover/test:border-[#B8CDE8] group-hover/test:bg-[#DCE9FA] sm:flex">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
                     <div className="min-w-0">
-                      <p className="font-heading text-[14px] leading-tight font-bold tracking-[-0.025em] text-[#30291F] sm:text-[15px]">
+                      <p className="font-heading text-[14px] leading-tight font-bold tracking-[-0.025em] text-[#101D30] sm:text-[15px]">
                         {title}
                       </p>
 
                       {method && (
-                        <p className="mt-1 font-sans text-[11px] font-medium text-[#81735E] sm:text-[12px]">
+                        <p className="mt-1 font-sans text-[11px] font-medium text-[#64748B] sm:text-[12px]">
                           {method}
                         </p>
                       )}
@@ -820,22 +834,22 @@ function ProductInformation({
                   <div className="flex max-w-[60%] flex-wrap items-center justify-end gap-2 text-right sm:gap-3">
                     {status ? (
                       <>
-                        <span className="font-sans text-[13px] font-bold wrap-anywhere text-[#29251F] tabular-nums sm:text-[15px]">
+                        <span className="font-sans text-[13px] font-bold wrap-anywhere text-[#080F1B] tabular-nums sm:text-[15px]">
                           {value}
                         </span>
 
                         <span
                           className={`hidden items-center justify-center rounded-full border px-2.5 py-1.5 font-sans text-[10px] leading-none font-bold sm:inline-flex ${
                             status === "Confirmed"
-                              ? "border-[#E5D1AB] bg-[#F8EBD4] text-[#795528]"
-                              : "border-[#EDE6DA] bg-[#F8F5EF] text-[#6B5A40]"
+                              ? "border-[#C5D9F3] bg-[#E5EEF9] text-[#173D70]"
+                              : "border-[#E2E8F0] bg-[#F1F4F8] text-[#526176]"
                           }`}
                         >
                           {status}
                         </span>
                       </>
                     ) : (
-                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#EAD9BA] bg-[#FAF2E3] px-2.5 py-1.5 font-sans text-[11px] leading-tight font-bold text-[#785528] transition-colors duration-300 group-hover/test:bg-[#F5E6CA] sm:px-3 sm:text-[12px]">
+                      <span className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#D6E2F2] bg-[#EEF4FC] px-2.5 py-1.5 font-sans text-[11px] leading-tight font-bold text-[#173D70] transition-colors duration-300 group-hover/test:bg-[#DCE9FA] sm:px-3 sm:text-[12px]">
                         <Check
                           size={13}
                           strokeWidth={2.2}
@@ -853,18 +867,18 @@ function ProductInformation({
 
             {/* Notice */}
 
-            <div className="mt-3 flex items-start gap-2.5 rounded-[16px] border border-[#EDE1CA] bg-[#FBF5E9] p-3.5 sm:p-4">
+            <div className="mt-3 flex items-start gap-2.5 rounded-[16px] border border-[#DCE6F3] bg-[#EEF4FC] p-3.5 sm:p-4">
               <FileCheck2
                 size={18}
                 strokeWidth={1.7}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-[#A48250]"
+                className="mt-0.5 shrink-0 text-[#24558F]"
               />
 
-              <p className="font-sans text-[12px] leading-[1.7] font-medium text-[#746B5E] sm:text-[13px]">
-                Sample results for demonstration only. Refer to the original
-                certificate for assay methods, specifications and reporting
-                limits.
+              <p className="font-sans text-[12px] leading-[1.7] font-medium text-muted sm:text-[13px]">
+                {batch.demo && "Sample results for demonstration only. "}
+                Refer to the original certificate for assay methods,
+                specifications and reporting limits.
               </p>
             </div>
           </div>
@@ -872,29 +886,29 @@ function ProductInformation({
       </div>
 
       {/* ==========================================
-          BATCH HISTORY
-      ========================================== */}
+        BATCH HISTORY
+    ========================================== */}
 
-      <div className="relative isolate mt-10 min-w-0 overflow-hidden rounded-[26px] border border-[#EDE4D4] bg-linear-to-b from-[#FFFDF9] via-[#FBF6EC] to-[#FFFDF9] px-4 py-6 sm:mt-12 sm:rounded-[32px] sm:p-7 lg:p-8">
+      <div className="relative isolate mt-10 min-w-0 overflow-hidden rounded-[26px] border border-[#E2E8F0] bg-linear-to-b from-[#F8FAFC] via-[#EEF3FA] to-[#F8FAFC] px-4 py-6 sm:mt-12 sm:rounded-[32px] sm:p-7 lg:p-8">
         {/* Background Texture */}
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(158,122,65,0.13)_0.8px,transparent_0.8px)] [background-size:17px_17px] [mask-image:linear-gradient(to_bottom_left,black,transparent_45%)]"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(50,104,168,0.13)_0.8px,transparent_0.8px)] [background-size:17px_17px] [mask-image:linear-gradient(to_bottom_left,black,transparent_45%)]"
         />
 
         {/* ==========================================
-            HISTORY HEADER
-        ========================================== */}
+          HISTORY HEADER
+      ========================================== */}
 
         <div className="mb-6 flex items-center justify-between gap-3 sm:mb-8">
           <div className="min-w-0">
-            <h3 className="font-heading text-[24px] leading-tight font-extrabold tracking-[-0.05em] text-[#211D18] sm:text-[32px] lg:text-[36px]">
-              Batch <span className={goldText}>History.</span>
+            <h3 className="font-heading text-[24px] leading-tight font-extrabold tracking-[-0.05em] text-[#080F1B] sm:text-[32px] lg:text-[36px]">
+              Batch <span className="">History.</span>
             </h3>
 
-            <p className="mt-2 font-sans text-[13px] leading-relaxed font-medium text-[#746B5E] sm:text-[15px]">
-              Select a sample batch to explore its results.
+            <p className="mt-2 font-sans text-[13px] leading-relaxed font-medium text-muted sm:text-[15px]">
+              Select a batch to explore its results.
             </p>
           </div>
 
@@ -905,11 +919,12 @@ function ProductInformation({
               type="button"
               onClick={previousBatch}
               aria-label="Previous batch"
-              className="group/previous flex size-10 items-center justify-center rounded-full border border-[#E5D7BD] bg-[#FFFDF8] text-[#76572B] shadow-[0_2px_6px_rgba(137,100,42,0.04)] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F7EBD3] active:scale-95 sm:size-12"
+              className="group/previous flex size-10 items-center justify-center rounded-full border border-[#DCE3ED] bg-white text-[#101D30] shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-12"
             >
               <ArrowLeft
                 size={19}
                 strokeWidth={1.8}
+                aria-hidden="true"
                 className="transition-transform duration-300 group-hover/previous:-translate-x-0.5"
               />
             </button>
@@ -918,11 +933,12 @@ function ProductInformation({
               type="button"
               onClick={nextBatch}
               aria-label="Next batch"
-              className="group/next flex size-10 items-center justify-center rounded-full border border-[#E5D7BD] bg-[#FFFDF8] text-[#76572B] shadow-[0_2px_6px_rgba(137,100,42,0.04)] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F7EBD3] active:scale-95 sm:size-12"
+              className="group/next flex size-10 items-center justify-center rounded-full border border-[#DCE3ED] bg-white text-[#101D30] shadow-[0_2px_6px_rgba(15,23,42,0.05)] transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-12"
             >
               <ArrowRight
                 size={19}
                 strokeWidth={1.8}
+                aria-hidden="true"
                 className="transition-transform duration-300 group-hover/next:translate-x-0.5"
               />
             </button>
@@ -930,8 +946,8 @@ function ProductInformation({
         </div>
 
         {/* ==========================================
-            DETAILED BATCH CARDS
-        ========================================== */}
+          DETAILED BATCH CARDS
+      ========================================== */}
 
         <div
           ref={batchSliderRef}
@@ -946,15 +962,15 @@ function ProductInformation({
                 key={item.id}
                 className={`group/batch relative isolate flex w-[88%] min-w-0 shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border p-5 transition-all duration-500 ease-out sm:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)] ${
                   selected
-                    ? "border-[#C9A366] bg-linear-to-b from-[#FFFDF8] via-[#FFFEFC] to-[#FCF6E9] shadow-[0_6px_18px_rgba(137,100,42,0.10)]"
-                    : "border-[#EDE3D2] bg-[#FFFEFC] shadow-[0_3px_10px_rgba(112,80,30,0.035)] hover:border-[#D7BB8D] hover:shadow-[0_8px_20px_rgba(137,100,42,0.08)]"
+                    ? "border-[#3268A8] bg-linear-to-b from-[#F1F6FD] via-white to-[#EEF4FC] shadow-[0_6px_18px_rgba(36,85,143,0.10)]"
+                    : "border-[#E2E8F0] bg-white shadow-[0_3px_10px_rgba(15,23,42,0.035)] hover:border-[#B8C8DE] hover:shadow-[0_8px_20px_rgba(15,23,42,0.08)]"
                 }`}
               >
                 {/* Selected Top Accent */}
 
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-6 top-0 h-[3px] origin-center rounded-b-full bg-linear-to-r from-[#EAD1A7] via-[#BE9253] to-[#EAD1A7] transition-transform duration-500 ${
+                  className={`absolute inset-x-6 top-0 h-[3px] origin-center rounded-b-full bg-linear-to-r from-[#94B8E8] via-[#173D70] to-[#94B8E8] transition-transform duration-500 ${
                     selected ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -962,75 +978,77 @@ function ProductInformation({
                 {/* Product Header */}
 
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="min-w-0 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#29251F] sm:text-[18px]">
+                  <h4 className="min-w-0 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] wrap-anywhere text-[#080F1B] sm:text-[18px]">
                     {product.name}
                   </h4>
 
                   <span
                     className={`inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-1 font-sans text-[10px] leading-none font-bold transition-all duration-300 ${
                       selected
-                        ? "border-[#E1C28D] bg-[#F5E4C5] text-[#765221]"
-                        : "border-[#EDE5D8] bg-[#FAF7F0] text-[#80735F]"
+                        ? "border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white"
+                        : "border-[#E2E8F0] bg-[#F1F4F8] text-[#526176]"
                     }`}
                   >
-                    {selected && <Check size={11} strokeWidth={2.4} />}
+                    {selected && (
+                      <Check size={11} strokeWidth={2.4} aria-hidden="true" />
+                    )}
 
-                    {selected ? "Selected" : "Sample"}
+                    {selected ? "Selected" : item.demo ? "Sample" : "COA"}
                   </span>
                 </div>
 
                 {/* Lot and Date */}
 
-                <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-[12px] font-medium text-[#746B5E]">
+                <p className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-[12px] font-medium text-muted">
                   <span>
                     Lot{" "}
-                    <span className="font-mono font-semibold text-[#654F2C]">
+                    <span className="font-mono font-semibold text-[#173D70]">
                       {item.id}
                     </span>
                   </span>
 
-                  <span className="text-[#C6A36A]">·</span>
+                  <span className="text-[#94A3B8]">·</span>
 
                   <span>{item.date}</span>
                 </p>
 
                 {/* ==========================================
-        PURITY
-    ========================================== */}
+                  PURITY
+              ========================================== */}
 
                 <div className="mt-5">
-                  <p className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text font-heading text-[36px] leading-none font-extrabold tracking-[-0.06em] text-transparent tabular-nums sm:text-[40px]">
+                  <p className="bg-linear-to-r from-[#080F1B] via-[#173D70] to-[#3268A8] bg-clip-text font-heading text-[36px] leading-none font-extrabold tracking-[-0.06em] text-transparent tabular-nums sm:text-[40px]">
                     {item.purity.toFixed(2)}
                     <span className="text-[25px]">%</span>
                   </p>
 
-                  <p className="mt-2 font-sans text-[12px] font-medium text-[#746B5E]">
-                    Sample purity
+                  <p className="mt-2 font-sans text-[12px] font-medium text-muted">
+                    {item.demo ? "Sample purity" : "Reported purity"}
                   </p>
 
-                  <div className="mt-3 h-[4px] w-full overflow-hidden rounded-full bg-[#EFE8DC]">
+                  <div className="mt-3 h-[4px] w-full overflow-hidden rounded-full bg-[#E2E8F0]">
                     <div
-                      className="h-full rounded-full bg-linear-to-r from-[#AD8449] via-[#D1AD73] to-[#E4C591] transition-[width] duration-700"
+                      className="h-full rounded-full bg-linear-to-r from-[#080F1B] via-[#173D70] to-[#5083C2] transition-[width] duration-700 motion-reduce:transition-none"
                       style={{ width: `${item.purity}%` }}
                     />
                   </div>
                 </div>
 
                 {/* ==========================================
-        ALL SEVEN TEST RESULTS
-    ========================================== */}
+                  ALL SEVEN TEST RESULTS
+              ========================================== */}
 
-                <dl className="mt-4 flex-1 divide-y divide-[#EFE8DC]">
+                <dl className="mt-4 flex-1 divide-y divide-[#E8EDF4]">
                   {batchResults.map(({ title, method, value }, resultIndex) => (
                     <div
                       key={title}
                       className="flex items-center justify-between gap-2 py-3"
                     >
-                      <dt className="min-w-0 font-sans text-[12px] leading-snug font-medium text-[#746B5E]">
+                      <dt className="min-w-0 font-sans text-[12px] leading-snug font-medium text-muted">
                         {title}
 
                         {method && (
-                          <span className="ml-1 text-[10px] text-[#81735E]">
+                          <span className="ml-1 text-[10px] text-[#64748B]">
                             ({method})
                           </span>
                         )}
@@ -1038,7 +1056,7 @@ function ProductInformation({
 
                       <dd
                         className={`max-w-[55%] text-right font-sans text-[12px] leading-snug font-bold wrap-anywhere tabular-nums sm:text-[13px] ${
-                          resultIndex >= 3 ? "text-[#896531]" : "text-[#29251F]"
+                          resultIndex >= 3 ? "text-[#24558F]" : "text-[#080F1B]"
                         }`}
                       >
                         {value}
@@ -1048,32 +1066,32 @@ function ProductInformation({
 
                   {/* Laboratory */}
 
-                  <div className="flex items-center justify-between gap-2 border-b border-[#EFE8DC] py-3">
-                    <dt className="font-sans text-[12px] font-medium text-[#746B5E]">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#E8EDF4] py-3">
+                    <dt className="font-sans text-[12px] font-medium text-muted">
                       Laboratory
                     </dt>
 
-                    <dd className="max-w-[62%] text-right font-sans text-[12px] leading-snug font-bold text-[#29251F] sm:text-[13px]">
+                    <dd className="max-w-[62%] text-right font-sans text-[12px] leading-snug font-bold text-[#080F1B] sm:text-[13px]">
                       {item.laboratory}
                     </dd>
                   </div>
                 </dl>
 
                 {/* ==========================================
-        REVIEW BATCH
-    ========================================== */}
+                  REVIEW BATCH
+              ========================================== */}
 
                 <button
                   type="button"
                   aria-pressed={selected}
                   onClick={() => selectBatch(index, true)}
-                  className="group/review mt-4 inline-flex w-fit items-center gap-1.5 rounded-sm font-sans text-[13px] font-bold text-[#896531] transition-colors duration-300 hover:text-[#49371F] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#A48250]"
+                  className="group/review mt-4 inline-flex w-fit items-center gap-1.5 rounded-sm font-sans text-[13px] font-bold text-[#24558F] transition-colors duration-300 hover:text-[#080F1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                 >
                   <span className="relative">
                     Review this batch
                     <span
                       aria-hidden="true"
-                      className="absolute right-0 -bottom-0.5 left-0 h-px origin-left bg-[#B68C4F] transition-transform duration-500 group-hover/review:scale-x-75"
+                      className="absolute right-0 -bottom-0.5 left-0 h-px origin-left bg-[#5083C2] transition-transform duration-500 group-hover/review:scale-x-75"
                     />
                   </span>
 
@@ -1099,8 +1117,8 @@ function ProductInformation({
         </div>
 
         {/* ==========================================
-            BATCH INDICATORS
-        ========================================== */}
+          BATCH INDICATORS
+      ========================================== */}
 
         <div className="mt-3 flex items-center justify-center gap-2">
           {batches.map((item, index) => (
@@ -1115,8 +1133,8 @@ function ProductInformation({
               <span
                 className={`block h-1.5 rounded-full transition-all duration-500 ease-out ${
                   selectedBatch === index
-                    ? "w-8 bg-[#B68C4F]"
-                    : "w-1.5 bg-[#DFD1B9] hover:bg-[#C6A36A]"
+                    ? "w-8 bg-[#101D30]"
+                    : "w-1.5 bg-[#CBD5E1] hover:bg-[#6486B0]"
                 }`}
               />
             </button>
@@ -1169,33 +1187,33 @@ function ProductBenefits({ lot }: ProductBenefitsProps) {
       className="mt-6 w-full min-w-0"
     >
       {/* ==========================================
-          COMPLIMENTARY SOLUTION
-      ========================================== */}
+        COMPLIMENTARY SOLUTION
+    ========================================== */}
 
-      <div className="group/gift relative isolate flex items-center gap-3.5 overflow-hidden rounded-[20px] border border-[#EBDDC4] bg-linear-to-r from-[#FCF6EA] via-[#FFFCF6] to-[#F9EFDC] px-4 py-4 transition-all duration-500 hover:border-[#D9B77F] sm:gap-4 sm:px-5 sm:py-5">
+      <div className="group/gift relative isolate flex items-center gap-3.5 overflow-hidden rounded-[20px] border border-[#D6E2F2] bg-linear-to-r from-[#EEF4FC] via-[#F8FAFD] to-[#E5EEF9] px-4 py-4 transition-all duration-500 hover:border-[#A9BEDB] sm:gap-4 sm:px-5 sm:py-5">
         {/* Decorative Rings */}
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-10 -z-10 size-36 -translate-y-1/2 rounded-full border border-[#D8B77F]/25 transition-transform duration-1000 ease-out group-hover/gift:scale-110"
+          className="pointer-events-none absolute top-1/2 -right-10 -z-10 size-36 -translate-y-1/2 rounded-full border border-[#94B8E8]/25 transition-transform duration-1000 ease-out group-hover/gift:scale-110"
         />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 -right-5 -z-10 size-24 -translate-y-1/2 rounded-full border border-[#D8B77F]/30 transition-transform duration-1000 ease-out group-hover/gift:scale-110"
+          className="pointer-events-none absolute top-1/2 -right-5 -z-10 size-24 -translate-y-1/2 rounded-full border border-[#94B8E8]/35 transition-transform duration-1000 ease-out group-hover/gift:scale-110"
         />
 
         {/* Solution Icon */}
 
-        <div className="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-[#E9D5B1] bg-white/90 shadow-[0_4px_12px_rgba(137,100,42,0.08)] sm:size-14">
+        <div className="relative flex size-12 shrink-0 items-center justify-center rounded-full border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] shadow-[0_4px_12px_rgba(8,15,27,0.12)] sm:size-14">
           <Droplets
             size={25}
             strokeWidth={1.5}
             aria-hidden="true"
-            className="text-[#987039] transition-transform duration-500 ease-out group-hover/gift:-rotate-12 group-hover/gift:scale-110 sm:size-7"
+            className="text-[#DBEAFE] transition-transform duration-500 ease-out group-hover/gift:-rotate-12 group-hover/gift:scale-110 motion-reduce:transform-none sm:size-7"
           />
 
-          <span className="absolute -right-0.5 -bottom-0.5 flex size-5 items-center justify-center rounded-full border-2 border-[#FCF6EA] bg-[#DDBB82] font-sans text-[14px] leading-none font-bold text-[#493114]">
+          <span className="absolute -right-0.5 -bottom-0.5 flex size-5 items-center justify-center rounded-full border-2 border-[#EEF4FC] bg-[#94B8E8] font-sans text-[14px] leading-none font-bold text-[#080F1B]">
             +
           </span>
         </div>
@@ -1204,34 +1222,34 @@ function ProductBenefits({ lot }: ProductBenefitsProps) {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <h3 className="font-heading text-[15px] leading-snug font-extrabold tracking-[-0.035em] text-[#29251F] sm:text-[17px]">
+            <h3 className="font-heading text-[15px] leading-snug font-extrabold tracking-[-0.035em] text-[#080F1B] sm:text-[17px]">
               3ml Reconstitution Solution
             </h3>
 
-            <span className="inline-flex items-center justify-center rounded-full border border-[#E2C491] bg-linear-to-r from-[#F1DEBA] to-[#EBD0A1] px-2.5 py-1 font-sans text-[10px] leading-none font-extrabold tracking-[0.06em] text-[#634419] uppercase">
+            <span className="inline-flex items-center justify-center rounded-full border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] px-2.5 py-1 font-sans text-[10px] leading-none font-extrabold tracking-[0.06em] text-white uppercase">
               Free
             </span>
           </div>
 
-          <p className="mt-1 font-sans text-[13px] leading-relaxed font-medium text-[#74634A] sm:text-[14px]">
+          <p className="mt-1 font-sans text-[13px] leading-relaxed font-medium text-muted sm:text-[14px]">
             One automatically added for every vial.
           </p>
         </div>
       </div>
 
       {/* ==========================================
-          SHIPPING INFORMATION
-      ========================================== */}
+        SHIPPING INFORMATION
+    ========================================== */}
 
       <div className="flex items-center gap-2.5 px-1 py-4">
         <span className="relative flex size-2 shrink-0">
-          <span className="absolute inline-flex size-full rounded-full bg-[#C6A36A] opacity-50 motion-safe:animate-ping" />
+          <span className="absolute inline-flex size-full rounded-full bg-[#5083C2] opacity-50 motion-safe:animate-ping" />
 
-          <span className="relative inline-flex size-2 rounded-full bg-[#AC8245]" />
+          <span className="relative inline-flex size-2 rounded-full bg-[#24558F]" />
         </span>
 
-        <p className="font-sans text-[13px] leading-relaxed font-medium text-[#746B5E] sm:text-[14px]">
-          <strong className="font-bold text-[#49371F]">
+        <p className="font-sans text-[13px] leading-relaxed font-medium text-muted sm:text-[14px]">
+          <strong className="font-bold text-[#101D30]">
             Same-day shipping
           </strong>{" "}
           before 12 PM CT, Mon–Fri.
@@ -1239,8 +1257,8 @@ function ProductBenefits({ lot }: ProductBenefitsProps) {
       </div>
 
       {/* ==========================================
-          BENEFIT CARDS
-      ========================================== */}
+        BENEFIT CARDS
+    ========================================== */}
 
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         {benefits.map(
@@ -1248,24 +1266,24 @@ function ProductBenefits({ lot }: ProductBenefitsProps) {
             <Link
               key={title}
               href={href}
-              className="group/benefit relative isolate flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-[#EDE6DA] bg-white px-2.5 py-3.5 shadow-[0_2px_8px_rgba(112,80,30,0.025)] transition-all duration-500 ease-out hover:border-[#DCC297] hover:shadow-[0_8px_20px_rgba(137,100,42,0.09)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250] motion-safe:hover:-translate-y-1 sm:rounded-[20px] sm:p-4"
+              className="group/benefit relative isolate flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-[#E2E8F0] bg-white px-2.5 py-3.5 shadow-[0_2px_8px_rgba(15,23,42,0.035)] transition-all duration-500 ease-out hover:border-[#B8C8DE] hover:shadow-[0_8px_20px_rgba(15,23,42,0.09)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-safe:hover:-translate-y-1 sm:rounded-[20px] sm:p-4"
             >
               {/* Hover Background */}
 
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-[#FFFDFA] via-[#FCF7EE] to-[#F9EFDC] opacity-0 transition-opacity duration-500 group-hover/benefit:opacity-100"
+                className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-white via-[#F5F8FC] to-[#E9F1FC] opacity-0 transition-opacity duration-500 group-hover/benefit:opacity-100"
               />
 
               {/* Icon and Arrow */}
 
               <div className="mb-3 flex items-center justify-between">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] border border-[#EFE2C9] bg-[#FCF7EE] text-[#96703A] transition-all duration-500 group-hover/benefit:border-[#E5CDA4] group-hover/benefit:bg-white group-hover/benefit:shadow-[0_3px_8px_rgba(137,100,42,0.08)] sm:size-10 sm:rounded-[14px]">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-[12px] border border-[#DCE6F3] bg-[#EEF4FC] text-[#173D70] transition-all duration-500 group-hover/benefit:border-[#101D30] group-hover/benefit:bg-[#101D30] group-hover/benefit:text-white group-hover/benefit:shadow-[0_3px_8px_rgba(8,15,27,0.12)] sm:size-10 sm:rounded-[14px]">
                   <Icon
                     size={20}
                     strokeWidth={1.65}
                     aria-hidden="true"
-                    className="transition-transform duration-500 ease-out group-hover/benefit:scale-110 sm:size-[22px]"
+                    className="transition-transform duration-500 ease-out group-hover/benefit:scale-110 motion-reduce:transform-none sm:size-[22px]"
                   />
                 </span>
 
@@ -1273,35 +1291,35 @@ function ProductBenefits({ lot }: ProductBenefitsProps) {
                   size={17}
                   strokeWidth={1.7}
                   aria-hidden="true"
-                  className="hidden text-[#B9A17B] transition-all duration-500 group-hover/benefit:translate-x-0.5 group-hover/benefit:-translate-y-0.5 group-hover/benefit:text-[#896531] sm:block"
+                  className="hidden text-[#94A3B8] transition-all duration-500 group-hover/benefit:translate-x-0.5 group-hover/benefit:-translate-y-0.5 group-hover/benefit:text-[#24558F] sm:block"
                 />
               </div>
 
               {/* Title */}
 
-              <h3 className="font-heading text-[13px] leading-tight font-extrabold tracking-[-0.035em] text-[#29251F] transition-colors duration-300 group-hover/benefit:text-[#896531] sm:text-[15px]">
+              <h3 className="font-heading text-[13px] leading-tight font-extrabold tracking-[-0.035em] text-[#080F1B] transition-colors duration-300 group-hover/benefit:text-primary sm:text-[15px]">
                 {title}
               </h3>
 
               {/* Description */}
 
-              <p className="mt-1.5 font-sans text-[12px] leading-[1.5] font-medium wrap-anywhere text-[#746B5E] sm:text-[13px]">
+              <p className="mt-1.5 font-sans text-[12px] leading-[1.5] font-medium wrap-anywhere text-muted sm:text-[13px]">
                 {description}
               </p>
 
-              <p className="mt-1 hidden font-sans text-[12px] leading-relaxed font-medium text-[#746B5E] sm:block">
+              <p className="mt-1 hidden font-sans text-[12px] leading-relaxed font-medium text-muted sm:block">
                 {detail}
               </p>
 
               {/* Bottom Link */}
 
               <div className="mt-auto flex items-center gap-1 pt-3">
-                <span className="relative w-fit font-sans text-[11px] leading-tight font-bold text-[#896531] sm:text-[12px]">
+                <span className="relative w-fit font-sans text-[11px] leading-tight font-bold text-[#24558F] transition-colors duration-300 group-hover/benefit:text-[#080F1B] sm:text-[12px]">
                   {link}
 
                   <span
                     aria-hidden="true"
-                    className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 rounded-full bg-[#B68C4F] transition-transform duration-500 ease-out group-hover/benefit:scale-x-100"
+                    className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 rounded-full bg-[#3268A8] transition-transform duration-500 ease-out group-hover/benefit:scale-x-100"
                   />
                 </span>
               </div>
@@ -1311,26 +1329,26 @@ function ProductBenefits({ lot }: ProductBenefitsProps) {
       </div>
 
       {/* ==========================================
-          SECURE CHECKOUT
-      ========================================== */}
+        SECURE CHECKOUT
+    ========================================== */}
 
-      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#EDE5D8] pt-4">
+      <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E2E8F0] pt-4">
         <div className="flex items-center gap-2">
           <LockKeyhole
             size={15}
             strokeWidth={1.7}
             aria-hidden="true"
-            className="shrink-0 text-[#A48250]"
+            className="shrink-0 text-[#24558F]"
           />
 
-          <span className="font-sans text-[11px] font-bold tracking-[0.1em] whitespace-nowrap text-[#74634A] uppercase">
+          <span className="font-sans text-[11px] font-bold tracking-[0.1em] whitespace-nowrap text-[#526176] uppercase">
             Secure Checkout
           </span>
         </div>
 
         <Link
           href="/legal/terms-and-conditions"
-          className="group/terms inline-flex shrink-0 items-center gap-1 font-sans text-[12px] font-semibold whitespace-nowrap text-[#896531] transition-colors duration-300 hover:text-[#49371F] sm:text-[13px]"
+          className="group/terms inline-flex shrink-0 items-center gap-1 font-sans text-[12px] font-semibold whitespace-nowrap text-[#24558F] transition-colors duration-300 hover:text-[#080F1B] sm:text-[13px]"
         >
           Terms of Sale
           <ArrowUpRight
@@ -1584,20 +1602,29 @@ export default function ProductDetails({ product }: { product: Product }) {
               {/* Testing Badge */}
               <Link
                 href="/coa"
-                className="mt-4 group relative inline-flex items-center gap-3.5 overflow-hidden rounded-xl border border-[#dfceb0] bg-linear-to-br from-white/80 via-[#faf5ec] to-[#ecddc3] px-4 py-2.5 shadow-[0_4px_16px_rgba(153,119,68,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)] transition-all duration-300 hover:border-[#c6a673] hover:shadow-[0_6px_20px_rgba(153,119,68,0.14)]"
+                className="group relative mt-4 inline-flex items-center gap-2.5 overflow-hidden rounded-[14px] border border-[#E8EBF6] bg-linear-to-br from-[#FAFBFF] via-[#F4F6FF] to-[#EEF0FB] px-3 py-2 shadow-[0_4px_16px_rgba(15,23,42,0.04)] transition-all duration-300 hover:border-[#D4DDF0] hover:from-[#F5F8FF] hover:via-[#EEF2FC] hover:to-[#E6EAF8] hover:shadow-[0_6px_20px_rgba(15,23,42,0.07)] sm:gap-3.5 sm:rounded-[16px] sm:px-4 sm:py-2.5"
               >
-                <span className="bg-linear-to-br from-[#b08a50] via-[#866334] to-[#b9945c] bg-clip-text font-heading text-[32px] leading-none font-extrabold tracking-[-0.07em] text-transparent sm:text-[36px]">
+                {/* Testing Number */}
+
+                <span className="bg-linear-to-br from-[#3268A8] via-[#173D70] to-[#080F1B] bg-clip-text font-heading text-[27px] leading-none font-extrabold tracking-[-0.07em] text-transparent sm:text-[36px]">
                   7X
                 </span>
 
-                <span className="h-8 w-px bg-linear-to-b from-transparent via-[#c5a777] to-transparent" />
+                {/* Separator */}
+
+                <span
+                  aria-hidden="true"
+                  className="h-6 w-px bg-linear-to-b from-transparent via-[#94A9C7] to-transparent sm:h-8"
+                />
+
+                {/* Badge Content */}
 
                 <div className="text-left">
-                  <span className="block font-heading text-[13px] leading-tight font-extrabold tracking-[0.13em] text-[#49371f] uppercase">
+                  <span className="block font-heading text-[11px] leading-tight font-extrabold tracking-[0.13em] text-[#101D30] uppercase sm:text-[13px]">
                     Tested
                   </span>
 
-                  <span className="mt-1 block font-sans text-[11px] leading-none font-medium text-[#75664f]">
+                  <span className="mt-0.5 block font-sans text-[10px] leading-none font-medium text-[#526176] sm:mt-1 sm:text-[11px]">
                     Every Batch
                   </span>
                 </div>
@@ -1605,7 +1632,8 @@ export default function ProductDetails({ product }: { product: Product }) {
                 <ArrowUpRight
                   size={15}
                   strokeWidth={1.8}
-                  className="ml-1 text-[#997844] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                  className="ml-0.5 size-[13px] text-[#24558F] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:ml-1 sm:size-[15px]"
                 />
               </Link>
 

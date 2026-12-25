@@ -69,198 +69,198 @@ function ReportCard({
 }) {
   const chart = charts[index % charts.length];
 
-return (
-  <article className="group relative mx-2 flex min-h-[360px] w-[270px] shrink-0 flex-col overflow-hidden rounded-[22px] border border-[#E9DFCE] bg-linear-to-br from-white via-[#FFFEFB] to-[#FAF4E8] p-4 shadow-[0_5px_18px_rgba(115,83,34,0.055)] transition-all duration-500 hover:-translate-y-1 hover:border-[#C9A66D] hover:shadow-[0_12px_28px_rgba(137,100,42,0.12)] motion-reduce:transform-none sm:mx-2.5 sm:w-[300px] sm:rounded-[25px] sm:p-5">
-    {/* ==========================================
+  return (
+    <article className="group relative mx-2 flex min-h-[360px] w-[270px] shrink-0 flex-col overflow-hidden rounded-[22px] border border-[#E2E8F0] bg-linear-to-br from-white via-[#FCFDFF] to-[#F5F8FC] p-4 shadow-[0_5px_18px_rgba(15,23,42,0.055)] transition-all duration-500 hover:-translate-y-1 hover:border-[#B8C8DE] hover:shadow-[0_12px_28px_rgba(15,23,42,0.12)] motion-reduce:transform-none sm:mx-2.5 sm:w-[300px] sm:rounded-[25px] sm:p-5">
+      {/* ==========================================
         PRODUCT HEADER
     ========================================== */}
 
-    <div className="flex min-h-[52px] items-start justify-between gap-3">
-      <div className="min-w-0">
-        <h3 className="line-clamp-2 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] text-[#29251F] transition-colors duration-300 group-hover:text-[#896531] sm:text-[19px]">
-          {report.name}
-        </h3>
+      <div className="flex min-h-[52px] items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="line-clamp-2 font-heading text-[17px] leading-tight font-extrabold tracking-[-0.04em] text-[#080F1B] transition-colors duration-300 group-hover:text-primary sm:text-[19px]">
+            {report.name}
+          </h3>
 
-        {report.strength && (
-          <p className="mt-1.5 font-sans text-[12px] leading-none font-bold tracking-[0.04em] text-[#896531] uppercase">
-            {report.strength}
-          </p>
-        )}
+          {report.strength && (
+            <p className="mt-1.5 font-sans text-[12px] leading-none font-bold tracking-[0.04em] text-[#24558F] uppercase">
+              {report.strength}
+            </p>
+          )}
+        </div>
+
+        {/* Certificate Icon */}
+
+        <Link
+          href="/coa"
+          aria-label={`Explore the COA library for ${report.name}`}
+          className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-[#E1EDFF] shadow-[0_3px_8px_rgba(8,15,27,0.12)] transition-all duration-300 hover:scale-105 hover:border-[#42648F] hover:text-white hover:shadow-[0_5px_14px_rgba(8,15,27,0.18)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          <FileCheck2
+            size={20}
+            strokeWidth={1.7}
+            aria-hidden="true"
+            className="transition-transform duration-500 group-hover:-rotate-6"
+          />
+        </Link>
       </div>
 
-      {/* Certificate Icon */}
-
-      <Link
-        href="/coa"
-        aria-label={`Explore the COA library for ${report.name}`}
-        className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-[#E9DABF] bg-linear-to-br from-[#FCF7EE] to-[#F3E5CC] text-[#896531] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#E8D0A5] active:scale-95"
-      >
-        <FileCheck2
-          size={20}
-          strokeWidth={1.7}
-          aria-hidden="true"
-          className="transition-transform duration-500 group-hover:-rotate-6"
-        />
-      </Link>
-    </div>
-
-    {/* ==========================================
+      {/* ==========================================
         CHROMATOGRAM
     ========================================== */}
 
-    <div className="relative mt-3 overflow-hidden rounded-[15px] border border-[#EDE3D2] bg-linear-to-b from-[#FFFDF9] to-[#F8F0E0] px-2.5 py-2">
-      {/* Chart Label */}
+      <div className="relative mt-3 overflow-hidden rounded-[15px] border border-[#DCE6F3] bg-linear-to-b from-[#F8FAFD] to-[#E9F1FC] px-2.5 py-2 transition-colors duration-500 group-hover:border-[#B8CDE8]">
+        {/* Chart Label */}
 
-      <span className="absolute top-2.5 left-3 z-10 font-sans text-[9px] font-semibold tracking-[0.08em] text-[#896531] uppercase">
-        Illustrative HPLC
-      </span>
+        <span className="absolute top-2.5 left-3 z-10 font-sans text-[9px] font-semibold tracking-[0.08em] text-[#24558F] uppercase">
+          Illustrative HPLC
+        </span>
 
-      <svg
-        viewBox="0 0 260 85"
-        aria-hidden="true"
-        preserveAspectRatio="none"
-        className="h-[74px] w-full sm:h-[80px]"
-      >
-        {/* Horizontal Grid Lines */}
+        <svg
+          viewBox="0 0 260 85"
+          aria-hidden="true"
+          preserveAspectRatio="none"
+          className="h-[74px] w-full sm:h-[80px]"
+        >
+          {/* Horizontal Grid Lines */}
 
-        {[15, 35, 55, 75].map((y) => (
-          <line
-            key={y}
-            x1="0"
-            x2="260"
-            y1={y}
-            y2={y}
-            stroke="#C3A572"
-            strokeOpacity="0.2"
-            strokeDasharray="3 5"
+          {[15, 35, 55, 75].map((y) => (
+            <line
+              key={y}
+              x1="0"
+              x2="260"
+              y1={y}
+              y2={y}
+              stroke="#7399C9"
+              strokeOpacity="0.22"
+              strokeDasharray="3 5"
+            />
+          ))}
+
+          {/* Vertical Grid Lines */}
+
+          {[25, 65, 105, 145, 185, 225].map((x) => (
+            <line
+              key={x}
+              x1={x}
+              x2={x}
+              y1="0"
+              y2="85"
+              stroke="#7399C9"
+              strokeOpacity="0.14"
+              strokeDasharray="3 5"
+            />
+          ))}
+
+          {/* Chart Fill */}
+
+          <path d={`${chart} L260 85 L0 85 Z`} fill="#94B8E8" opacity="0.28" />
+
+          {/* Chart Line */}
+
+          <path
+            d={chart}
+            fill="none"
+            stroke="#24558F"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
-        ))}
+        </svg>
 
-        {/* Vertical Grid Lines */}
+        {/* Moving Light Reflection */}
 
-        {[25, 65, 105, 145, 185, 225].map((x) => (
-          <line
-            key={x}
-            x1={x}
-            x2={x}
-            y1="0"
-            y2="85"
-            stroke="#C3A572"
-            strokeOpacity="0.12"
-            strokeDasharray="3 5"
-          />
-        ))}
-
-        {/* Chart Fill */}
-
-        <path d={`${chart} L260 85 L0 85 Z`} fill="#DFBC80" opacity="0.28" />
-
-        {/* Chart Line */}
-
-        <path
-          d={chart}
-          fill="none"
-          stroke="#AC8040"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-linear-to-r from-transparent via-white/65 to-transparent transition-transform duration-1000 ease-in-out group-hover:translate-x-[350%] motion-reduce:hidden"
         />
-      </svg>
+      </div>
 
-      {/* Moving Light Reflection */}
-
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-linear-to-r from-transparent via-white/60 to-transparent transition-transform duration-1000 ease-in-out group-hover:translate-x-[350%] motion-reduce:transition-none"
-      />
-    </div>
-
-    {/* ==========================================
+      {/* ==========================================
         REPORT INFORMATION
     ========================================== */}
 
-    <div className="mt-4">
-      <div className="flex items-center justify-between gap-3 border-b border-[#E9DFCD] pb-3">
-        <span className="font-sans text-[13px] font-medium text-[#746B5E]">
-          Report Type
-        </span>
+      <div className="mt-4">
+        <div className="flex items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
+          <span className="font-sans text-[13px] font-medium text-muted">
+            Report Type
+          </span>
 
-        <span className="font-sans text-[13px] font-bold text-[#352B1D]">
-          COA
-        </span>
-      </div>
-
-      <div className="flex items-center justify-between gap-3 pt-3">
-        <span className="font-sans text-[13px] font-medium text-[#746B5E]">
-          Documentation
-        </span>
-
-        <span className="rounded-md border border-[#E9D4AC] bg-[#F5E8CF] px-2.5 py-1.5 font-sans text-[11px] leading-none font-bold whitespace-nowrap text-[#765323]">
-          Batch-specific
-        </span>
-      </div>
-    </div>
-
-    {/* ==========================================
-        TESTING PARAMETERS
-    ========================================== */}
-
-    <div className="mt-4 border-t border-[#E9DFCD] pt-3.5">
-      {/* Testing Heading */}
-
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5">
-          <FlaskConical
-            size={15}
-            strokeWidth={1.7}
-            aria-hidden="true"
-            className="text-[#A48250]"
-          />
-
-          <span className="font-sans text-[12px] font-bold text-[#49371F]">
-            Testing Parameters
+          <span className="font-sans text-[13px] font-bold text-[#101D30]">
+            COA
           </span>
         </div>
 
-        <span className="font-heading text-[14px] font-extrabold tracking-[-0.035em] text-[#896531]">
-          7X
-        </span>
-      </div>
-
-      {/* Testing Labels */}
-
-      <div className="flex flex-wrap items-center gap-1.5">
-        {reportDetails.map((detail) => (
-          <span
-            key={detail}
-            className="inline-flex items-center justify-center rounded-full border border-[#E9DDC5] bg-white/85 px-2.5 py-1.5 font-sans text-[11px] leading-none font-semibold whitespace-nowrap text-[#675432] transition-colors duration-300 group-hover:border-[#E0C99F] group-hover:bg-[#FCF7EE]"
-          >
-            {detail}
+        <div className="flex items-center justify-between gap-3 pt-3">
+          <span className="font-sans text-[13px] font-medium text-muted">
+            Documentation
           </span>
-        ))}
-      </div>
-    </div>
 
-    {/* ==========================================
+          <span className="rounded-md border border-[#D6E2F2] bg-[#E5EEF9] px-2.5 py-1.5 font-sans text-[11px] leading-none font-bold whitespace-nowrap text-[#173D70]">
+            Batch-specific
+          </span>
+        </div>
+      </div>
+
+      {/* ==========================================
+        TESTING PARAMETERS
+    ========================================== */}
+
+      <div className="mt-4 border-t border-[#E2E8F0] pt-3.5">
+        {/* Testing Heading */}
+
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            <FlaskConical
+              size={15}
+              strokeWidth={1.7}
+              aria-hidden="true"
+              className="text-[#24558F]"
+            />
+
+            <span className="font-sans text-[12px] font-bold text-[#101D30]">
+              Testing Parameters
+            </span>
+          </div>
+
+          <span className="bg-linear-to-r from-[#173D70] via-[#3268A8] to-[#173D70] bg-clip-text font-heading text-[15px] font-extrabold tracking-[-0.035em] text-transparent">
+            7X
+          </span>
+        </div>
+
+        {/* Testing Labels */}
+
+        <div className="flex flex-wrap items-center gap-1.5">
+          {reportDetails.map((detail) => (
+            <span
+              key={detail}
+              className="inline-flex items-center justify-center rounded-full border border-[#DCE3ED] bg-white/85 px-2.5 py-1.5 font-sans text-[11px] leading-none font-semibold whitespace-nowrap text-[#475A73] transition-colors duration-300 group-hover:border-[#C5D6EC] group-hover:bg-[#EEF4FC] group-hover:text-[#173D70]"
+            >
+              {detail}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* ==========================================
         CARD FOOTER
     ========================================== */}
 
-    <div className="mt-auto pt-4">
-      <Link
-        href="/coa"
-        className="group/coa flex items-center justify-between gap-3 border-t border-[#E9DFCD] pt-3.5 font-sans text-[13px] font-bold text-[#896531] transition-colors duration-300 hover:text-[#352B1D]"
-      >
-        View COA Library
-        <ArrowUpRight
-          size={16}
-          strokeWidth={1.8}
-          aria-hidden="true"
-          className="transition-transform duration-300 group-hover/coa:translate-x-0.5 group-hover/coa:-translate-y-0.5"
-        />
-      </Link>
-    </div>
-  </article>
-);
+      <div className="mt-auto pt-4">
+        <Link
+          href="/coa"
+          className="group/coa flex items-center justify-between gap-3 border-t border-[#E2E8F0] pt-3.5 font-sans text-[13px] font-bold text-[#24558F] transition-colors duration-300 hover:text-[#080F1B]"
+        >
+          View COA Library
+          <ArrowUpRight
+            size={16}
+            strokeWidth={1.8}
+            aria-hidden="true"
+            className="transition-transform duration-300 group-hover/coa:translate-x-0.5 group-hover/coa:-translate-y-0.5"
+          />
+        </Link>
+      </div>
+    </article>
+  );
 }
 
 /* ==========================================
@@ -271,37 +271,34 @@ export default function LaboratoryTransparency() {
   return (
     <section
       aria-labelledby="laboratory-heading"
-      className="relative isolate w-full overflow-hidden bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] py-12 lg:py-14"
+      className="relative isolate w-full overflow-hidden bg-linear-to-b from-transparent via-[#EEF3FA] to-transparent py-6"
     >
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ==========================================
-            SECTION HEADING
-        ========================================== */}
+          SECTION HEADING
+      ========================================== */}
 
         <header className="mx-auto mb-6 max-w-4xl text-center sm:mb-8">
           <h2
             id="laboratory-heading"
             data-aos="fade-up"
-            className="section-heading tracking-[-0.055em] text-[#FFF9EF]!"
+            className="section-heading tracking-[-0.055em] text-[#080F1B]!"
           >
-            Science Behind{" "}
-            <span className="bg-linear-to-r from-[#EAD1A7] via-[#F5DFB8] to-[#D4AB6A] bg-clip-text text-transparent!">
-              Every Vial.
-            </span>
+            Science Behind <span className="!">Every Vial.</span>
           </h2>
 
           <p
             data-aos="fade-up"
             data-aos-delay="100"
-            className="mx-auto mt-3 max-w-xl font-sans text-[15px] leading-relaxed font-medium tracking-[-0.015em] text-[#D5C9B7] sm:text-[17px]"
+            className="mx-auto mt-3 max-w-xl font-sans text-base leading-relaxed font-medium tracking-[-0.015em] text-muted md:text-xl"
           >
             Seven testing parameters. Transparent documentation.
           </p>
         </header>
 
         {/* ==========================================
-            DUAL MARQUEE
-        ========================================== */}
+          DUAL MARQUEE
+      ========================================== */}
 
         <div
           data-aos="fade-up"
@@ -362,8 +359,8 @@ export default function LaboratoryTransparency() {
         </div>
 
         {/* ==========================================
-            CTA
-        ========================================== */}
+          CTA
+      ========================================== */}
 
         <div
           data-aos="fade-up"
@@ -376,11 +373,6 @@ export default function LaboratoryTransparency() {
           >
             Explore Testing Reports
           </Link>
-
-          <p className="mt-4 max-w-xl font-sans text-[12px] leading-relaxed text-[#C8BCA9] sm:text-[13px]">
-            Refer to individual certificates for batch-specific results and
-            testing methods.
-          </p>
         </div>
       </div>
     </section>

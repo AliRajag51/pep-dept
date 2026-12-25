@@ -89,145 +89,145 @@ function PaymentMethods() {
 }
 
 export default function Footer() {
-  return (
-    <footer className="relative w-full pt-6 sm:px-6 sm:pb-7 lg:px-8">
-      <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-none bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)] text-white shadow-[0_18px_60px_rgba(48,36,17,0.12)] sm:rounded-[36px] lg:rounded-[44px]">
-        {/* Main Footer */}
+return (
+  <footer className="relative w-full pt-6 sm:px-6 sm:pb-7 lg:px-8">
+    <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-none bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_18px_60px_rgba(8,15,27,0.15)] sm:rounded-[36px] lg:rounded-[44px]">
+      {/* Main Footer */}
 
-        <div className="relative z-10 px-5 pt-9 sm:px-9 sm:pt-12 lg:px-14 lg:pt-14">
-          <div className="grid grid-cols-2 gap-x-6 gap-y-9 pb-9 sm:gap-10 lg:grid-cols-[1.4fr_0.85fr_0.85fr_0.9fr] lg:gap-12 lg:pb-12">
-            {/* Brand Column */}
+      <div className="relative z-10 px-5 pt-9 sm:px-9 sm:pt-12 lg:px-14 lg:pt-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 pb-9 sm:gap-10 lg:grid-cols-[1.4fr_0.85fr_0.85fr_0.9fr] lg:gap-12 lg:pb-12">
+          {/* Brand Column */}
 
-            <div className="col-span-2 lg:col-span-1">
-              <Link
-                href="/"
-                aria-label="Pep Dept. homepage"
-                className="inline-flex items-center transition-opacity duration-300 hover:opacity-80"
-              >
-                <Image
-                  src="/assets-d/pep-dept.png"
-                  alt="Pep Dept."
-                  width={200}
-                  height={64}
-                  className="h-auto w-[145px] brightness-0 invert sm:w-[165px]"
-                />
-              </Link>
+          <div className="col-span-2 lg:col-span-1">
+            <Link
+              href="/"
+              aria-label="Pep Dept. homepage"
+              className="inline-flex items-center transition-opacity duration-300 hover:opacity-80"
+            >
+              <Image
+                src="/assets-d/pep-dept.png"
+                alt="Pep Dept."
+                width={200}
+                height={64}
+                className="h-auto w-[145px] brightness-0 invert sm:w-[165px]"
+              />
+            </Link>
 
-              <p className="mt-5 max-w-[290px] font-sans text-sm leading-[1.7] tracking-[-0.01em] text-[#ddd8cf] md:text-lg">
-                Research peptides with a focus on quality, transparency and
-                precision in every detail.
-              </p>
-            </div>
-
-            {/* Navigation Columns */}
-
-            {footerLinks.map((column) => (
-              <nav
-                key={column.title}
-                aria-label={`${column.title} footer links`}
-                className="min-w-0"
-              >
-                <h3 className="font-heading text-[17px] font-bold tracking-[-0.025em] text-[#f8f3e9] sm:text-[19px]">
-                  {column.title}
-                </h3>
-
-                <span
-                  aria-hidden="true"
-                  className="mt-3 mb-5 block h-[2px] w-9 rounded-full bg-linear-to-r from-[#dfbd86] to-[#dfbd86]/10"
-                />
-
-                <ul className="space-y-3">
-                  {column.links.map((link) => (
-                    <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="group inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[#e7e3dc] transition-all duration-300 hover:translate-x-1 hover:text-[#e7c997] motion-reduce:transform-none md:text-lg"
-                      >
-                        {link.label ?? ("name" in link ? link.name : undefined)}
-
-                        <ArrowUpRight
-                          aria-hidden="true"
-                          size={15}
-                          strokeWidth={1.8}
-                          className="-translate-x-1 text-[#e7c997] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                        />
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            ))}
+            <p className="mt-5 max-w-[290px] font-sans text-sm leading-[1.7] tracking-[-0.01em] text-[#CBD5E1] md:text-lg">
+              Research peptides with a focus on quality, transparency and
+              precision in every detail.
+            </p>
           </div>
 
-          {/* Research Disclaimer */}
+          {/* Navigation Columns */}
 
-          <section
-            aria-labelledby="footer-fda-title"
-            className="relative overflow-hidden rounded-[20px] border border-[#dfc89d]/15 bg-linear-to-r from-[#dfc89d]/8 via-white/4 to-white/3 p-4 sm:rounded-[24px] sm:p-6"
-          >
-            <div className="flex items-start gap-3.5 sm:gap-5">
-              {/* Disclaimer Icon */}
-
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-[#dfc89d]/20 bg-[#dfc89d]/10 text-[#e2c18b] sm:size-12 sm:rounded-[15px]">
-                <ShieldAlert size={23} strokeWidth={1.6} aria-hidden="true" />
-              </span>
-
-              {/* Disclaimer Content */}
-
-              <div className="min-w-0">
-                <h3
-                  id="footer-fda-title"
-                  className="font-heading text-[16px] font-bold tracking-[-0.025em] text-[#f5e7ce] sm:text-[18px]"
-                >
-                  FDA Disclaimer
-                </h3>
-
-                <p className="mt-2 font-sans text-sm leading-[1.75] text-[#f1f1ef] sm:text-md">
-                  These products and statements have not been evaluated or
-                  approved by the United States Food and Drug Administration.
-                  Products are intended exclusively for laboratory and in-vitro
-                  research, not for human or animal consumption. They are not
-                  intended to diagnose, treat, cure, mitigate, or prevent any
-                  disease or health condition.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Payment Methods */}
-
-          <div className="flex flex-col items-center justify-between gap-5 py-7 text-center sm:flex-row sm:py-9 sm:text-left">
-            <div>
-              <h3 className="font-heading text-[17px] font-bold tracking-[-0.025em] text-[#f8f3e9] sm:text-[18px]">
-                Payment Methods
+          {footerLinks.map((column) => (
+            <nav
+              key={column.title}
+              aria-label={`${column.title} footer links`}
+              className="min-w-0"
+            >
+              <h3 className="font-heading text-[17px] font-bold tracking-[-0.025em] text-[#F8FAFC] sm:text-[19px]">
+                {column.title}
               </h3>
 
-              <p className="mt-1.5 font-sans text-[14px] text-[#bdb5a8]">
-                Available payment options are displayed at checkout.
+              <span
+                aria-hidden="true"
+                className="mt-3 mb-5 block h-[2px] w-9 rounded-full bg-linear-to-r from-[#94B8E8] to-[#94B8E8]/10"
+              />
+
+              <ul className="space-y-3">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="group inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[#D6DFEB] transition-all duration-300 hover:translate-x-1 hover:text-[#A9C8F5] motion-reduce:transform-none md:text-lg"
+                    >
+                      {link.label ?? ("name" in link ? link.name : undefined)}
+
+                      <ArrowUpRight
+                        aria-hidden="true"
+                        size={15}
+                        strokeWidth={1.8}
+                        className="-translate-x-1 text-[#A9C8F5] opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
+                      />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
+
+        {/* Research Disclaimer */}
+
+        <section
+          aria-labelledby="footer-fda-title"
+          className="relative overflow-hidden rounded-[20px] border border-[#B8D5FF]/15 bg-linear-to-r from-[#94B8E8]/10 via-white/5 to-white/3 p-4 sm:rounded-[24px] sm:p-6"
+        >
+          <div className="flex items-start gap-3.5 sm:gap-5">
+            {/* Disclaimer Icon */}
+
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-[#B8D5FF]/20 bg-[#94B8E8]/10 text-[#B8D5FF] sm:size-12 sm:rounded-[15px]">
+              <ShieldAlert size={23} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+
+            {/* Disclaimer Content */}
+
+            <div className="min-w-0">
+              <h3
+                id="footer-fda-title"
+                className="font-heading text-[16px] font-bold tracking-[-0.025em] text-[#E1EDFF] sm:text-[18px]"
+              >
+                FDA Disclaimer
+              </h3>
+
+              <p className="mt-2 font-sans text-sm leading-[1.75] text-[#D6DFEB] sm:text-base">
+                These products and statements have not been evaluated or
+                approved by the United States Food and Drug Administration.
+                Products are intended exclusively for laboratory and in-vitro
+                research, not for human or animal consumption. They are not
+                intended to diagnose, treat, cure, mitigate, or prevent any
+                disease or health condition.
               </p>
             </div>
-
-            <PaymentMethods />
           </div>
+        </section>
 
-          {/* Divider */}
+        {/* Payment Methods */}
 
-          <div className="h-px w-full bg-linear-to-r from-[#dfc89d]/10 via-[#dfc89d]/30 to-[#dfc89d]/10" />
+        <div className="flex flex-col items-center justify-between gap-5 py-7 text-center sm:flex-row sm:py-9 sm:text-left">
+          <div>
+            <h3 className="font-heading text-[17px] font-bold tracking-[-0.025em] text-[#F8FAFC] sm:text-[18px]">
+              Payment Methods
+            </h3>
 
-          {/* Copyright */}
-
-          <div className="flex flex-col items-center justify-between gap-3 py-6 text-center sm:flex-row sm:text-left">
-            <p className="font-sans text-[13px] text-[#bdb5a8] sm:text-[14px]">
-              © {new Date().getFullYear()} Pep Dept. All rights reserved.
-            </p>
-
-            <p className="flex items-center gap-2.5 font-sans text-[13px] font-medium text-[#dfc89d] sm:text-[14px]">
-              <span className="size-1.5 rounded-full bg-[#dfbd86]" />
-              Precision in Every Detail.
+            <p className="mt-1.5 font-sans text-[14px] text-[#A6B5CA]">
+              Available payment options are displayed at checkout.
             </p>
           </div>
+
+          <PaymentMethods />
+        </div>
+
+        {/* Divider */}
+
+        <div className="h-px w-full bg-linear-to-r from-[#94B8E8]/10 via-[#94B8E8]/30 to-[#94B8E8]/10" />
+
+        {/* Copyright */}
+
+        <div className="flex flex-col items-center justify-between gap-3 py-6 text-center sm:flex-row sm:text-left">
+          <p className="font-sans text-[13px] text-[#A6B5CA] sm:text-[14px]">
+            © {new Date().getFullYear()} Pep Dept. All rights reserved.
+          </p>
+
+          <p className="flex items-center gap-2.5 font-sans text-[13px] font-medium text-[#B8D5FF] sm:text-[14px]">
+            <span className="size-1.5 rounded-full bg-[#94B8E8]" />
+            Precision in Every Detail.
+          </p>
         </div>
       </div>
-    </footer>
-  );
+    </div>
+  </footer>
+);
 }

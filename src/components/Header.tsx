@@ -92,283 +92,281 @@ function MobileSidebar({
   const accountActive =
     pathname === "/account" || pathname.startsWith("/account/");
 
-  return (
+return (
+  <div
+    aria-hidden={!open}
+    className={`fixed inset-0 z-[100] transition-[visibility] duration-500 lg:hidden ${
+      open ? "visible pointer-events-auto" : "invisible pointer-events-none"
+    }`}
+  >
+    {/* ==========================================
+        BACKDROP
+    ========================================== */}
+
     <div
-      aria-hidden={!open}
-      className={`fixed inset-0 z-[100] transition-[visibility] duration-500 lg:hidden ${
-        open ? "visible pointer-events-auto" : "invisible pointer-events-none"
+      aria-hidden="true"
+      onClick={onClose}
+      className={`absolute inset-0 bg-[#080F1B]/35 backdrop-blur-[5px] transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+        open ? "opacity-100" : "opacity-0"
+      }`}
+    />
+
+    {/* ==========================================
+        SIDEBAR
+    ========================================== */}
+
+    <aside
+      id="mobile-navigation"
+      aria-label="Mobile navigation"
+      aria-modal="true"
+      role="dialog"
+      inert={!open}
+      className={`absolute inset-y-0 right-0 flex h-dvh w-[min(385px,91vw)] flex-col overflow-hidden rounded-l-[28px] border-l border-[#E2EAF5] bg-linear-to-b from-[#F1F6FD] via-[#F8FAFE] to-[#F3F7FC] shadow-[-15px_0_60px_rgba(15,23,42,0.14)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+        open ? "translate-x-0" : "translate-x-full"
       }`}
     >
       {/* ==========================================
-          BACKDROP
+          SIDEBAR HEADER
       ========================================== */}
 
-      <div
-        aria-hidden="true"
-        onClick={onClose}
-        className={`absolute inset-0 bg-[#211A10]/35 backdrop-blur-[5px] transition-opacity duration-500 ease-out motion-reduce:transition-none ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
-      />
+      <header className="relative isolate shrink-0 overflow-hidden px-5 pt-[max(20px,env(safe-area-inset-top))] pb-5 sm:px-6">
+        {/* Subtle Light Blue Glow */}
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,#CFE2FC_0%,transparent_75%)] opacity-50"
+        />
+
+        <div className="flex items-center justify-between gap-4">
+          {/* Logo */}
+
+          <Link
+            href="/"
+            onClick={onClose}
+            aria-label="Pep Dept. home"
+            className="inline-flex items-center"
+          >
+            <Image
+              src="/assets-d/pep-dept.png"
+              alt="Pep Dept."
+              width={200}
+              height={64}
+              className="h-auto w-[125px] max-w-full object-contain"
+            />
+          </Link>
+
+          {/* Close Button */}
+
+          <button
+            data-menu-close
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="group flex size-11 shrink-0 items-center justify-center rounded-full border border-[#DCE6F3] bg-white/80 text-[#101D30] shadow-[0_3px_10px_rgba(15,23,42,0.05)] backdrop-blur-md transition-all duration-300 hover:border-[#B8CDE8] hover:bg-[#E5EEF9] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <X
+              size={21}
+              strokeWidth={1.7}
+              aria-hidden="true"
+              className="transition-transform duration-500 ease-out group-hover:rotate-90 motion-reduce:transform-none"
+            />
+          </button>
+        </div>
+      </header>
+
+      {/* Header Divider */}
+
+      <div className="mx-5 h-px shrink-0 bg-linear-to-r from-[#E2EAF5] via-[#C5D6EC] to-[#E2EAF5] sm:mx-6" />
 
       {/* ==========================================
-          SIDEBAR
+          NAVIGATION
       ========================================== */}
 
-      <aside
-        id="mobile-navigation"
-        aria-label="Mobile navigation"
-        aria-modal="true"
-        role="dialog"
-        inert={!open}
-        className={`absolute inset-y-0 right-0 flex h-dvh w-[min(385px,91vw)] flex-col overflow-hidden rounded-l-[28px] border-l border-[#E9DFCE] bg-linear-to-b from-[#FCFAF6] via-[#FFFEFB] to-white shadow-[-15px_0_60px_rgba(69,48,19,0.14)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          open ? "translate-x-0" : "translate-x-full"
-        }`}
+      <nav
+        aria-label="Sidebar navigation"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 [scrollbar-width:none] sm:px-5 [&::-webkit-scrollbar]:hidden"
       >
-        {/* ==========================================
-            SIDEBAR HEADER
-        ========================================== */}
+        {/* Navigation Label */}
 
-        <header className="relative isolate shrink-0 overflow-hidden px-5 pt-[max(20px,env(safe-area-inset-top))] pb-5 sm:px-6">
-          {/* Subtle Champagne Glow */}
-
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,#EBD6B2_0%,transparent_75%)] opacity-45"
-          />
-
-          <div className="flex items-center justify-between gap-4">
-            {/* Logo */}
-
-            <Link
-              href="/"
-              onClick={onClose}
-              aria-label="Pep Dept. home"
-              className="inline-flex items-center"
-            >
-              <Image
-                src="/assets-d/pep-dept.png"
-                alt="Pep Dept."
-                width={200}
-                height={64}
-                className="h-auto w-[125px] max-w-full object-contain"
-              />
-            </Link>
-
-            {/* Close Button */}
-
-            <button
-              data-menu-close
-              type="button"
-              onClick={onClose}
-              aria-label="Close menu"
-              className="group flex size-11 shrink-0 items-center justify-center rounded-full border border-[#E5D8C1] bg-white/80 text-[#352B1D] shadow-[0_3px_10px_rgba(110,79,30,0.05)] backdrop-blur-md transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F7ECD7] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250]"
-            >
-              <X
-                size={21}
-                strokeWidth={1.7}
-                aria-hidden="true"
-                className="transition-transform duration-500 ease-out group-hover:rotate-90"
-              />
-            </button>
-          </div>
-        </header>
-
-        {/* Header Divider */}
-
-        <div className="mx-5 h-px shrink-0 bg-linear-to-r from-[#E9DFCE] via-[#DCC6A0] to-[#E9DFCE] sm:mx-6" />
-
-        {/* ==========================================
-            NAVIGATION
-        ========================================== */}
-
-        <nav
-          aria-label="Sidebar navigation"
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 [scrollbar-width:none] sm:px-5 [&::-webkit-scrollbar]:hidden"
+        <div
+          className={`mb-4 flex items-center gap-3 px-3 transition-all duration-500 motion-reduce:transition-none ${
+            open
+              ? "translate-y-0 opacity-100 delay-100"
+              : "translate-y-2 opacity-0"
+          }`}
         >
-          {/* Navigation Label */}
+          <span aria-hidden="true" className="h-px w-5 bg-[#7399C9]" />
 
-          <div
-            className={`mb-4 flex items-center gap-3 px-3 transition-all duration-500 motion-reduce:transition-none ${
-              open
-                ? "translate-y-0 opacity-100 delay-100"
-                : "translate-y-2 opacity-0"
-            }`}
-          >
-            <span aria-hidden="true" className="h-px w-5 bg-[#B99762]" />
+          <p className="font-sans text-[11px] font-bold tracking-[0.16em] text-[#24558F] uppercase">
+            Explore Pep Dept.
+          </p>
+        </div>
 
-            <p className="font-sans text-[11px] font-bold tracking-[0.16em] text-[#896531] uppercase">
-              Explore Pep Dept.
+        {/* Navigation Links */}
+
+        <div className="space-y-1.5">
+          {navLinks.map((link, index) => {
+            const active =
+              pathname === link.href ||
+              (link.href !== "/" && pathname.startsWith(`${link.href}/`));
+
+            return (
+              <div
+                key={link.href}
+                className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
+                  open ? "translate-x-0 opacity-100" : "translate-x-5 opacity-0"
+                }`}
+                style={{
+                  transitionDelay: open ? `${120 + index * 45}ms` : "0ms",
+                }}
+              >
+                <Link
+                  href={link.href}
+                  onClick={onClose}
+                  aria-current={active ? "page" : undefined}
+                  className={`group relative flex min-h-[54px] items-center justify-between gap-3 overflow-hidden rounded-[16px] border px-4 transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-primary ${
+                    active
+                      ? "border-[#C9DCF5] bg-linear-to-r from-[#EAF2FF] to-[#DCE9FA] shadow-[0_3px_10px_rgba(36,85,143,0.055)]"
+                      : "border-transparent hover:border-[#DFE9F6] hover:bg-[#EEF4FC]"
+                  }`}
+                >
+                  {/* Link Title */}
+
+                  <span
+                    className={`font-heading text-[17px] leading-tight font-semibold tracking-[-0.035em] transition-all duration-300 group-hover:translate-x-1 ${
+                      active
+                        ? "text-[#173D70]"
+                        : "text-[#101D30] group-hover:text-[#24558F]"
+                    }`}
+                  >
+                    {link.name}
+                  </span>
+
+                  {/* Navigation Arrow */}
+
+                  <span
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
+                      active
+                        ? "border border-white/90 bg-white/80 text-[#24558F]"
+                        : "text-[#8297B3] group-hover:bg-white group-hover:text-[#24558F]"
+                    }`}
+                  >
+                    <ChevronRight
+                      size={17}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:translate-x-0.5"
+                    />
+                  </span>
+                </Link>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* ==========================================
+            ACCOUNT
+        ========================================== */}
+
+        <div
+          className={`mt-6 border-t border-[#DFE8F4] pt-6 transition-all duration-500 ease-out motion-reduce:transition-none ${
+            open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+          }`}
+          style={{
+            transitionDelay: open ? `${150 + navLinks.length * 45}ms` : "0ms",
+          }}
+        >
+          <div className="mb-4 flex items-center gap-3 px-3">
+            <span aria-hidden="true" className="h-px w-5 bg-[#7399C9]" />
+
+            <p className="font-sans text-[11px] font-bold tracking-[0.16em] text-[#24558F] uppercase">
+              Your Account
             </p>
           </div>
 
-          {/* Navigation Links */}
+          <Link
+            href="/account"
+            onClick={onClose}
+            aria-current={accountActive ? "page" : undefined}
+            className={`group flex items-center gap-3.5 rounded-[19px] border p-3.5 transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-primary ${
+              accountActive
+                ? "border-[#B8CDE8] bg-[#E5EEF9]"
+                : "border-[#DCE6F3] bg-[#F1F6FD] hover:border-[#B8CDE8] hover:bg-[#EAF2FF]"
+            }`}
+          >
+            {/* Account Icon */}
 
-          <div className="space-y-1.5">
-            {navLinks.map((link, index) => {
-              const active =
-                pathname === link.href ||
-                (link.href !== "/" && pathname.startsWith(`${link.href}/`));
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-[15px] border border-[#D6E2F2] bg-linear-to-br from-[#F8FBFF] to-[#DCE9FA] text-[#173D70] shadow-[0_3px_8px_rgba(36,85,143,0.05)] transition-all duration-300 group-hover:border-[#A9C8F5]">
+              <UserRound
+                size={23}
+                strokeWidth={1.6}
+                aria-hidden="true"
+                className="transition-transform duration-300 group-hover:scale-110"
+              />
+            </span>
 
-              return (
-                <div
-                  key={link.href}
-                  className={`transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                    open
-                      ? "translate-x-0 opacity-100"
-                      : "translate-x-5 opacity-0"
-                  }`}
-                  style={{
-                    transitionDelay: open ? `${120 + index * 45}ms` : "0ms",
-                  }}
-                >
-                  <Link
-                    href={link.href}
-                    onClick={onClose}
-                    aria-current={active ? "page" : undefined}
-                    className={`group relative flex min-h-[54px] items-center justify-between gap-3 overflow-hidden rounded-[16px] border px-4 transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-[#A48250] ${
-                      active
-                        ? "border-[#E5D1AC] bg-linear-to-r from-[#F8EEDA] to-[#F3E3C7] shadow-[0_3px_10px_rgba(137,100,42,0.055)]"
-                        : "border-transparent hover:border-[#EDE2CF] hover:bg-[#F8F4EC]"
-                    }`}
-                  >
-                    {/* Link Title */}
+            {/* Account Details */}
 
-                    <span
-                      className={`font-heading text-[17px] leading-tight font-semibold tracking-[-0.035em] transition-all duration-300 group-hover:translate-x-1 ${
-                        active
-                          ? "text-[#68491E]"
-                          : "text-[#29251F] group-hover:text-[#805D2D]"
-                      }`}
-                    >
-                      {link.name}
-                    </span>
+            <span className="min-w-0 flex-1">
+              <span className="block font-heading text-[16px] font-bold tracking-[-0.035em] text-[#080F1B]">
+                My Account
+              </span>
 
-                    {/* Navigation Arrow */}
+              <span className="mt-1 block font-sans text-[12px] leading-relaxed font-medium text-muted">
+                Orders, documents &amp; profile
+              </span>
+            </span>
 
-                    <span
-                      className={`flex size-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                        active
-                          ? "border border-white/80 bg-white/70 text-[#896531]"
-                          : "text-[#AC997A] group-hover:bg-white group-hover:text-[#896531]"
-                      }`}
-                    >
-                      <ChevronRight
-                        size={17}
-                        strokeWidth={1.8}
-                        aria-hidden="true"
-                        className="transition-transform duration-300 group-hover:translate-x-0.5"
-                      />
-                    </span>
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
+            <ChevronRight
+              size={18}
+              strokeWidth={1.7}
+              aria-hidden="true"
+              className="shrink-0 text-[#5083C2] transition-transform duration-300 group-hover:translate-x-1"
+            />
+          </Link>
+        </div>
+      </nav>
 
-          {/* ==========================================
-              ACCOUNT
-          ========================================== */}
+      {/* ==========================================
+          RESEARCH DISCLAIMER
+      ========================================== */}
+
+      <footer
+        className={`shrink-0 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] transition-all duration-500 ease-out motion-reduce:transition-none sm:px-5 ${
+          open
+            ? "translate-y-0 opacity-100 delay-300"
+            : "translate-y-3 opacity-0"
+        }`}
+      >
+        <div className="relative isolate overflow-hidden rounded-[20px] border border-[#D6E2F2] bg-linear-to-br from-[#F1F6FD] via-[#EAF2FF] to-[#DCE9FA] p-4">
+          {/* Soft Light */}
 
           <div
-            className={`mt-6 border-t border-[#E9DFCE] pt-6 transition-all duration-500 ease-out motion-reduce:transition-none ${
-              open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-            }`}
-            style={{
-              transitionDelay: open ? `${150 + navLinks.length * 45}ms` : "0ms",
-            }}
-          >
-            <div className="mb-4 flex items-center gap-3 px-3">
-              <span aria-hidden="true" className="h-px w-5 bg-[#B99762]" />
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,#FFFFFF_0%,transparent_70%)] opacity-65"
+          />
 
-              <p className="font-sans text-[11px] font-bold tracking-[0.16em] text-[#896531] uppercase">
-                Your Account
+          <div className="flex items-start gap-3.5">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-white bg-white/80 text-[#24558F] shadow-[0_3px_8px_rgba(36,85,143,0.06)]">
+              <FlaskConical size={21} strokeWidth={1.6} aria-hidden="true" />
+            </span>
+
+            <div className="min-w-0">
+              <h3 className="font-heading text-[14px] font-bold tracking-[-0.025em] text-[#101D30]">
+                Research Use Only
+              </h3>
+
+              <p className="mt-1.5 font-sans text-[12px] leading-[1.7] font-medium text-[#526176]">
+                For laboratory and in-vitro research only. Not for human or
+                animal consumption.
               </p>
             </div>
-
-            <Link
-              href="/account"
-              onClick={onClose}
-              aria-current={accountActive ? "page" : undefined}
-              className={`group flex items-center gap-3.5 rounded-[19px] border p-3.5 transition-all duration-300 active:scale-[0.98] ${
-                accountActive
-                  ? "border-[#D9B77F] bg-[#F7ECD7]"
-                  : "border-[#E9DFCE] bg-[#FCF9F3] hover:border-[#D9B77F] hover:bg-[#F8F1E5]"
-              }`}
-            >
-              {/* Account Icon */}
-
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-[15px] border border-[#E6D4B3] bg-linear-to-br from-[#FCF7EE] to-[#EFDCB9] text-[#805D2D] shadow-[0_3px_8px_rgba(137,100,42,0.05)] transition-all duration-300 group-hover:border-[#C6A36A]">
-                <UserRound
-                  size={23}
-                  strokeWidth={1.6}
-                  aria-hidden="true"
-                  className="transition-transform duration-300 group-hover:scale-110"
-                />
-              </span>
-
-              {/* Account Details */}
-
-              <span className="min-w-0 flex-1">
-                <span className="block font-heading text-[16px] font-bold tracking-[-0.035em] text-[#29251F]">
-                  My Account
-                </span>
-
-                <span className="mt-1 block font-sans text-[12px] leading-relaxed font-medium text-[#746B5E]">
-                  Orders, documents & profile
-                </span>
-              </span>
-
-              <ChevronRight
-                size={18}
-                strokeWidth={1.7}
-                aria-hidden="true"
-                className="shrink-0 text-[#A48250] transition-transform duration-300 group-hover:translate-x-1"
-              />
-            </Link>
           </div>
-        </nav>
-
-        {/* ==========================================
-            RESEARCH DISCLAIMER
-        ========================================== */}
-
-        <footer
-          className={`shrink-0 px-4 pt-3 pb-[max(16px,env(safe-area-inset-bottom))] transition-all duration-500 ease-out motion-reduce:transition-none sm:px-5 ${
-            open
-              ? "translate-y-0 opacity-100 delay-300"
-              : "translate-y-3 opacity-0"
-          }`}
-        >
-          <div className="relative isolate overflow-hidden rounded-[20px] border border-[#E8D9BE] bg-linear-to-br from-[#FCF7EE] via-[#F9F0E0] to-[#F2E2C6] p-4">
-            {/* Soft Light */}
-
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,#FFFFFF_0%,transparent_70%)] opacity-65"
-            />
-
-            <div className="flex items-start gap-3.5">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-[13px] border border-white bg-white/75 text-[#896531] shadow-[0_3px_8px_rgba(137,100,42,0.06)]">
-                <FlaskConical size={21} strokeWidth={1.6} aria-hidden="true" />
-              </span>
-
-              <div className="min-w-0">
-                <h3 className="font-heading text-[14px] font-bold tracking-[-0.025em] text-[#352B1D]">
-                  Research Use Only
-                </h3>
-
-                <p className="mt-1.5 font-sans text-[12px] leading-[1.7] font-medium text-[#655743]">
-                  For laboratory and in-vitro research only. Not for human or
-                  animal consumption.
-                </p>
-              </div>
-            </div>
-          </div>
-        </footer>
-      </aside>
-    </div>
-  );
+        </div>
+      </footer>
+    </aside>
+  </div>
+);
 }
 
 export default function Header() {
@@ -513,18 +511,24 @@ export default function Header() {
                   aria-label={searchOpen ? "Close search" : "Open search"}
                   aria-expanded={searchOpen}
                   aria-controls="header-search"
-                  className={`group flex size-10 shrink-0 items-center justify-center rounded-full border text-[#352e24] shadow-[0_2px_6px_rgba(105,83,48,0.05)] transition-all duration-300 hover:border-[#d5ba8c] hover:bg-[#eddbbb] active:scale-95 sm:size-11 ${
+                  className={`group flex size-10 shrink-0 items-center justify-center rounded-full border shadow-[0_2px_6px_rgba(15,23,42,0.05)] backdrop-blur-md transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-11 ${
                     searchOpen
-                      ? "border-[#d5ba8c] bg-[#eddbbb]"
-                      : "border-[#e5daca] bg-[#faf7f0]/85"
+                      ? "border-[#101D30] bg-[#101D30] text-white"
+                      : "border-[#E2E8F0] bg-white/85 text-[#101D30]"
                   }`}
                 >
                   {searchOpen ? (
-                    <X size={21} strokeWidth={1.9} />
+                    <X
+                      size={21}
+                      strokeWidth={1.9}
+                      aria-hidden="true"
+                      className="transition-transform duration-300 group-hover:rotate-90"
+                    />
                   ) : (
                     <Search
                       size={21}
                       strokeWidth={1.9}
+                      aria-hidden="true"
                       className="transition-transform duration-300 group-hover:scale-110"
                     />
                   )}
@@ -536,17 +540,18 @@ export default function Header() {
                   type="button"
                   onClick={openCart}
                   aria-label={`Open shopping cart, ${cartCount} items`}
-                  className="group relative flex size-10 shrink-0 items-center justify-center rounded-full border border-[#e5daca] bg-[#faf7f0]/85 text-[#352e24] shadow-[0_2px_6px_rgba(105,83,48,0.05)] transition-all duration-300 hover:border-[#d5ba8c] hover:bg-[#eddbbb] active:scale-95 sm:size-11"
+                  className="group relative flex size-10 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white/85 text-[#101D30] shadow-[0_2px_6px_rgba(15,23,42,0.05)] backdrop-blur-md transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-11"
                 >
                   <ShoppingCart
                     size={22}
                     strokeWidth={1.9}
+                    aria-hidden="true"
                     className="transition-transform duration-300 group-hover:-translate-y-0.5"
                   />
 
                   {/* Cart Counter */}
 
-                  <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full border border-[#c6a36b] bg-linear-to-br from-[#eed8b2] to-[#d5b27a] px-1 font-sans text-[11px] leading-none font-extrabold text-[#382913] shadow-sm ring-2 ring-[#faf8f4]">
+                  <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] px-1 font-sans text-[11px] leading-none font-extrabold text-white shadow-[0_2px_6px_rgba(8,15,27,0.15)] ring-2 ring-[#F8FAFC]">
                     {cartCount > 99 ? "99+" : cartCount}
                   </span>
                 </button>
@@ -556,11 +561,12 @@ export default function Header() {
                 <Link
                   href="/account"
                   aria-label="My account"
-                  className="group hidden size-11 shrink-0 items-center justify-center rounded-full border border-[#e5daca] bg-[#faf7f0]/85 text-[#352e24] shadow-[0_2px_6px_rgba(105,83,48,0.05)] transition-all duration-300 hover:border-[#d5ba8c] hover:bg-[#eddbbb] active:scale-95 sm:flex"
+                  className="group hidden size-11 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] bg-white/85 text-[#101D30] shadow-[0_2px_6px_rgba(15,23,42,0.05)] backdrop-blur-md transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex"
                 >
                   <UserRound
                     size={22}
                     strokeWidth={1.9}
+                    aria-hidden="true"
                     className="transition-transform duration-300 group-hover:scale-110"
                   />
                 </Link>
@@ -576,9 +582,14 @@ export default function Header() {
                   aria-label="Open navigation menu"
                   aria-expanded={menuOpen}
                   aria-controls="mobile-navigation"
-                  className="group flex size-10 shrink-0 items-center justify-center rounded-full border border-[#d9c29c] bg-linear-to-br from-[#f1e2c8] to-[#e2c89e] text-[#352e24] shadow-[0_2px_6px_rgba(105,83,48,0.08)] transition-all duration-300 hover:border-[#c6a673] active:scale-95 sm:size-11 lg:hidden"
+                  className="group flex size-10 shrink-0 items-center justify-center rounded-full border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_3px_10px_rgba(8,15,27,0.12)] transition-all duration-300 hover:border-[#42648F] hover:shadow-[0_5px_14px_rgba(8,15,27,0.20)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:size-11 lg:hidden"
                 >
-                  <Menu size={23} strokeWidth={1.9} />
+                  <Menu
+                    size={23}
+                    strokeWidth={1.9}
+                    aria-hidden="true"
+                    className="transition-transform duration-300 group-hover:scale-110"
+                  />
                 </button>
               </div>
             </div>

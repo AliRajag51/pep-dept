@@ -176,20 +176,13 @@ function EarningsMeter({
 
   return (
     <div className="relative mx-auto w-full max-w-[440px]">
-      {/* Ambient Light */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-[15%] bottom-0 h-[85%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(234,209,167,0.32)_0%,transparent_72%)]"
-      />
-
       <svg
         viewBox="0 0 400 220"
         aria-hidden="true"
         className="relative block h-auto w-full overflow-visible"
       >
         <defs>
-          {/* Gold Progress Gradient */}
+          {/* Blue Progress Gradient */}
 
           <linearGradient
             id="earnings-progress"
@@ -198,9 +191,9 @@ function EarningsMeter({
             x2="100%"
             y2="0%"
           >
-            <stop offset="0%" stopColor="#E5C896" />
-            <stop offset="45%" stopColor="#CBA56A" />
-            <stop offset="100%" stopColor="#896531" />
+            <stop offset="0%" stopColor="#94B8E8" />
+            <stop offset="45%" stopColor="#6997D2" />
+            <stop offset="100%" stopColor="#24558F" />
           </linearGradient>
 
           {/* Marker Gradient */}
@@ -212,8 +205,8 @@ function EarningsMeter({
             x2="100%"
             y2="100%"
           >
-            <stop offset="0%" stopColor="#D9B77F" />
-            <stop offset="100%" stopColor="#896531" />
+            <stop offset="0%" stopColor="#729ED8" />
+            <stop offset="100%" stopColor="#24558F" />
           </linearGradient>
 
           {/* Marker Shadow */}
@@ -229,32 +222,23 @@ function EarningsMeter({
               dx="0"
               dy="3"
               stdDeviation="4"
-              floodColor="#896531"
+              floodColor="#24558F"
               floodOpacity="0.25"
             />
           </filter>
         </defs>
-
-        {/* Outer Decorative Arc */}
-
-        <path
-          d="M 14 190 A 186 186 0 0 1 386 190"
-          fill="none"
-          stroke="#E9DFCE"
-          strokeWidth="1"
-        />
 
         {/* Background Arc */}
 
         <path
           d="M 38 190 A 162 162 0 0 1 362 190"
           fill="none"
-          stroke="#F0E9DC"
+          stroke="#E5ECF7"
           strokeWidth="24"
           strokeLinecap="round"
         />
 
-        {/* Animated Gold Arc */}
+        {/* Animated Blue Arc */}
 
         <path
           d="M 38 190 A 162 162 0 0 1 362 190"
@@ -294,7 +278,7 @@ function EarningsMeter({
               y1={y1}
               x2={x2}
               y2={y2}
-              stroke="#FFFDF9"
+              stroke="#FAFBFF"
               strokeWidth={isMajor ? 3.5 : 2}
             />
           );
@@ -317,7 +301,7 @@ function EarningsMeter({
               y1={centerY + innerRadius * Math.sin(tickAngle)}
               x2={centerX + outerRadius * Math.cos(tickAngle)}
               y2={centerY + outerRadius * Math.sin(tickAngle)}
-              stroke={isMajor ? "#B99A68" : "#DBCFBA"}
+              stroke={isMajor ? "#7399C9" : "#CBD9ED"}
               strokeWidth={isMajor ? 1.6 : 1}
               strokeLinecap="round"
             />
@@ -332,12 +316,10 @@ function EarningsMeter({
           }}
           className="transition-transform duration-300 ease-out motion-reduce:transition-none"
         >
-          <circle r="15" fill="#C6A36A" opacity="0.16" />
-
           <circle
             r="10"
             fill="#FFFFFF"
-            stroke="#D9B77F"
+            stroke="#729ED8"
             strokeWidth="1.5"
             filter="url(#earnings-shadow)"
           />
@@ -353,7 +335,7 @@ function EarningsMeter({
           textAnchor="middle"
           fontSize="11"
           fontWeight="600"
-          fill="#81735E"
+          fill="#64748B"
           className="font-sans"
         >
           $0
@@ -365,7 +347,7 @@ function EarningsMeter({
           textAnchor="middle"
           fontSize="11"
           fontWeight="600"
-          fill="#81735E"
+          fill="#64748B"
           className="font-sans"
         >
           $50K
@@ -375,18 +357,18 @@ function EarningsMeter({
       {/* Center Earnings Content */}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-[12%] flex flex-col items-center justify-center text-center">
-        <span className="font-sans text-[10px] font-semibold tracking-[0.09em] text-[#81735E] uppercase sm:text-[12px]">
+        <span className="font-sans text-[10px] font-semibold tracking-[0.09em] text-[#64748B] uppercase sm:text-[12px]">
           Est. Monthly Earnings
         </span>
 
         <p
           aria-live="polite"
-          className="mt-2 font-heading text-[clamp(1.75rem,7vw,3.2rem)] leading-none font-extrabold tracking-[-0.065em] text-[#211D18] tabular-nums"
+          className="mt-2 font-heading text-[clamp(1.75rem,7vw,3.2rem)] leading-none font-extrabold tracking-[-0.065em] text-[#080F1B] tabular-nums"
         >
           {formatCurrency(commission)}
         </p>
 
-        <span className="mt-2 font-sans text-[11px] font-medium text-[#896531] sm:text-[13px]">
+        <span className="mt-2 font-sans text-[11px] font-medium text-[#24558F] sm:text-[13px]">
           Per month
         </span>
       </div>
@@ -421,40 +403,26 @@ function EarningsCalculator({
       data-aos-delay="150"
       className="relative mx-auto w-full max-w-[550px] scroll-mt-32"
     >
-      {/* Background Lighting */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-5 -z-10 rounded-[45px] bg-[#EAD1A7]/30 blur-3xl"
-      />
-
       {/* Main Calculator */}
 
-      <div className="relative isolate overflow-hidden rounded-[28px] border border-[#E7DCC8] bg-[#FFFDF9]/95 p-5 shadow-[0_20px_60px_rgba(112,80,30,0.10),0_4px_12px_rgba(112,80,30,0.04),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:rounded-[34px] sm:p-7">
-        {/* Soft Ambient Highlight */}
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-32 -right-32 -z-10 size-[350px] rounded-full bg-[radial-gradient(circle,rgba(234,209,167,0.32)_0%,transparent_70%)]"
-        />
-
+      <div className="relative isolate overflow-hidden rounded-[28px] border border-[#DFE7F4] bg-[#FAFBFF]/95 p-5 shadow-[0_20px_60px_rgba(15,23,42,0.10),0_4px_12px_rgba(15,23,42,0.04),inset_0_1px_1px_rgba(255,255,255,0.9)] backdrop-blur-xl sm:rounded-[34px] sm:p-7">
         {/* Calculator Header */}
 
         <header className="flex items-center justify-between gap-3">
           <div>
             <h2
               id="earnings-heading"
-              className="font-heading text-[20px] leading-tight font-bold tracking-[-0.04em] text-[#211D18] sm:text-[24px]"
+              className="font-heading text-[20px] leading-tight font-bold tracking-[-0.04em] text-[#080F1B] sm:text-[24px]"
             >
               Earnings Calculator
             </h2>
 
-            <p className="mt-1 font-sans text-[13px] font-medium text-[#746B5E]">
+            <p className="mt-1 font-sans text-[13px] font-medium text-[#526176]">
               Explore your referral potential.
             </p>
           </div>
 
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-[15px] border border-[#E5D1AC] bg-linear-to-br from-[#FFFDF9] to-[#EAD1A7] text-[#896531]">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-[15px] border border-[#DFE7F4] bg-linear-to-br from-[#FAFBFF] to-[#DCE9FA] text-[#24558F]">
             <TrendingUp size={23} strokeWidth={1.7} />
           </span>
         </header>
@@ -473,12 +441,12 @@ function EarningsCalculator({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor="referral-sales"
-              className="font-sans text-[13px] font-semibold text-[#514638] sm:text-[15px]"
+              className="font-sans text-[13px] font-semibold text-[#34445C] sm:text-[15px]"
             >
               Monthly {activeRate.name.toLowerCase()} sales
             </label>
 
-            <span className="font-heading text-[20px] font-bold tracking-[-0.04em] text-[#896531] tabular-nums sm:text-[24px]">
+            <span className="font-heading text-[20px] font-bold tracking-[-0.04em] text-[#24558F] tabular-nums sm:text-[24px]">
               {formatCurrency(referralSales)}
             </span>
           </div>
@@ -494,15 +462,15 @@ function EarningsCalculator({
             value={referralSales}
             onChange={(event) => setReferralSales(Number(event.target.value))}
             aria-valuetext={formatCurrency(referralSales)}
-            className="pep-earnings-slider mt-5 block h-2 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#A48250]"
+            className="pep-earnings-slider mt-5 block h-2 w-full cursor-pointer appearance-none rounded-full focus-visible:outline-2 focus-visible:outline-offset-6 focus-visible:outline-[#3268A8]"
             style={{
-              background: `linear-gradient(to right, #B68A49 0%, #D9B77F ${percentage}%, #EEE6D8 ${percentage}%, #EEE6D8 100%)`,
+              background: `linear-gradient(to right, #173D70 0%, #729ED8 ${percentage}%, #E5ECF7 ${percentage}%, #E5ECF7 100%)`,
             }}
           />
 
           {/* Slider Labels */}
 
-          <div className="mt-3 flex justify-between font-sans text-[11px] font-medium text-[#81735E]">
+          <div className="mt-3 flex justify-between font-sans text-[11px] font-medium text-[#64748B]">
             <span>$0</span>
             <span>$25,000</span>
             <span>$50,000</span>
@@ -513,15 +481,15 @@ function EarningsCalculator({
             COMMISSION DETAILS
         ========================================== */}
 
-        <dl className="mt-6 grid grid-cols-2 divide-x divide-[#E5D5B9] rounded-[20px] border border-[#E9DFCE] bg-linear-to-br from-[#FCF9F3] to-[#F5E9D5] py-4 sm:py-5">
+        <dl className="mt-6 grid grid-cols-2 divide-x divide-[#DFE7F4] rounded-[20px] border border-[#DFE7F4] bg-linear-to-br from-[#F5F7FD] to-[#EBEDFB] py-4 sm:py-5">
           {/* Commission Rate */}
 
           <div className="px-3 text-center sm:px-5">
-            <dt className="font-sans text-[11px] font-medium text-[#746B5E] sm:text-[13px]">
+            <dt className="font-sans text-[11px] font-medium text-[#526176] sm:text-[13px]">
               Commission Rate
             </dt>
 
-            <dd className="mt-1.5 font-heading text-[25px] leading-tight font-extrabold tracking-[-0.045em] text-[#896531] sm:text-[30px]">
+            <dd className="mt-1.5 font-heading text-[25px] leading-tight font-extrabold tracking-[-0.045em] text-[#24558F] sm:text-[30px]">
               {activeRate.rate}%
             </dd>
           </div>
@@ -529,11 +497,11 @@ function EarningsCalculator({
           {/* Order Type */}
 
           <div className="flex flex-col justify-center px-3 text-center sm:px-5">
-            <dt className="font-sans text-[11px] font-medium text-[#746B5E] sm:text-[13px]">
+            <dt className="font-sans text-[11px] font-medium text-[#526176] sm:text-[13px]">
               Order Type
             </dt>
 
-            <dd className="mt-1.5 font-heading text-[19px] leading-tight font-bold tracking-[-0.04em] text-[#211D18] sm:text-[24px]">
+            <dd className="mt-1.5 font-heading text-[19px] leading-tight font-bold tracking-[-0.04em] text-[#080F1B] sm:text-[24px]">
               {activeRate.name}
             </dd>
           </div>
@@ -541,7 +509,7 @@ function EarningsCalculator({
 
         {/* Disclaimer */}
 
-        <p className="mt-4 text-center font-sans text-[11px] leading-[1.7] font-medium text-[#81735E] sm:text-xs">
+        <p className="mt-4 text-center font-sans text-[11px] leading-[1.7] font-medium text-[#64748B] sm:text-xs">
           Illustrative estimates on qualifying sales, subject to program
           approval and terms.
         </p>
@@ -560,26 +528,12 @@ function PartnerHero({
   activeRate,
 }: EarningsCalculatorProps) {
   return (
-    <header className="relative isolate overflow-hidden border-b border-[#E9DFCE] bg-[#FCF9F3] px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-12 sm:px-6 lg:px-8 lg:pb-16">
+    <header className="relative isolate overflow-hidden border-b border-[#DFE7F4] bg-[#F5F7FD] px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-12 sm:px-6 lg:px-8 lg:pb-16">
       {/* Background Gradient */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(115deg,#FFFDF9_0%,#FCF9F3_38%,#F8F1E5_72%,#F3E7D2_100%)]"
-      />
-
-      {/* Champagne Lighting */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-[35%] -right-[15%] -z-20 h-[170%] w-[80%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(217,183,127,0.32)_0%,transparent_70%)]"
-      />
-
-      {/* Scientific Texture */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(rgba(153,115,58,0.20)_0.8px,transparent_0.8px)] [background-size:17px_17px] [mask-image:linear-gradient(to_right,transparent_15%,black_90%)]"
+        className="pointer-events-none absolute inset-0 -z-30 bg-[linear-gradient(115deg,#F8FAFE_0%,#F3F6FD_38%,#F1F2FC_72%,#EFEDFA_100%)]"
       />
 
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 xl:gap-20">
@@ -588,16 +542,16 @@ function PartnerHero({
         <div data-aos="fade-up" className="min-w-0 text-center lg:text-left">
           {/* Heading */}
 
-          <h1 className="font-heading text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.06em] text-[#211D18]">
+          <h1 className="font-heading text-[clamp(2.75rem,5.5vw,4.75rem)] leading-[1.06] font-bold tracking-[-0.06em] text-[#080F1B]">
             Shared Vision.
-            <span className="mt-1 block bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text pb-2 text-transparent">
+            <span className="mt-1 block">
               Greater Reach.
             </span>
           </h1>
 
           {/* Description */}
 
-          <p className="mx-auto mt-4 max-w-lg font-sans text-[15px] leading-[1.8] font-medium tracking-[-0.015em] text-[#746B5E] sm:text-[17px] lg:mx-0">
+          <p className="mx-auto mt-4 max-w-lg font-sans text-[15px] leading-[1.8] font-medium tracking-[-0.015em] text-[#526176] sm:text-[17px] lg:mx-0">
             Connect your research community with Pep Dept. and explore
             commission opportunities through qualifying referrals.
           </p>
@@ -614,7 +568,7 @@ function PartnerHero({
 
             <a
               href="#commission-tiers"
-              className="group inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-[#DCC9A8] bg-white/70 px-2 font-sans text-[13px] font-semibold whitespace-nowrap text-[#49371F] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F5E9D5] sm:h-[52px] sm:flex-none sm:px-6 sm:text-[14px]"
+              className="group inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full border border-[#CBD9ED] bg-white/70 px-2 font-sans text-[13px] font-semibold whitespace-nowrap text-[#101D30] transition-all duration-300 hover:border-[#5083C2] hover:bg-[#EBEDFB] sm:h-[52px] sm:flex-none sm:px-6 sm:text-[14px]"
             >
               <span className="sm:hidden">Commission Rates</span>
               <span className="hidden sm:inline">View Commission Rates</span>
@@ -629,7 +583,7 @@ function PartnerHero({
 
           {/* Program Statistics */}
 
-          <dl className="mx-auto mt-9 grid max-w-[500px] grid-cols-3 divide-x divide-[#DFCEB0] border-t border-[#E5D8C1] pt-7 lg:mx-0">
+          <dl className="mx-auto mt-9 grid max-w-[500px] grid-cols-3 divide-x divide-[#CBD9ED] border-t border-[#DFE7F4] pt-7 lg:mx-0">
             {[
               ["20%", "First order"],
               ["10%", "Recurring"],
@@ -639,11 +593,11 @@ function PartnerHero({
                 key={label}
                 className="flex min-w-0 flex-col-reverse items-center px-2 text-center"
               >
-                <dt className="mt-2 font-sans text-[11px] leading-snug font-medium text-[#746B5E] sm:text-[13px]">
+                <dt className="mt-2 font-sans text-[11px] leading-snug font-medium text-[#526176] sm:text-[13px]">
                   {label}
                 </dt>
 
-                <dd className="font-heading text-[30px] leading-none font-bold tracking-[-0.055em] text-[#29251F] sm:text-[38px]">
+                <dd className="font-heading text-[30px] leading-none font-bold tracking-[-0.055em] text-[#101D30] sm:text-[38px]">
                   {value}
                 </dd>
               </div>
@@ -663,12 +617,11 @@ function PartnerHero({
   );
 }
 
-const gold =
-  "bg-linear-to-r from-[#805C2C] via-[#A17A40] to-[#805C2C] bg-clip-text text-transparent!";
-const dark = "bg-[linear-gradient(125deg,#302b25_0%,#211e1a_45%,#181715_100%)]";
+const blueText = "!";
+const dark = "bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)]";
 const frame = "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8";
 const textLink =
-  "inline-flex items-center gap-1 font-bold text-[#795528] underline decoration-[#D9BE8D] underline-offset-4 transition-colors hover:text-[#352B1D] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#896531]";
+  "inline-flex items-center gap-1 font-bold text-[#173D70] underline decoration-[#CBD9ED] underline-offset-4 transition-colors hover:text-[#080F1B] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24558F]";
 
 function Heading({
   label,
@@ -681,12 +634,12 @@ function Heading({
 }) {
   return (
     <div className="max-w-2xl">
-      <p className="mb-2 flex items-center gap-2 font-sans text-xs font-bold tracking-[0.14em] text-[#805C2C] uppercase">
-        <span aria-hidden="true" className="h-px w-7 bg-[#C29B62]" />
+      <p className="mb-2 flex items-center gap-2 font-sans text-xs font-bold tracking-[0.14em] text-[#173D70] uppercase">
+        <span aria-hidden="true" className="h-px w-7 bg-[#7399C9]" />
         {label}
       </p>
-      <h2 className="font-heading text-[clamp(1.875rem,3.5vw,3rem)] leading-[1.12] font-extrabold tracking-[-0.05em] text-[#211D18]">
-        {title} <span className={gold}>{highlight}</span>
+      <h2 className="font-heading text-[clamp(1.875rem,3.5vw,3rem)] leading-[1.12] font-extrabold tracking-[-0.05em] text-[#080F1B]">
+        {title} <span className={blueText}>{highlight}</span>
       </h2>
     </div>
   );
@@ -699,7 +652,7 @@ export default function PartnerProgramPage() {
   const earnings = estimate(referralSales, activeRate.rate);
 
   return (
-    <main className="min-h-screen overflow-hidden bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white font-sans text-[#29251F]">
+    <main className="min-h-screen overflow-hidden bg-linear-to-b from-[#F5F7FD] via-[#F8FAFE] to-white font-sans text-[#101D30]">
       <PartnerHero
         referralSales={referralSales}
         setReferralSales={setReferralSales}
@@ -710,7 +663,7 @@ export default function PartnerProgramPage() {
       <section
         id="commission-tiers"
         aria-label="Commission structure"
-        className="scroll-mt-[calc(var(--header-offset,88px)+12px)] bg-[#FFFDF9] py-10 sm:py-14"
+        className="scroll-mt-[calc(var(--header-offset,88px)+12px)] bg-[#FAFBFF] py-10 sm:py-14"
       >
         <div className={frame}>
           <div className="grid items-end gap-3 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
@@ -719,7 +672,7 @@ export default function PartnerProgramPage() {
               title="Two rates."
               highlight="One referral."
             />
-            <p className="max-w-xl text-[15px] leading-relaxed text-[#655C50] sm:text-base">
+            <p className="max-w-xl text-[15px] leading-relaxed text-[#526176] sm:text-base">
               Select an order type to see what it pays. These rates are
               illustrative. We’ll confirm your final terms at approval.
             </p>
@@ -738,7 +691,7 @@ export default function PartnerProgramPage() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setRateIndex(index)}
-                  className={`group relative flex min-w-0 flex-col rounded-[22px] border p-5 text-left transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#896531] sm:rounded-[26px] sm:p-7 ${selected ? "border-[#C6A36A] bg-[#FBF2E1] shadow-[0_5px_18px_rgba(137,100,42,0.08)]" : "border-[#E9DFCE] bg-white hover:border-[#D4B47E] hover:bg-[#FFFBF3]"}`}
+                  className={`group relative flex min-w-0 flex-col rounded-[22px] border p-5 text-left transition-[background-color,border-color,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#24558F] sm:rounded-[26px] sm:p-7 ${selected ? "border-[#5083C2] bg-[#EEF4FC] shadow-[0_5px_18px_rgba(15,23,42,0.08)]" : "border-[#DFE7F4] bg-white hover:border-[#B8CDE8] hover:bg-[#F1F5FC]"}`}
                 >
                   <span className="flex w-full items-center justify-between gap-2">
                     <span className="font-heading text-xl font-bold tracking-[-0.035em] sm:text-2xl">
@@ -746,18 +699,18 @@ export default function PartnerProgramPage() {
                     </span>
                     <span
                       aria-hidden="true"
-                      className={`grid size-6 place-items-center rounded-full border ${selected ? dark + " border-transparent text-[#F5DFB8]" : "border-[#D8C7A7] bg-[#FFFDF9]"}`}
+                      className={`grid size-6 place-items-center rounded-full border ${selected ? dark + " border-transparent text-[#E1EDFF]" : "border-[#B8CDE8] bg-[#FAFBFF]"}`}
                     >
                       {selected && <Check size={15} strokeWidth={2.4} />}
                     </span>
                   </span>
                   <span className="mt-4 flex w-full items-center gap-4 sm:gap-6">
                     <span
-                      className={`shrink-0 font-heading text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-extrabold tracking-[-0.07em] tabular-nums ${gold}`}
+                      className={`shrink-0 font-heading text-[clamp(2.5rem,5vw,4.25rem)] leading-none font-extrabold tracking-[-0.07em] tabular-nums ${blueText}`}
                     >
                       {option.rate}%
                     </span>
-                    <span className="max-w-sm border-l border-[#E1CFAD] pl-4 text-[15px] leading-relaxed text-[#605644] sm:pl-6 sm:text-base">
+                    <span className="max-w-sm border-l border-[#CBD9ED] pl-4 text-[15px] leading-relaxed text-[#526176] sm:pl-6 sm:text-base">
                       {option.description}
                     </span>
                   </span>
@@ -767,27 +720,27 @@ export default function PartnerProgramPage() {
           </div>
 
           <div
-            className={`${dark} mt-4 flex flex-col gap-4 rounded-[20px] px-5 py-4 text-[#FFF9EF] sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-5`}
+            className={`${dark} mt-4 flex flex-col gap-4 rounded-[20px] px-5 py-4 text-[#F8FAFC] sm:flex-row sm:items-center sm:justify-between sm:px-7 sm:py-5`}
           >
             <p
               aria-live="polite"
               aria-atomic="true"
-              className="text-[15px] leading-relaxed text-[#F0E7D9] sm:text-base"
+              className="text-[15px] leading-relaxed text-[#E1EDFF] sm:text-base"
             >
               At{" "}
-              <strong className="text-[#FFF9EF]">
+              <strong className="text-[#F8FAFC]">
                 {formatCurrency(referralSales)}
               </strong>{" "}
               in monthly {rateIndex === 0 ? "first orders" : "recurring orders"}
               , you could earn{" "}
-              <strong className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-[#F0D19D] tabular-nums">
+              <strong className="whitespace-nowrap font-heading text-xl font-extrabold tracking-tight text-[#B8D5FF] tabular-nums">
                 {formatCurrency(earnings)}
               </strong>{" "}
               a month.
             </p>
             <a
               href="#partner-estimator"
-              className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-[#E5C58E]/30 bg-[#E5C58E]/10 px-4 text-sm font-bold text-[#F5DFB8] transition-colors hover:bg-[#E5C58E]/20"
+              className="group inline-flex min-h-11 w-fit shrink-0 items-center gap-2 rounded-full border border-[#B8D5FF]/30 bg-[#B8D5FF]/10 px-4 text-sm font-bold text-[#E1EDFF] transition-colors hover:bg-[#B8D5FF]/20"
             >
               Adjust in the estimator
               <ArrowUpRight
@@ -803,7 +756,7 @@ export default function PartnerProgramPage() {
       {/* How it works */}
       <section
         aria-label="How it works"
-        className="border-y border-[#EEE5D6] bg-linear-to-b from-[#FCF8F0] to-[#FFFDF9] py-10 sm:py-14"
+        className="border-y border-[#DFE7F4] bg-linear-to-b from-[#F5F7FD] to-[#FAFBFF] py-10 sm:py-14"
       >
         <div className={frame}>
           <Heading
@@ -812,25 +765,25 @@ export default function PartnerProgramPage() {
             highlight="No guesswork."
           />
           <ol className="mt-7 grid gap-5 sm:grid-cols-2 sm:gap-7 lg:grid-cols-4">
-            {steps.map(({ title, text, icon: Icon }, index) => (
+            {steps.map(({ title, text, icon: Icon }) => (
               <li
                 key={title}
                 className="group grid grid-cols-[44px_1fr] gap-4 sm:block"
               >
                 <div className="flex items-start gap-3 sm:mb-4 sm:items-center">
-                  <span className="grid size-11 shrink-0 place-items-center rounded-[15px] border border-[#E6D5B5] bg-[#F8ECD6] text-[#765221] transition-transform duration-300 motion-safe:group-hover:-translate-y-1">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-[15px] border border-[#DFE7F4] bg-[#EEF4FC] text-[#173D70] transition-transform duration-300 motion-safe:group-hover:-translate-y-1">
                     <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
                   </span>
                   <span
                     aria-hidden="true"
-                    className="hidden h-px flex-1 bg-[#E4D4B8] sm:block"
+                    className="hidden h-px flex-1 bg-[#CBD9ED] sm:block"
                   />
                 </div>
                 <div>
                   <h3 className="font-heading text-xl font-bold tracking-[-0.035em]">
                     {title}
                   </h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#655C50]">
+                  <p className="mt-1.5 text-[15px] leading-relaxed text-[#526176]">
                     {text}
                   </p>
                 </div>
@@ -854,22 +807,22 @@ export default function PartnerProgramPage() {
               title="Research compounds."
               highlight="Documentation to match."
             />
-            <p className="mt-4 max-w-md text-base leading-relaxed text-[#655C50]">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#526176]">
               When a colleague asks about a compound, you can point them to its
               specifications and the report for their lot.
             </p>
             <Link
               href="/coa"
-              className={`${dark} mt-5 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-bold text-[#F5DFB8] transition-shadow hover:shadow-lg`}
+              className={`${dark} mt-5 inline-flex min-h-12 items-center gap-2 rounded-full px-6 text-[15px] font-bold text-[#E1EDFF] transition-shadow hover:shadow-lg`}
             >
               Explore COA Library <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
-          <ul className="divide-y divide-[#EAE0CF] rounded-[24px] border border-[#EAE0CF] bg-[#FCF9F3] px-5 sm:px-7">
+          <ul className="divide-y divide-[#DFE7F4] rounded-[24px] border border-[#DFE7F4] bg-[#F5F7FD] px-5 sm:px-7">
             {reasons.map(({ title, text, icon: Icon }) => (
               <li key={title} className="flex items-start gap-4 py-5">
                 <Icon
-                  className="mt-1 shrink-0 text-[#896531]"
+                  className="mt-1 shrink-0 text-[#24558F]"
                   size={23}
                   strokeWidth={1.65}
                   aria-hidden="true"
@@ -878,7 +831,7 @@ export default function PartnerProgramPage() {
                   <h3 className="font-heading text-lg font-bold tracking-[-0.035em]">
                     {title}
                   </h3>
-                  <p className="mt-1 text-[15px] leading-relaxed text-[#655C50]">
+                  <p className="mt-1 text-[15px] leading-relaxed text-[#526176]">
                     {text}
                   </p>
                 </div>
@@ -891,7 +844,7 @@ export default function PartnerProgramPage() {
       {/* Program benefits */}
       <section
         aria-label="Program benefits"
-        className="bg-linear-to-b from-[#FFFDF9] via-[#FAF4E8] to-[#FFFDF9] py-10 sm:py-14"
+        className="bg-linear-to-b from-[#FAFBFF] via-[#EEF4FC] to-[#FAFBFF] py-10 sm:py-14"
       >
         <div className={frame}>
           <Heading
@@ -903,16 +856,16 @@ export default function PartnerProgramPage() {
             {benefits.map(({ title, text, icon: Icon }) => (
               <li
                 key={title}
-                className="group flex gap-3.5 rounded-[20px] border border-[#EDE2D0] bg-[#FFFEFB] p-5 transition-colors duration-300 hover:border-[#D7B986] sm:p-6"
+                className="group flex gap-3.5 rounded-[20px] border border-[#DFE7F4] bg-[#FCFDFF] p-5 transition-colors duration-300 hover:border-[#B8CDE8] sm:p-6"
               >
-                <span className="grid size-10 shrink-0 place-items-center rounded-[13px] border border-[#EADABE] bg-[#FBF3E4] text-[#805C2C] transition-colors duration-300 group-hover:bg-[#F5E5C8]">
+                <span className="grid size-10 shrink-0 place-items-center rounded-[13px] border border-[#DFE7F4] bg-[#EEF4FC] text-[#173D70] transition-colors duration-300 group-hover:bg-[#DCE9FA]">
                   <Icon size={21} strokeWidth={1.65} aria-hidden="true" />
                 </span>
                 <div>
                   <h3 className="font-heading text-lg leading-tight font-bold tracking-[-0.035em]">
                     {title}
                   </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#655C50]">
+                  <p className="mt-2 text-[15px] leading-relaxed text-[#526176]">
                     {text}
                   </p>
                 </div>
@@ -925,14 +878,14 @@ export default function PartnerProgramPage() {
       {/* Questions */}
       <section
         aria-label="Partner questions"
-        className="bg-[#FFFDF9] pt-8 pb-12 sm:pt-12 sm:pb-16"
+        className="bg-[#FAFBFF] pt-8 pb-12 sm:pt-12 sm:pb-16"
       >
         <div
           className={`${frame} grid items-start gap-7 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14`}
         >
           <div>
             <Heading label="Questions" title="Before you" highlight="apply." />
-            <p className="mt-4 max-w-sm text-[15px] leading-7 text-[#655C50] sm:text-base">
+            <p className="mt-4 max-w-sm text-[15px] leading-7 text-[#526176] sm:text-base">
               Something else?{" "}
               <Link href="/contact" className={textLink}>
                 Contact the team
@@ -947,12 +900,12 @@ export default function PartnerProgramPage() {
               Become a Partner
             </Link>
           </div>
-          <div className="divide-y divide-[#E9DFCE] border-y border-[#E9DFCE]">
+          <div className="divide-y divide-[#DFE7F4] border-y border-[#DFE7F4]">
             {questions.map(({ q, a, href, link }) => (
               <details key={q} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-heading text-[16px] font-bold tracking-[-0.025em] transition-colors hover:text-[#805C2C] focus-visible:outline-2 focus-visible:outline-[#A48250] sm:py-5 sm:text-lg [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-heading text-[16px] font-bold tracking-[-0.025em] transition-colors hover:text-[#173D70] focus-visible:outline-2 focus-visible:outline-[#3268A8] sm:py-5 sm:text-lg [&::-webkit-details-marker]:hidden">
                   {q}
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-[#E9D9BB] bg-[#FAF2E3] text-[#805C2C] transition-colors group-open:border-[#29251F] group-open:bg-[#29251F] group-open:text-[#F5DFB8]">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-full border border-[#DFE7F4] bg-[#EEF4FC] text-[#173D70] transition-colors group-open:border-[#101D30] group-open:bg-[#101D30] group-open:text-[#E1EDFF]">
                     <ChevronDown
                       aria-hidden="true"
                       size={17}
@@ -960,7 +913,7 @@ export default function PartnerProgramPage() {
                     />
                   </span>
                 </summary>
-                <div className="pb-5 text-[15px] leading-7 text-[#625747] sm:pr-12 sm:text-base">
+                <div className="pb-5 text-[15px] leading-7 text-[#526176] sm:pr-12 sm:text-base">
                   <p>{a}</p>
                   {href && (
                     <Link href={href} className={`${textLink} mt-2`}>
@@ -983,11 +936,9 @@ export default function PartnerProgramPage() {
           width: 23px;
           height: 23px;
           border-radius: 50%;
-          border: 4px solid #fffdf9;
-          background: linear-gradient(135deg, #d9b77f, #896531);
-          box-shadow:
-            0 0 0 1px #c6a36a,
-            0 3px 10px rgba(137, 101, 49, 0.25);
+          border: 4px solid #fafbff;
+          background: linear-gradient(135deg, #729ed8, #24558f);
+          box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
           cursor: grab;
           transition:
             transform 0.25s ease,
@@ -996,9 +947,7 @@ export default function PartnerProgramPage() {
 
         .pep-earnings-slider::-webkit-slider-thumb:hover {
           transform: scale(1.15);
-          box-shadow:
-            0 0 0 5px rgba(198, 163, 106, 0.16),
-            0 3px 12px rgba(137, 101, 49, 0.3);
+          box-shadow: 0 3px 12px rgba(15, 23, 42, 0.3);
         }
 
         .pep-earnings-slider:active::-webkit-slider-thumb {
@@ -1010,11 +959,9 @@ export default function PartnerProgramPage() {
           width: 15px;
           height: 15px;
           border-radius: 50%;
-          border: 4px solid #fffdf9;
-          background: linear-gradient(135deg, #d9b77f, #896531);
-          box-shadow:
-            0 0 0 1px #c6a36a,
-            0 3px 10px rgba(137, 101, 49, 0.25);
+          border: 4px solid #fafbff;
+          background: linear-gradient(135deg, #729ed8, #24558f);
+          box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
           cursor: grab;
         }
 

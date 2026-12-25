@@ -42,72 +42,13 @@ function PolicyHero({
   const highlight = words.length > 1 ? words.pop() : "";
 
   return (
-    <header className="relative isolate overflow-hidden border-b border-[#E9DFCE] bg-[#FCF9F3]">
+    <header className="relative isolate overflow-hidden border-b border-[#DFE7F4] bg-[#F5F8FE]">
       {/* Background */}
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 bg-linear-to-b from-[#F8EFDF] via-[#FCF8F1] to-[#FFFDFA]"
+        className="pointer-events-none absolute inset-0 -z-30 bg-linear-to-b from-[#F0EFFC] via-[#F5F8FE] to-[#FAFBFF]"
       />
-
-      {/* Left Champagne Glow */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_0%_20%,#EBD5AE_0%,transparent_52%)] opacity-45"
-      />
-
-      {/* Right Champagne Glow */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_100%_20%,#EBD5AE_0%,transparent_52%)] opacity-45"
-      />
-
-      {/* Center Light */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_65%,#FFFFFF_0%,transparent_65%)] opacity-90"
-      />
-
-      {/* Left Decorative Lines */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-0 -z-10 hidden -translate-x-[60%] -translate-y-1/2 lg:block"
-      >
-        {[0, 1, 2, 3, 4, 5].map((item) => (
-          <span
-            key={item}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#C6A36A]"
-            style={{
-              width: `${420 + item * 65}px`,
-              height: `${320 + item * 55}px`,
-              opacity: 0.17 - item * 0.02,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Right Decorative Lines */}
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-0 -z-10 hidden translate-x-[60%] -translate-y-1/2 lg:block"
-      >
-        {[0, 1, 2, 3, 4, 5].map((item) => (
-          <span
-            key={item}
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#C6A36A]"
-            style={{
-              width: `${420 + item * 65}px`,
-              height: `${320 + item * 55}px`,
-              opacity: 0.17 - item * 0.02,
-            }}
-          />
-        ))}
-      </div>
 
       {/* Hero Content */}
 
@@ -116,16 +57,14 @@ function PolicyHero({
 
         <h1
           data-aos="fade-up"
-          className="mx-auto max-w-5xl font-heading text-[clamp(2.2rem,4.5vw,3.75rem)] leading-[1.12] font-bold tracking-[-0.055em] text-[#211D18]"
+          className="mx-auto max-w-5xl font-heading text-[clamp(2.2rem,4.5vw,3.75rem)] leading-[1.12] font-bold tracking-[-0.055em] text-[#080F1B]"
         >
           {words.join(" ")}
 
           {highlight && (
             <>
               {" "}
-              <span className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text text-transparent">
-                {highlight}
-              </span>
+              <span>{highlight}</span>
             </>
           )}
         </h1>
@@ -135,7 +74,7 @@ function PolicyHero({
         <p
           data-aos="fade-up"
           data-aos-delay="80"
-          className="mx-auto mt-3 max-w-2xl font-sans text-[15px] leading-relaxed font-medium text-[#6D6253] sm:text-[17px]"
+          className="mx-auto mt-3 max-w-2xl font-sans text-[15px] leading-relaxed font-medium text-[#526176] sm:text-[17px]"
         >
           Our commitment to clarity and transparency.
         </p>
@@ -150,27 +89,27 @@ function PolicyHero({
           >
             <span
               aria-hidden="true"
-              className="h-px w-8 bg-linear-to-r from-transparent to-[#D9BF94] sm:w-12"
+              className="h-px w-8 bg-linear-to-r from-transparent to-[#B6CBE8] sm:w-12"
             />
 
-            <div className="flex items-center gap-2 font-sans text-[12px] font-medium text-[#746550] sm:text-[13px]">
+            <div className="flex items-center gap-2 font-sans text-[12px] font-medium text-[#526176] sm:text-[13px]">
               <CalendarDays
                 size={15}
                 strokeWidth={1.7}
                 aria-hidden="true"
-                className="text-[#896531]"
+                className="text-[#24558F]"
               />
 
               <span>Last updated</span>
 
-              <time className="font-semibold text-[#49371F]">
+              <time className="font-semibold text-[#101D30]">
                 {lastUpdated}
               </time>
             </div>
 
             <span
               aria-hidden="true"
-              className="h-px w-8 bg-linear-to-l from-transparent to-[#D9BF94] sm:w-12"
+              className="h-px w-8 bg-linear-to-l from-transparent to-[#B6CBE8] sm:w-12"
             />
           </div>
         )}
@@ -204,14 +143,14 @@ function PolicyNavigation({
         {/* Contents Heading */}
 
         <div className="mb-5 flex items-center justify-between gap-3">
-          <h2 className="font-heading text-[22px] leading-tight font-bold tracking-[-0.045em] text-[#211D18]">
+          <h2 className="font-heading text-[22px] leading-tight font-bold tracking-[-0.045em] text-[#080F1B]">
             On this page
           </h2>
 
-          <span className="font-sans text-[13px] font-semibold text-[#896531] tabular-nums">
+          <span className="font-sans text-[13px] font-semibold text-[#24558F] tabular-nums">
             {String(activeSection + 1).padStart(2, "0")}
-            <span className="mx-1.5 text-[#C5B69D]">/</span>
-            <span className="text-[#746B5E]">
+            <span className="mx-1.5 text-[#62738B]">/</span>
+            <span className="text-[#526176]">
               {String(sections.length).padStart(2, "0")}
             </span>
           </span>
@@ -221,10 +160,10 @@ function PolicyNavigation({
 
         <div
           aria-hidden="true"
-          className="mb-5 h-[3px] w-full overflow-hidden rounded-full bg-[#EEE6D9]"
+          className="mb-5 h-[3px] w-full overflow-hidden rounded-full bg-[#DFE7F4]"
         >
           <div
-            className="h-full rounded-full bg-linear-to-r from-[#C49A5B] to-[#E4C798] transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="h-full rounded-full bg-linear-to-r from-[#3268A8] to-[#89A9D9] transition-[width] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
             style={{
               width: `${
                 sections.length
@@ -247,10 +186,10 @@ function PolicyNavigation({
                 href={`#policy-heading-${index}`}
                 aria-current={active ? "location" : undefined}
                 onClick={() => onNavigate(index)}
-                className={`group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-[13px] border px-3.5 py-3 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#A48250] ${
+                className={`group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-[13px] border px-3.5 py-3 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#3268A8] ${
                   active
-                    ? "border-[#E9D8BA] bg-linear-to-r from-[#F7EBD5] to-[#FAF4E9] shadow-[0_2px_6px_rgba(137,100,42,0.04)]"
-                    : "border-transparent hover:bg-[#F8F4EC]"
+                    ? "border-[#CBD9ED] bg-linear-to-r from-[#EBEDFB] to-[#EEF4FC] shadow-[0_2px_6px_rgba(15,23,42,0.04)]"
+                    : "border-transparent hover:bg-[#EEF4FC]"
                 }`}
               >
                 {/* Number */}
@@ -258,8 +197,8 @@ function PolicyNavigation({
                 <span
                   className={`shrink-0 font-heading text-[12px] font-bold tabular-nums transition-colors duration-300 ${
                     active
-                      ? "text-[#805D2D]"
-                      : "text-[#A59478] group-hover:text-[#896531]"
+                      ? "text-[#173D70]"
+                      : "text-[#62738B] group-hover:text-[#24558F]"
                   }`}
                 >
                   {String(index + 1).padStart(2, "0")}
@@ -270,8 +209,8 @@ function PolicyNavigation({
                 <span
                   className={`min-w-0 flex-1 font-sans text-[14px] leading-[1.45] transition-all duration-300 ${
                     active
-                      ? "font-bold text-[#49371F]"
-                      : "font-medium text-[#675D50] group-hover:translate-x-0.5 group-hover:text-[#29251F]"
+                      ? "font-bold text-[#101D30]"
+                      : "font-medium text-[#394960] group-hover:translate-x-0.5 group-hover:text-[#101D30]"
                   }`}
                 >
                   {section.title}
@@ -281,7 +220,7 @@ function PolicyNavigation({
 
                 <span
                   aria-hidden="true"
-                  className={`size-1.5 shrink-0 rounded-full bg-[#B28A4E] transition-all duration-300 ${
+                  className={`size-1.5 shrink-0 rounded-full bg-[#3268A8] transition-all duration-300 ${
                     active ? "scale-100 opacity-100" : "scale-0 opacity-0"
                   }`}
                 />
@@ -292,35 +231,35 @@ function PolicyNavigation({
 
         {/* Sidebar Bottom Line */}
 
-        <div className="mt-5 h-px bg-linear-to-r from-[#E3D4BA] via-[#EDE5D8] to-transparent" />
+        <div className="mt-5 h-px bg-linear-to-r from-[#CBD9ED] via-[#DFE7F4] to-transparent" />
       </div>
 
       {/* ==========================================
           MOBILE NAVIGATION
       ========================================== */}
 
-      <div className="overflow-hidden rounded-[18px] border border-[#E8DCC7] bg-[#FFFEFB] shadow-[0_3px_14px_rgba(110,79,30,0.04)] lg:hidden">
+      <div className="overflow-hidden rounded-[18px] border border-[#CBD9ED] bg-[#FCFDFF] shadow-[0_3px_14px_rgba(15,23,42,0.04)] lg:hidden">
         <button
           type="button"
           aria-expanded={mobileOpen}
           aria-controls="mobile-policy-contents"
           onClick={() => setMobileOpen((previous) => !previous)}
-          className="flex min-h-[58px] w-full items-center gap-3 bg-linear-to-r from-[#FAF4E9] to-[#F7EDDB] px-4 py-3 text-left"
+          className="flex min-h-[58px] w-full items-center gap-3 bg-linear-to-r from-[#EEF4FC] to-[#EEF4FC] px-4 py-3 text-left"
         >
           <ListTree
             size={20}
             strokeWidth={1.7}
             aria-hidden="true"
-            className="shrink-0 text-[#896531]"
+            className="shrink-0 text-[#24558F]"
           />
 
-          <span className="min-w-0 flex-1 truncate font-heading text-[16px] font-bold tracking-[-0.035em] text-[#29251F]">
+          <span className="min-w-0 flex-1 truncate font-heading text-[16px] font-bold tracking-[-0.035em] text-[#101D30]">
             On this page
           </span>
 
-          <span className="shrink-0 font-sans text-[12px] font-semibold text-[#896531] tabular-nums">
+          <span className="shrink-0 font-sans text-[12px] font-semibold text-[#24558F] tabular-nums">
             {String(activeSection + 1).padStart(2, "0")}
-            <span className="mx-1 text-[#AE9978]">/</span>
+            <span className="mx-1 text-[#62738B]">/</span>
             {String(sections.length).padStart(2, "0")}
           </span>
 
@@ -328,7 +267,7 @@ function PolicyNavigation({
             size={18}
             strokeWidth={1.8}
             aria-hidden="true"
-            className={`shrink-0 text-[#896531] transition-transform duration-300 ${
+            className={`shrink-0 text-[#24558F] transition-transform duration-300 ${
               mobileOpen ? "rotate-180" : ""
             }`}
           />
@@ -349,7 +288,7 @@ function PolicyNavigation({
           >
             <nav
               aria-label="Mobile policy contents"
-              className="space-y-1 border-t border-[#E9DFCE] p-2.5"
+              className="space-y-1 border-t border-[#DFE7F4] p-2.5"
             >
               {sections.map((section, index) => {
                 const active = activeSection === index;
@@ -393,11 +332,11 @@ function PolicyNavigation({
                     }}
                     className={`flex items-center gap-3 rounded-xl px-3 py-3 font-sans text-[14px] transition-colors duration-300 ${
                       active
-                        ? "bg-[#F7ECD7] font-bold text-[#49371F]"
-                        : "font-medium text-[#675D50] hover:bg-[#F8F4EC]"
+                        ? "bg-[#EBEDFB] font-bold text-[#101D30]"
+                        : "font-medium text-[#394960] hover:bg-[#EEF4FC]"
                     }`}
                   >
-                    <span className="shrink-0 font-heading text-xs font-bold text-[#896531] tabular-nums">
+                    <span className="shrink-0 font-heading text-xs font-bold text-[#24558F] tabular-nums">
                       {String(index + 1).padStart(2, "0")}
                     </span>
 
@@ -533,7 +472,7 @@ export default function LegalPage({
   }, []);
 
   return (
-    <main className="min-h-screen bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white">
+    <main className="min-h-screen bg-linear-to-b from-[#F5F8FE] via-[#FAFBFF] to-white">
       {/* Dedicated Policy Hero */}
 
       <PolicyHero title={title} lastUpdated={lastUpdated} />
@@ -569,8 +508,8 @@ export default function LegalPage({
               DOCUMENT CONTENT
           ========================================== */}
 
-          <article className="min-w-0 lg:border-l lg:border-[#E9DFCE] lg:pl-10 xl:pl-12">
-            <div className="divide-y divide-[#E9DFCE]">
+          <article className="min-w-0 lg:border-l lg:border-[#DFE7F4] lg:pl-10 xl:pl-12">
+            <div className="divide-y divide-[#DFE7F4]">
               {sections.map((section, index) => {
                 const active = activeSection === index;
 
@@ -591,7 +530,7 @@ export default function LegalPage({
                       <div className="relative flex shrink-0 items-center gap-3">
                         <span
                           className={`font-heading text-[20px] leading-none font-bold tracking-[-0.055em] tabular-nums transition-colors duration-500 sm:text-[24px] ${
-                            active ? "text-[#896531]" : "text-[#AE966F]"
+                            active ? "text-[#24558F]" : "text-[#62738B]"
                           }`}
                         >
                           {String(index + 1).padStart(2, "0")}
@@ -600,7 +539,7 @@ export default function LegalPage({
                         <span
                           aria-hidden="true"
                           className={`h-[22px] w-px rotate-[18deg] transition-colors duration-500 sm:h-[26px] ${
-                            active ? "bg-[#C6A36A]" : "bg-[#DFD0B5]"
+                            active ? "bg-[#3268A8]" : "bg-[#CBD9ED]"
                           }`}
                         />
                       </div>
@@ -609,7 +548,7 @@ export default function LegalPage({
 
                       <h2
                         id={`policy-title-${index}`}
-                        className="min-w-0 font-heading text-[21px] leading-[1.3] font-bold tracking-[-0.045em] wrap-break-word text-[#211D18] sm:text-[25px] lg:text-[27px]"
+                        className="min-w-0 font-heading text-[21px] leading-[1.3] font-bold tracking-[-0.045em] wrap-break-word text-[#080F1B] sm:text-[25px] lg:text-[27px]"
                       >
                         {section.title}
                       </h2>
@@ -623,7 +562,7 @@ export default function LegalPage({
                       {section.paragraphs?.map((paragraph, i) => (
                         <p
                           key={i}
-                          className="font-sans text-[15px] leading-[1.85] font-normal wrap-break-word text-[#5F574B] sm:text-[16px] sm:leading-[1.9]"
+                          className="font-sans text-[15px] leading-[1.85] font-normal wrap-break-word text-[#394960] sm:text-[16px] sm:leading-[1.9]"
                         >
                           {paragraph}
                         </p>
@@ -640,12 +579,12 @@ export default function LegalPage({
                             >
                               <span
                                 aria-hidden="true"
-                                className="mt-[9px] flex size-3 shrink-0 items-center justify-center rounded-full border border-[#D9BB88] transition-all duration-300 group-hover/item:border-[#A48250]"
+                                className="mt-[9px] flex size-3 shrink-0 items-center justify-center rounded-full border border-[#B6CBE8] transition-all duration-300 group-hover/item:border-[#3268A8]"
                               >
-                                <span className="size-1.5 rounded-full bg-[#B28A4E] transition-transform duration-300 group-hover/item:scale-125" />
+                                <span className="size-1.5 rounded-full bg-[#3268A8] transition-transform duration-300 group-hover/item:scale-125" />
                               </span>
 
-                              <span className="min-w-0 font-sans text-[15px] leading-[1.85] font-normal wrap-break-word text-[#5F574B] sm:text-[16px]">
+                              <span className="min-w-0 font-sans text-[15px] leading-[1.85] font-normal wrap-break-word text-[#394960] sm:text-[16px]">
                                 {item}
                               </span>
                             </li>
@@ -662,29 +601,12 @@ export default function LegalPage({
                 SUPPORT SECTION
             ========================================== */}
 
-            <section className="relative isolate mt-9 overflow-hidden rounded-[24px] border border-[#E8D9BE] bg-linear-to-br from-[#FCF7EE] via-[#FAF2E4] to-[#F1E0C0] px-5 py-6 sm:mt-11 sm:rounded-[28px] sm:px-7 sm:py-7">
-              {/* Decorative Lines */}
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 -right-20 -z-10 size-[300px] -translate-y-1/2 rounded-full border border-white/70"
-              />
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 -right-10 -z-10 size-[220px] -translate-y-1/2 rounded-full border border-white/80"
-              />
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-0 -z-10 size-[140px] -translate-y-1/2 rounded-full border border-white/90"
-              />
-
+            <section className="relative isolate mt-9 overflow-hidden rounded-[24px] border border-[#CBD9ED] bg-linear-to-br from-[#F5F8FE] via-[#EEF4FC] to-[#EBEDFB] px-5 py-6 sm:mt-11 sm:rounded-[28px] sm:px-7 sm:py-7">
               <div className="relative flex flex-col items-center justify-between gap-5 text-center sm:flex-row sm:text-left">
                 {/* Support Content */}
 
                 <div className="flex min-w-0 items-center gap-4">
-                  <span className="hidden size-14 shrink-0 items-center justify-center rounded-[18px] border border-white bg-white/80 text-[#896531] shadow-[0_4px_14px_rgba(137,100,42,0.08)] backdrop-blur-md sm:flex">
+                  <span className="hidden size-14 shrink-0 items-center justify-center rounded-[18px] border border-white bg-white/80 text-[#24558F] shadow-[0_4px_14px_rgba(15,23,42,0.08)] backdrop-blur-md sm:flex">
                     <MessageCircle
                       size={26}
                       strokeWidth={1.6}
@@ -693,14 +615,14 @@ export default function LegalPage({
                   </span>
 
                   <div>
-                    <h2 className="font-heading text-[24px] leading-tight font-bold tracking-[-0.05em] text-[#211D18] sm:text-[27px]">
+                    <h2 className="font-heading text-[24px] leading-tight font-bold tracking-[-0.05em] text-[#080F1B] sm:text-[27px]">
                       Still Have{" "}
-                      <span className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text text-transparent">
+                      <span className="bg-linear-to-r from-[#173D70] via-[#3268A8] to-[#24558F] bg-clip-text text-transparent">
                         Questions?
                       </span>
                     </h2>
 
-                    <p className="mt-2 font-sans text-[14px] leading-relaxed font-medium text-[#655743] sm:text-[15px]">
+                    <p className="mt-2 font-sans text-[14px] leading-relaxed font-medium text-[#394960] sm:text-[15px]">
                       Our team is here to help with your inquiries.
                     </p>
                   </div>

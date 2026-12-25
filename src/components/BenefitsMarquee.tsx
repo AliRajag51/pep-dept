@@ -17,7 +17,7 @@ export default function BenefitsMarquee() {
   return (
     <section
       aria-label="Customer benefits"
-      className="relative isolate w-full overflow-hidden border-y border-[#c6a574]/50 bg-[linear-gradient(110deg,#d1b181_0%,#e3c79b_30%,#ead3aa_50%,#e3c79b_70%,#d1b181_100%)]"
+      className="relative isolate w-full overflow-hidden border-y border-[#29384D]/60 bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)]"
     >
       <Script
         src="https://cdn.lordicon.com/lordicon.js"
@@ -43,12 +43,12 @@ export default function BenefitsMarquee() {
                   src={benefit.icon}
                   trigger="loop"
                   delay={`${2000 + index * 300}`}
-                  colors="primary:#352819,secondary:#805b28"
+                  colors="primary:#F1F5F9,secondary:#94B8E8"
                   aria-hidden="true"
                   className="size-7 shrink-0 transition-transform duration-300 group-hover:scale-110 sm:size-8"
                 />
 
-                <span className="font-heading text-[14px] leading-none font-bold tracking-[-0.02em] whitespace-nowrap text-[#35291c] sm:text-[16px]">
+                <span className="font-heading text-[14px] leading-none font-bold tracking-[-0.02em] whitespace-nowrap text-[#F1F5F9] transition-colors duration-300 group-hover:text-[#B8D5FF] sm:text-[16px]">
                   {benefit.title}
                 </span>
               </div>
@@ -57,7 +57,7 @@ export default function BenefitsMarquee() {
 
               <span
                 aria-hidden="true"
-                className="h-6 w-px shrink-0 bg-linear-to-b from-transparent via-[#8e6b37]/70 to-transparent"
+                className="h-6 w-px shrink-0 bg-linear-to-b from-transparent via-[#94B8E8]/40 to-transparent"
               />
             </div>
           ))}
@@ -70,7 +70,7 @@ export default function BenefitsMarquee() {
         {benefits.map((benefit) => (
           <span
             key={benefit.title}
-            className="font-heading text-[15px] font-bold tracking-[-0.02em] text-[#35291c]"
+            className="font-heading text-[15px] font-bold tracking-[-0.02em] text-[#F1F5F9]"
           >
             {benefit.title}
           </span>

@@ -90,10 +90,10 @@ export default function ShopClient({
   }, [search, sort]);
 
   return (
-    <main className="min-h-screen bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white">
+    <main className="min-h-screen bg-white">
       {/* ==========================================
-          PAGE HERO
-      ========================================== */}
+        PAGE HERO
+    ========================================== */}
 
       <PageHero
         title="Research"
@@ -103,8 +103,8 @@ export default function ShopClient({
       />
 
       {/* ==========================================
-          PRODUCT COLLECTION
-      ========================================== */}
+        PRODUCT COLLECTION
+    ========================================== */}
 
       <section
         id="shop-products"
@@ -113,11 +113,11 @@ export default function ShopClient({
       >
         <div className="mx-auto max-w-7xl">
           {/* ==========================================
-              SEARCH & SORT
-          ========================================== */}
+            SEARCH & SORT
+        ========================================== */}
 
-          <div className="relative z-30 flex min-w-0 flex-col gap-3 border-b border-[#E9DFCE] pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pb-6">
-            {/* SEARCH INPUT */}
+          <div className="relative z-30 flex min-w-0 flex-col gap-3 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pb-6">
+            {/* Search Input */}
 
             <div className="group/search relative w-full min-w-0 sm:flex-1 lg:max-w-[420px]">
               <label htmlFor="shop-search" className="sr-only">
@@ -130,7 +130,7 @@ export default function ShopClient({
                 size={19}
                 strokeWidth={1.8}
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-[#9D8053] transition-colors duration-300 group-focus-within/search:text-[#896531] sm:left-5"
+                className="pointer-events-none absolute top-1/2 left-4 z-10 -translate-y-1/2 text-[#647D9F] transition-colors duration-300 group-focus-within/search:text-[#24558F] sm:left-5"
               />
 
               {/* Search Field */}
@@ -142,7 +142,7 @@ export default function ShopClient({
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search products..."
                 autoComplete="off"
-                className="h-12 w-full min-w-0 rounded-full border border-[#E6DCCB] bg-[#FAF7F0] pr-12 pl-12 font-sans text-base font-medium tracking-[-0.01em] text-[#29251F] shadow-[inset_0_1px_2px_rgba(112,80,30,0.02)] transition-all duration-300 outline-none placeholder:text-[#958875] hover:border-[#D6BE94] focus:border-[#C6A36A] focus:bg-[#FFFDF9] focus:shadow-[0_0_0_4px_rgba(198,163,106,0.12)] sm:h-[52px] sm:pl-13 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
+                className="h-12 w-full min-w-0 rounded-full border border-[#DCE5F3] bg-[#F1F5FC] pr-12 pl-12 font-sans text-base font-medium tracking-[-0.01em] text-[#080F1B] shadow-[inset_0_1px_2px_rgba(15,23,42,0.025)] transition-all duration-300 outline-none placeholder:text-[#748399] hover:border-[#B8C8DE] focus:border-[#3268A8] focus:bg-[#F8FAFF] sm:h-[52px] sm:pl-13 sm:text-[15px] [&::-webkit-search-cancel-button]:hidden"
               />
 
               {/* Clear Search */}
@@ -152,14 +152,14 @@ export default function ShopClient({
                   type="button"
                   onClick={() => setSearch("")}
                   aria-label="Clear search"
-                  className="absolute top-1/2 right-2.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E9DFCE] bg-white text-[#76572B] transition-all duration-300 hover:border-[#D9B77F] hover:bg-[#F2E5CE] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A48250]"
+                  className="absolute top-1/2 right-2.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#DCE6F3] bg-white text-[#173D70] transition-all duration-300 hover:border-[#B8CDE8] hover:bg-[#E5EEF9] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                 >
-                  <X size={15} strokeWidth={1.8} />
+                  <X size={15} strokeWidth={1.8} aria-hidden="true" />
                 </button>
               )}
             </div>
 
-            {/* SORT DROPDOWN */}
+            {/* Sort Dropdown */}
 
             <div className="relative w-full shrink-0 sm:w-[210px]">
               <CustomSelect
@@ -179,8 +179,8 @@ export default function ShopClient({
           </div>
 
           {/* ==========================================
-              PRODUCT GRID
-          ========================================== */}
+            PRODUCT GRID
+        ========================================== */}
 
           {filteredProducts.length > 0 ? (
             <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-5 sm:mt-8 sm:gap-x-5 sm:gap-y-7 lg:grid-cols-3 xl:grid-cols-4 xl:gap-x-6 xl:gap-y-8">
@@ -194,39 +194,30 @@ export default function ShopClient({
             </div>
           ) : (
             /* ==========================================
-                NO PRODUCTS FOUND
-            ========================================== */
+              NO PRODUCTS FOUND
+          ========================================== */
 
-            <div className="relative isolate mt-6 flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-[26px] border border-[#E9DFCE] bg-linear-to-br from-[#FFFDF9] via-[#FBF7EF] to-[#F6EDDD] px-5 py-12 text-center sm:mt-8 sm:min-h-[380px] sm:rounded-[32px]">
-              {/* Ambient Highlight */}
-
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -z-10 size-[400px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(234,209,167,0.28)_0%,transparent_70%)]"
-              />
-
+            <div className="relative isolate mt-6 flex min-h-[340px] flex-col items-center justify-center overflow-hidden rounded-[26px] border border-[#E1E7F3] bg-linear-to-br from-[#F8FAFE] via-[#F3F6FD] to-[#EFEDFA] px-5 py-12 text-center sm:mt-8 sm:min-h-[380px] sm:rounded-[32px]">
               {/* Search Icon */}
 
-              <div className="relative flex size-[76px] items-center justify-center rounded-full border border-[#E5D1AC] bg-linear-to-br from-[#FFFDF9] to-[#F1E0C1] shadow-[0_8px_25px_rgba(137,101,49,0.08),inset_0_1px_1px_rgba(255,255,255,0.9)]">
+              <div className="relative flex size-[76px] items-center justify-center rounded-[22px] border border-[#DCE6F3] bg-linear-to-br from-[#F8FBFF] to-[#E5EEF9] shadow-[0_5px_16px_rgba(36,85,143,0.06)]">
                 <Search
                   size={31}
                   strokeWidth={1.5}
-                  className="text-[#896531]"
+                  aria-hidden="true"
+                  className="text-[#24558F]"
                 />
               </div>
 
               {/* Heading */}
 
-              <h2 className="mt-6 font-heading text-[25px] leading-tight font-bold tracking-[-0.045em] text-[#211D18] sm:text-[32px]">
-                No matching{" "}
-                <span className="bg-linear-to-r from-[#896531] via-[#AE8952] to-[#896531] bg-clip-text text-transparent">
-                  products.
-                </span>
+              <h2 className="mt-6 font-heading text-[25px] leading-tight font-bold tracking-[-0.045em] text-[#080F1B] sm:text-[32px]">
+                No matching <span className="">products.</span>
               </h2>
 
               {/* Description */}
 
-              <p className="mt-3 max-w-sm font-sans text-sm leading-relaxed font-medium text-[#746B5E] sm:text-base">
+              <p className="mt-3 max-w-sm font-sans text-sm leading-relaxed font-medium text-muted sm:text-base">
                 Try searching for another product or strength.
               </p>
 
@@ -238,7 +229,7 @@ export default function ShopClient({
                   setSearch("");
                   setSort("featured");
                 }}
-                className="btn-primary mt-6 h-12 px-7 text-sm"
+                className="btn-primary mt-6 h-12! px-7! text-sm!"
               >
                 Clear Search
               </button>
@@ -246,20 +237,20 @@ export default function ShopClient({
           )}
 
           {/* ==========================================
-              RESEARCH DISCLAIMER
-          ========================================== */}
+            RESEARCH DISCLAIMER
+        ========================================== */}
 
-          <div className="mt-10 flex items-start justify-center gap-2.5 border-t border-[#E9DFCE] pt-5 sm:mt-12 sm:items-center sm:pt-6">
+          <div className="mt-10 flex items-start justify-center gap-2.5 border-t border-[#E2E8F0] pt-5 sm:mt-12 sm:items-center sm:pt-6">
             <ShieldCheck
               size={18}
               strokeWidth={1.7}
               aria-hidden="true"
-              className="mt-0.5 shrink-0 text-[#A48250] sm:mt-0"
+              className="mt-0.5 shrink-0 text-[#24558F] sm:mt-0"
             />
 
-            <p className="font-sans text-[12px] leading-relaxed font-medium text-[#746B5E] sm:text-[13px]">
+            <p className="font-sans text-[12px] leading-relaxed font-medium text-muted sm:text-[13px]">
               All products are intended for{" "}
-              <strong className="font-semibold text-[#49371F]">
+              <strong className="font-semibold text-[#101D30]">
                 scientific and laboratory research only.
               </strong>{" "}
               Not for human or veterinary use.
@@ -269,8 +260,8 @@ export default function ShopClient({
       </section>
 
       {/* ==========================================
-          PRODUCT QUICK VIEW
-      ========================================== */}
+        PRODUCT QUICK VIEW
+    ========================================== */}
 
       {quickViewProduct && (
         <QuickView

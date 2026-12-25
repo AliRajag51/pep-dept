@@ -188,7 +188,7 @@ const eyebrow =
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen overflow-x-clip bg-linear-to-b from-[#FCFAF6] via-[#FEFCF9] to-white font-sans text-[#29251F]">
+    <main className="min-h-screen overflow-x-clip bg-linear-to-b from-[#F5F8FE] via-[#FAFBFF] to-white font-sans text-[#101D30]">
       {/* ==========================================
           HERO
       ========================================== */}
@@ -197,7 +197,7 @@ export default function AboutPage() {
         aria-labelledby="about-heading"
         className="px-4 pt-[calc(var(--header-offset,88px)+20px)] sm:px-6 lg:px-8 lg:pt-[calc(var(--header-offset,88px)+24px)]"
       >
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[26px] border border-[#E9DFCE] bg-[#F8F1E5] sm:rounded-[34px] lg:rounded-[40px]">
+        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[26px] border border-[#DFE7F4] bg-[#EEF4FC] sm:rounded-[34px] lg:rounded-[40px]">
           {/* Desktop Banner */}
 
           <Image
@@ -226,14 +226,14 @@ export default function AboutPage() {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#FCF8F0]/90 via-[#FCF8F0]/10 to-transparent lg:hidden"
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#F5F8FE]/90 via-[#F5F8FE]/10 to-transparent lg:hidden"
           />
 
           {/* Desktop Readability */}
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-[#FCF8F0]/55 via-transparent to-transparent lg:block"
+            className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-[#F5F8FE]/55 via-transparent to-transparent lg:block"
           />
 
           {/* Hero Content */}
@@ -249,7 +249,7 @@ export default function AboutPage() {
                 className="section-heading"
               >
                 Research driven.
-                <span className={`block ${goldText}`}>Pep Dept.</span>
+                <span className={`block `}>Pep Dept.</span>
               </h1>
 
               {/* Description */}
@@ -257,7 +257,7 @@ export default function AboutPage() {
               <p
                 data-aos="fade-up"
                 data-aos-delay="150"
-                className="mx-auto mt-5 max-w-[465px] font-sans text-[15px] leading-[1.8] font-medium text-[#5F5444] sm:text-[17px] lg:mx-0"
+                className="mx-auto mt-5 max-w-[465px] font-sans text-[15px] leading-[1.8] font-medium text-[#47576D] sm:text-[17px] lg:mx-0"
               >
                 We bring together research peptides, clear documentation, and
                 dependable support for the people behind scientific discovery.
@@ -286,7 +286,7 @@ export default function AboutPage() {
         ========================================== */}
 
         <div className="mx-auto max-w-6xl">
-          <div className="grid grid-cols-3 divide-x divide-[#E8DECD] py-6 sm:py-8 lg:py-9">
+          <div className="grid grid-cols-3 divide-x divide-[#DFE7F4] py-6 sm:py-8 lg:py-9">
             {principles.map(({ icon: Icon, title, mobileTitle }, index) => (
               <div
                 key={title}
@@ -298,10 +298,10 @@ export default function AboutPage() {
                   size={24}
                   strokeWidth={1.55}
                   aria-hidden="true"
-                  className="shrink-0 text-[#A48250] transition-transform duration-500 group-hover:-translate-y-1 sm:size-7"
+                  className="shrink-0 text-[#3268A8] transition-transform duration-500 group-hover:-translate-y-1 sm:size-7"
                 />
 
-                <h2 className="font-heading text-[12px] font-bold tracking-[-0.025em] text-[#352B1D] sm:text-[16px] lg:text-[18px]">
+                <h2 className="font-heading text-[12px] font-bold tracking-[-0.025em] text-[#080F1B] sm:text-[16px] lg:text-[18px]">
                   <span className="sm:hidden">{mobileTitle}</span>
 
                   <span className="hidden sm:inline">{title}</span>
@@ -329,7 +329,7 @@ export default function AboutPage() {
               data-aos="fade-up"
               className="group relative order-2 min-w-0 lg:order-1"
             >
-              <div className="relative aspect-[1/1.05] overflow-hidden rounded-[26px] bg-[#F4E9D8] sm:aspect-[1/0.9] sm:rounded-[34px] lg:aspect-[1/1.12]">
+              <div className="relative aspect-[1/1.05] overflow-hidden rounded-[26px] bg-[#EBEDFB] sm:aspect-[1/0.9] sm:rounded-[34px] lg:aspect-[1/1.12]">
                 <Image
                   src="/assets-d/research-gate.png"
                   alt="Pep Dept. research peptide vials"
@@ -340,10 +340,10 @@ export default function AboutPage() {
 
                 {/* Bottom Glass Caption */}
 
-                <figcaption className="absolute inset-x-3 bottom-3 rounded-[19px] border border-white/80 bg-white/65 px-5 py-4 shadow-[0_5px_20px_rgba(110,79,30,0.06)] backdrop-blur-xl sm:inset-x-5 sm:bottom-5 sm:rounded-[23px] sm:px-6 sm:py-5">
-                  <p className="font-heading text-[17px] leading-snug font-bold tracking-[-0.035em] text-[#29251F] sm:text-[21px]">
+                <figcaption className="absolute inset-x-3 bottom-3 rounded-[19px] border border-white/80 bg-white/65 px-5 py-4 shadow-[0_5px_20px_rgba(15,23,42,0.06)] backdrop-blur-xl sm:inset-x-5 sm:bottom-5 sm:rounded-[23px] sm:px-6 sm:py-5">
+                  <p className="font-heading text-[17px] leading-snug font-bold tracking-[-0.035em] text-[#101D30] sm:text-[21px]">
                     Made for research.
-                    <span className="block text-[#805D2D]">
+                    <span className="block text-[#173D70]">
                       Crafted with precision.
                     </span>
                   </p>
@@ -358,18 +358,25 @@ export default function AboutPage() {
               data-aos-delay="100"
               className="order-1 min-w-0 lg:order-2"
             >
-              <h2 id="story-heading" className={sectionTitle}>
+              <h2
+                id="story-heading"
+                className={`${sectionTitle} text-[#080F1B]!`}
+              >
                 A clear mission.
-                <span className={`block ${goldText}`}>A shared vision.</span>
+                <span
+                  className={`block `}
+                >
+                  A shared vision.
+                </span>
               </h2>
 
-              <p className={`mt-5 ${bodyText}`}>
+              <p className={`mt-5 ${bodyText} text-[#47576D]!`}>
                 At Pep Dept., our mission is simple. Make research peptides and
                 supporting documentation more accessible to the scientific
                 community.
               </p>
 
-              <p className={`mt-4 ${bodyText}`}>
+              <p className={`mt-4 ${bodyText} text-[#47576D]!`}>
                 We believe researchers should be able to understand what they
                 are purchasing, review the available analytical information, and
                 find support when they need it.
@@ -377,7 +384,7 @@ export default function AboutPage() {
 
               {/* Research Community */}
 
-              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-y border-[#E9DFCE] py-6 sm:gap-x-6 sm:gap-y-5">
+              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-y border-[#DFE7F4] py-6 sm:gap-x-6 sm:gap-y-5">
                 {community.map(({ icon: Icon, title }) => (
                   <div
                     key={title}
@@ -387,17 +394,17 @@ export default function AboutPage() {
                       size={21}
                       strokeWidth={1.6}
                       aria-hidden="true"
-                      className="shrink-0 text-[#A48250] transition-transform duration-300 group-hover:-translate-y-0.5"
+                      className="shrink-0 text-[#3268A8] transition-transform duration-300 group-hover:-translate-y-0.5"
                     />
 
-                    <span className="font-sans text-[13px] leading-snug font-semibold text-[#493C2A] sm:text-[15px]">
+                    <span className="font-sans text-[13px] leading-snug font-semibold text-[#101D30] sm:text-[15px]">
                       {title}
                     </span>
                   </div>
                 ))}
               </div>
 
-              <p className={`mt-6 ${bodyText}`}>
+              <p className={`mt-6 ${bodyText} text-[#47576D]!`}>
                 From independent laboratories to established research
                 institutions, we aim to support the people asking new questions,
                 investigating complex systems, and advancing scientific
@@ -416,15 +423,19 @@ export default function AboutPage() {
         aria-label="Our commitment"
         className="px-4 py-5 sm:px-6 lg:px-8 lg:py-8"
       >
-        <div className="relative mx-auto max-w-7xl border-y border-[#E9DFCE] py-10 sm:py-14 lg:py-16">
+        <div className="relative mx-auto max-w-7xl border-y border-[#DFE7F4] py-10 sm:py-14 lg:py-16">
           <blockquote
             data-aos="fade-up"
             className="mx-auto max-w-5xl text-center"
           >
-            <p className="font-heading text-[clamp(1.65rem,3.5vw,3.2rem)] leading-[1.3] font-bold tracking-[-0.05em] text-[#211D18]">
+            <p className="font-heading text-[clamp(1.65rem,3.5vw,3.2rem)] leading-[1.3] font-bold tracking-[-0.05em] text-[#080F1B]">
               Made for research.
               <br className="sm:hidden" />{" "}
-              <span className={goldText}>Crafted with precision.</span>
+              <span
+                className={`${goldText} bg-[linear-gradient(90deg,#173D70,#376BA7,#24558F)]! bg-clip-text text-transparent!`}
+              >
+                Crafted with precision.
+              </span>
               <span className="block">Delivered with confidence.</span>
             </p>
           </blockquote>
@@ -443,12 +454,19 @@ export default function AboutPage() {
           {/* Quality Information */}
 
           <div data-aos="fade-up" className="min-w-0">
-            <h2 id="quality-heading" className={sectionTitle}>
+            <h2
+              id="quality-heading"
+              className={`${sectionTitle} text-[#080F1B]!`}
+            >
               Quality you can
-              <span className={`block ${goldText}`}>look into.</span>
+              <span
+                className={`block `}
+              >
+                look into.
+              </span>
             </h2>
 
-            <p className={`mt-5 max-w-[540px] ${bodyText}`}>
+            <p className={`mt-5 max-w-[540px] ${bodyText} text-[#47576D]!`}>
               Research starts with understanding the materials involved. Our
               approach emphasizes clear specifications, accessible
               documentation, and visibility into available batch-level
@@ -457,7 +475,7 @@ export default function AboutPage() {
 
             {/* Quality Accordion */}
 
-            <div className="mt-7 divide-y divide-[#E9DFCE] border-y border-[#E9DFCE]">
+            <div className="mt-7 divide-y divide-[#DFE7F4] border-y border-[#DFE7F4]">
               {standards.map(({ icon: Icon, title, description }, index) => (
                 <details
                   key={title}
@@ -471,21 +489,21 @@ export default function AboutPage() {
                         size={22}
                         strokeWidth={1.6}
                         aria-hidden="true"
-                        className="shrink-0 text-[#A48250] transition-colors duration-300 group-open/quality:text-[#805D2D]"
+                        className="shrink-0 text-[#3268A8] transition-colors duration-300 group-open/quality:text-[#173D70]"
                       />
 
-                      <span className="font-heading text-[16px] font-bold tracking-[-0.035em] text-[#29251F] transition-colors duration-300 group-hover/quality:text-[#896531] sm:text-[18px]">
+                      <span className="font-heading text-[16px] font-bold tracking-[-0.035em] text-[#101D30] transition-colors duration-300 group-hover/quality:text-[#24558F] sm:text-[18px]">
                         {title}
                       </span>
                     </span>
 
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#E5D8C0] bg-[#FCF8F0] text-[#896531] transition-all duration-500 group-open/quality:rotate-45 group-open/quality:border-[#D9B77F] group-open/quality:bg-[#EAD1A7] group-open/quality:text-[#49371F]">
+                    <span className="flex size-8 shrink-0 items-center justify-center rounded-full border border-[#CBD9ED] bg-[#F5F8FE] text-[#24558F] transition-all duration-500 group-open/quality:rotate-45 group-open/quality:border-[#BDD3F2] group-open/quality:bg-[#E2EBFC] group-open/quality:text-[#101D30]">
                       <Plus size={17} strokeWidth={1.8} aria-hidden="true" />
                     </span>
                   </summary>
 
                   <div className="pr-3 pb-5 pl-[36px] sm:pr-12">
-                    <p className="font-sans text-[14px] leading-[1.85] text-[#655B4D] sm:text-[15px]">
+                    <p className="font-sans text-[14px] leading-[1.85] text-[#47576D] sm:text-[15px]">
                       {description}
                     </p>
                   </div>
@@ -508,7 +526,7 @@ export default function AboutPage() {
             data-aos-delay="100"
             className="group relative min-w-0"
           >
-            <div className="relative aspect-[1/1.05] overflow-hidden rounded-[26px] border border-[#E9DFCE] bg-[#F6EFE2] sm:aspect-[1/0.85] sm:rounded-[34px] lg:aspect-[1/1.2]">
+            <div className="relative aspect-[1/1.05] overflow-hidden rounded-[26px] border border-[#DFE7F4] bg-[#EBEDFB] sm:aspect-[1/0.85] sm:rounded-[34px] lg:aspect-[1/1.2]">
               <Image
                 src="/assets-d/lab.png"
                 alt="Scientific laboratory and analytical research equipment"
@@ -519,9 +537,9 @@ export default function AboutPage() {
 
               {/* Image Caption */}
 
-              <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-[20px] border border-white/80 bg-white/75 p-4 shadow-[0_8px_25px_rgba(110,79,30,0.08)] backdrop-blur-xl sm:inset-x-6 sm:bottom-6 sm:p-5">
+              <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-4 rounded-[20px] border border-white/80 bg-white/75 p-4 shadow-[0_8px_25px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:inset-x-6 sm:bottom-6 sm:p-5">
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-[15px] border border-[#E6D4B3] bg-[#F8EDD8] text-[#896531]">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-[15px] border border-[#CBD9ED] bg-[#EEF4FC] text-[#24558F]">
                     <FileCheck2
                       size={24}
                       strokeWidth={1.6}
@@ -530,11 +548,11 @@ export default function AboutPage() {
                   </span>
 
                   <div>
-                    <p className="font-heading text-[16px] font-bold tracking-[-0.035em] text-[#29251F] sm:text-[18px]">
+                    <p className="font-heading text-[16px] font-bold tracking-[-0.035em] text-[#101D30] sm:text-[18px]">
                       Precision in the details.
                     </p>
 
-                    <p className="mt-1 font-sans text-[13px] font-medium text-[#655743] sm:text-sm">
+                    <p className="mt-1 font-sans text-[13px] font-medium text-[#47576D] sm:text-sm">
                       Batch-specific documentation
                     </p>
                   </div>
@@ -543,7 +561,7 @@ export default function AboutPage() {
                 <Link
                   href="/coa"
                   aria-label="Explore Certificates of Analysis"
-                  className="group/arrow flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#EAD1A7] to-[#D9B77F] text-[#49371F] transition-all duration-300 hover:shadow-md sm:size-11"
+                  className="group/arrow flex size-10 shrink-0 items-center justify-center rounded-full bg-linear-to-br from-[#E2EBFC] to-[#BDD3F2] text-[#101D30] transition-all duration-300 hover:shadow-md sm:size-11"
                 >
                   <ArrowUpRight
                     size={20}
@@ -565,7 +583,7 @@ export default function AboutPage() {
         aria-labelledby="applications-heading"
         className="px-4 py-8 sm:px-6 sm:py-12 lg:px-8 lg:py-16"
       >
-        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[#E9DFCE] bg-linear-to-br from-[#FBF6ED] via-[#FCF9F3] to-[#F6EAD6] px-5 py-9 sm:rounded-[36px] sm:px-9 sm:py-12 lg:px-14 lg:py-16">
+        <div className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[28px] border border-[#DFE7F4] bg-linear-to-br from-[#F5F8FE] via-[#F5F8FE] to-[#EBEDFB] px-5 py-9 sm:rounded-[36px] sm:px-9 sm:py-12 lg:px-14 lg:py-16">
           {/* Section Header */}
 
           <div
@@ -574,18 +592,29 @@ export default function AboutPage() {
           >
             <div>
               <div className="mb-4 flex items-center gap-3">
-                <span aria-hidden="true" className="h-px w-8 bg-[#B99762]" />
+                <span aria-hidden="true" className="h-px w-8 bg-[#7399C9]" />
 
-                <span className={eyebrow}>What We Offer</span>
+                <span className={`${eyebrow} text-[#24558F]!`}>
+                  What We Offer
+                </span>
               </div>
 
-              <h2 id="applications-heading" className={sectionTitle}>
+              <h2
+                id="applications-heading"
+                className={`${sectionTitle} text-[#080F1B]!`}
+              >
                 Supporting
-                <span className={`block ${goldText}`}>scientific inquiry.</span>
+                <span
+                  className={`block `}
+                >
+                  scientific inquiry.
+                </span>
               </h2>
             </div>
 
-            <p className={`max-w-[540px] lg:ml-auto ${bodyText}`}>
+            <p
+              className={`max-w-[540px] lg:ml-auto ${bodyText} text-[#47576D]!`}
+            >
               Our collection of research peptides supports a range of scientific
               investigations across molecular biology, biochemistry, and
               controlled laboratory applications.
@@ -594,26 +623,26 @@ export default function AboutPage() {
 
           {/* Research Areas */}
 
-          <div className="mt-8 grid border-t border-[#E3D5BB] sm:mt-10 md:grid-cols-2 md:gap-x-10 lg:gap-x-16">
+          <div className="mt-8 grid border-t border-[#CBD9ED] sm:mt-10 md:grid-cols-2 md:gap-x-10 lg:gap-x-16">
             {applications.map(({ title, description }, index) => (
               <article
                 key={title}
                 data-aos="fade-up"
                 data-aos-delay={(index % 2) * 80}
-                className="group flex min-w-0 items-start gap-4 border-b border-[#E3D5BB] py-6 sm:gap-5 sm:py-8"
+                className="group flex min-w-0 items-start gap-4 border-b border-[#CBD9ED] py-6 sm:gap-5 sm:py-8"
               >
                 {/* Number */}
 
-                <span className="shrink-0 font-heading text-[22px] leading-tight font-bold tracking-[-0.055em] text-[#AC8A55] tabular-nums transition-colors duration-300 group-hover:text-[#805D2D] sm:text-[28px]">
+                <span className="shrink-0 font-heading text-[22px] leading-tight font-bold tracking-[-0.055em] text-[#3268A8] tabular-nums transition-colors duration-300 group-hover:text-[#173D70] sm:text-[28px]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
                 <div className="min-w-0 transition-transform duration-500 ease-out motion-safe:group-hover:translate-x-1">
-                  <h3 className="font-heading text-[18px] leading-tight font-bold tracking-[-0.04em] text-[#29251F] sm:text-[21px]">
+                  <h3 className="font-heading text-[18px] leading-tight font-bold tracking-[-0.04em] text-[#101D30] sm:text-[21px]">
                     {title}
                   </h3>
 
-                  <p className="mt-2 max-w-[420px] font-sans text-[14px] leading-[1.75] text-[#655B4D] sm:text-[15px]">
+                  <p className="mt-2 max-w-[420px] font-sans text-[14px] leading-[1.75] text-[#47576D] sm:text-[15px]">
                     {description}
                   </p>
                 </div>
@@ -628,11 +657,11 @@ export default function AboutPage() {
               size={22}
               strokeWidth={1.6}
               aria-hidden="true"
-              className="mt-0.5 shrink-0 text-[#896531] sm:mt-0"
+              className="mt-0.5 shrink-0 text-[#24558F] sm:mt-0"
             />
 
-            <p className="font-sans text-[13px] leading-[1.8] text-[#655743] sm:text-[14px]">
-              <strong className="font-bold text-[#352B1D]">
+            <p className="font-sans text-[13px] leading-[1.8] text-[#47576D] sm:text-[14px]">
+              <strong className="font-bold text-[#080F1B]">
                 Research Use Only.
               </strong>{" "}
               All products are supplied exclusively for scientific and
@@ -655,26 +684,33 @@ export default function AboutPage() {
           {/* Commitment Content */}
 
           <div data-aos="fade-up" className="min-w-0">
-            <h2 id="commitment-heading" className={sectionTitle}>
+            <h2
+              id="commitment-heading"
+              className={`${sectionTitle} text-[#080F1B]!`}
+            >
               Beyond the
-              <span className={`block ${goldText}`}>product itself.</span>
+              <span
+                className={`block `}
+              >
+                product itself.
+              </span>
             </h2>
 
-            <p className={`mt-5 max-w-[500px] ${bodyText}`}>
+            <p className={`mt-5 max-w-[500px] ${bodyText} text-[#47576D]!`}>
               Choosing a research supplier involves more than selecting a
               compound. It also means understanding the documentation, knowing
               how an order will be handled, and having someone to contact when
               questions arise.
             </p>
 
-            <p className={`mt-4 max-w-[500px] ${bodyText}`}>
+            <p className={`mt-4 max-w-[500px] ${bodyText} text-[#47576D]!`}>
               At Pep Dept., we bring these details together to create a
               straightforward experience from your first inquiry to delivery.
             </p>
 
             <Link
               href="/contact"
-              className="group mt-7 inline-flex items-center gap-2.5 border-b border-[#C6A36A] pb-1 font-sans text-[15px] font-bold text-[#805D2D] transition-colors duration-300 hover:border-[#352B1D] hover:text-[#352B1D]"
+              className="group mt-7 inline-flex items-center gap-2.5 border-b border-[#7399C9] pb-1 font-sans text-[15px] font-bold text-[#173D70] transition-colors duration-300 hover:border-[#080F1B] hover:text-[#080F1B]"
             >
               Connect With Our Team
               <ArrowUpRight
@@ -697,7 +733,7 @@ export default function AboutPage() {
 
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-8 bottom-8 left-[27px] w-px bg-linear-to-b from-[#D9B77F] via-[#E6D5B8] to-[#D9B77F] sm:left-[31px]"
+              className="pointer-events-none absolute top-8 bottom-8 left-[27px] w-px bg-linear-to-b from-[#BDD3F2] via-[#CBD9ED] to-[#BDD3F2] sm:left-[31px]"
             />
 
             <div className="relative space-y-8 sm:space-y-10">
@@ -706,7 +742,7 @@ export default function AboutPage() {
                   key={title}
                   className="group flex min-w-0 items-start gap-5 sm:gap-6"
                 >
-                  <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full border border-[#E5D4B5] bg-[#FFFDF9] text-[#896531] shadow-[0_4px_14px_rgba(137,100,42,0.06)] transition-all duration-500 group-hover:border-[#C6A36A] group-hover:bg-[#F7ECD7] sm:size-16">
+                  <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full border border-[#CBD9ED] bg-[#FAFBFF] text-[#24558F] shadow-[0_4px_14px_rgba(15,23,42,0.06)] transition-all duration-500 group-hover:border-[#7399C9] group-hover:bg-[#EEF4FC] sm:size-16">
                     <Icon
                       size={25}
                       strokeWidth={1.6}
@@ -716,11 +752,11 @@ export default function AboutPage() {
                   </span>
 
                   <div className="min-w-0 pt-1">
-                    <h3 className="font-heading text-[19px] font-bold tracking-[-0.04em] text-[#29251F] sm:text-[22px]">
+                    <h3 className="font-heading text-[19px] font-bold tracking-[-0.04em] text-[#101D30] sm:text-[22px]">
                       {title}
                     </h3>
 
-                    <p className="mt-2 max-w-md font-sans text-[15px] leading-[1.8] text-[#655B4D]">
+                    <p className="mt-2 max-w-md font-sans text-[15px] leading-[1.8] text-[#47576D]">
                       {description}
                     </p>
                   </div>

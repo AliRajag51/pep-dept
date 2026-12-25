@@ -208,77 +208,74 @@ export default function USShippingCoverage() {
     <section
       ref={sectionRef}
       aria-labelledby="shipping-coverage-title"
-      className={`relative isolate overflow-hidden px-4 pb-12 pt-6 sm:px-6 lg:px-8 ${inView ? "" : "map-paused"}`}
+      className={`relative isolate overflow-hidden bg-transparent px-4 py-10 sm:px-6 lg:px-8 ${inView ? "" : "map-paused"}`}
     >
       <div className="mx-auto max-w-7xl">
         {/* ==========================================
-            SECTION HEADER
-        ========================================== */}
+          SECTION HEADER
+      ========================================== */}
 
         <header className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
           <h2
             id="shipping-coverage-title"
             data-aos="fade-up"
-            className="section-heading tracking-[-0.055em] text-text"
+            className="section-heading tracking-[-0.055em] text-[#080F1B]!"
           >
-            Shipping{" "}
-            <span className="bg-linear-to-r from-[#896531] via-[#ae8952] to-[#896531] bg-clip-text text-transparent">
-              Nationwide.
-            </span>
+            Shipping <span className="!">Nationwide.</span>
           </h2>
 
           <p
             data-aos="fade-up"
             data-aos-delay="100"
-            className="mx-auto mt-3 max-w-xl font-sans text-md leading-relaxed tracking-[-0.015em] text-[#746b5e] md:text-xl"
+            className="mx-auto mt-3 max-w-xl font-sans text-base leading-relaxed tracking-[-0.015em] text-muted md:text-xl"
           >
             Explore our delivery network across the United States.
           </p>
         </header>
 
         {/* ==========================================
-            MAIN SHIPPING PANEL
-        ========================================== */}
+          MAIN SHIPPING PANEL
+      ========================================== */}
 
         <div
           data-aos="fade-up"
           data-aos-delay="150"
-          className="relative isolate overflow-hidden rounded-[24px] border border-[#EAE0CE] bg-[#FAF6EF] p-4 shadow-[0_12px_40px_rgba(128,95,43,0.05)] sm:rounded-[32px] sm:p-6 lg:p-8"
+          className="relative isolate overflow-hidden rounded-[24px] border border-[#E2E8F0] bg-[#F5F8FC] p-4 shadow-[0_12px_40px_rgba(15,23,42,0.05)] sm:rounded-[32px] sm:p-6 lg:p-8"
         >
-          {/* Cream Background */}
+          {/* Light Monochrome Background */}
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(135deg,#FFFDF8_0%,#FAF5EB_48%,#F7EFDF_100%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(135deg,#FFFFFF_0%,#F5F8FC_48%,#EBF1F9_100%)]"
           />
 
-          {/* Top Right Champagne Glow */}
+          {/* Top Right Blue Glow */}
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-[35%] -right-[10%] -z-10 h-[95%] w-[65%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(222,185,123,0.32)_0%,transparent_72%)]"
+            className="pointer-events-none absolute -top-[35%] -right-[10%] -z-10 h-[95%] w-[65%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(148,184,232,0.25)_0%,transparent_72%)]"
           />
 
-          {/* Bottom Left Gold Glow */}
+          {/* Bottom Left Blue Glow */}
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-[45%] -left-[15%] -z-10 h-[100%] w-[70%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(228,198,145,0.35)_0%,transparent_72%)]"
+            className="pointer-events-none absolute -bottom-[45%] -left-[15%] -z-10 h-full w-[70%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(174,199,232,0.28)_0%,transparent_72%)]"
           />
 
           {/* Soft Center Highlight */}
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_48%_45%,rgba(255,255,255,0.6)_0%,transparent_65%)]"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_48%_45%,rgba(255,255,255,0.65)_0%,transparent_65%)]"
           />
 
           {/* ==========================================
-              MAP AND SHIPPING CARD
-          ========================================== */}
+            MAP AND SHIPPING CARD
+        ========================================== */}
 
           <div className="relative grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_235px] xl:grid-cols-[minmax(0,1fr)_255px]">
-            {/* INTERACTIVE MAP */}
+            {/* Interactive Map */}
 
             <div className="relative min-w-0">
               <svg
@@ -288,11 +285,11 @@ export default function USShippingCoverage() {
                 className="block h-auto w-full overflow-visible"
               >
                 {/* ==========================================
-                    MAP DEFINITIONS
-                ========================================== */}
+                  MAP DEFINITIONS
+              ========================================== */}
 
                 <defs>
-                  {/* Champagne Dotted Pattern */}
+                  {/* Blue Dotted Pattern */}
 
                   <pattern
                     id="pep-map-dots"
@@ -300,7 +297,7 @@ export default function USShippingCoverage() {
                     height="6"
                     patternUnits="userSpaceOnUse"
                   >
-                    <circle cx="3" cy="3" r="1.3" fill="#C9AA76" />
+                    <circle cx="3" cy="3" r="1.3" fill="#91ABCD" />
                   </pattern>
 
                   {/* Hovered State Pattern */}
@@ -311,12 +308,12 @@ export default function USShippingCoverage() {
                     height="6"
                     patternUnits="userSpaceOnUse"
                   >
-                    <rect width="6" height="6" fill="#F1DFC0" />
+                    <rect width="6" height="6" fill="#DCE9FA" />
 
-                    <circle cx="3" cy="3" r="1.55" fill="#A57B3E" />
+                    <circle cx="3" cy="3" r="1.55" fill="#3268A8" />
                   </pattern>
 
-                  {/* Tennessee Gold Gradient */}
+                  {/* Tennessee Midnight Navy Gradient */}
 
                   <linearGradient
                     id="pep-map-tennessee"
@@ -325,28 +322,28 @@ export default function USShippingCoverage() {
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#D9B77F" />
-                    <stop offset="48%" stopColor="#BC9355" />
-                    <stop offset="100%" stopColor="#926B32" />
+                    <stop offset="0%" stopColor="#24558F" />
+                    <stop offset="48%" stopColor="#173D70" />
+                    <stop offset="100%" stopColor="#080F1B" />
                   </linearGradient>
                 </defs>
 
                 {/* ==========================================
-                    COUNTRY OUTLINE
-                ========================================== */}
+                  COUNTRY OUTLINE
+              ========================================== */}
 
                 <path
                   d={usa.outline}
-                  fill="#FFFDF8"
-                  fillOpacity="0.7"
+                  fill="#FFFFFF"
+                  fillOpacity="0.75"
                   stroke="#FFFFFF"
                   strokeWidth="1.5"
                   className="pointer-events-none"
                 />
 
                 {/* ==========================================
-                    INTERACTIVE DOTTED STATES
-                ========================================== */}
+                  INTERACTIVE DOTTED STATES
+              ========================================== */}
 
                 {usa.states.map((state) => {
                   const isHub = state.id === "TN";
@@ -373,11 +370,11 @@ export default function USShippingCoverage() {
                             ? "url(#pep-map-selected)"
                             : "url(#pep-map-dots)"
                       }
-                      stroke="#FFFDF8"
+                      stroke="#FFFFFF"
                       strokeWidth={isHub ? 2 : 1.5}
                       strokeLinejoin="round"
                       pointerEvents="all"
-                      className="cursor-pointer outline-none transition-opacity duration-300 hover:opacity-95 focus-visible:stroke-[#896531] focus-visible:stroke-[3px]"
+                      className="cursor-pointer outline-none transition-opacity duration-300 hover:opacity-95 focus-visible:stroke-[#173D70] focus-visible:stroke-[3px]"
                       onMouseEnter={() => setHoveredState(state.id)}
                       onMouseLeave={() => setHoveredState(null)}
                       onFocus={() => setHoveredState(state.id)}
@@ -394,10 +391,8 @@ export default function USShippingCoverage() {
               </svg>
 
               {/* ==========================================
-                  MOTION LAYER
-                  Kept in its own SVG/compositing layer so the
-                  animations never force the dotted map to repaint.
-              ========================================== */}
+                MOTION LAYER
+            ========================================== */}
 
               <svg
                 ref={motionLayerRef}
@@ -414,14 +409,14 @@ export default function USShippingCoverage() {
                     x2="100%"
                     y2="100%"
                   >
-                    <stop offset="0%" stopColor="#CDA363" />
-                    <stop offset="100%" stopColor="#79501D" />
+                    <stop offset="0%" stopColor="#5083C2" />
+                    <stop offset="100%" stopColor="#080F1B" />
                   </linearGradient>
                 </defs>
 
                 {/* ==========================================
-                    ANIMATED SHIPPING ROUTES
-                ========================================== */}
+                  ANIMATED SHIPPING ROUTES
+              ========================================== */}
 
                 {destinations.map((city, index) => {
                   const active = selectedCity === city.name;
@@ -442,7 +437,7 @@ export default function USShippingCoverage() {
                       <path
                         d={route}
                         fill="none"
-                        stroke="#C7A265"
+                        stroke="#7399C9"
                         strokeWidth={active ? 2 : 1}
                         strokeLinecap="round"
                         opacity={active ? 0.35 : 0.12}
@@ -453,7 +448,7 @@ export default function USShippingCoverage() {
                       <path
                         d={route}
                         fill="none"
-                        stroke={active ? "#79501D" : "#B18A4E"}
+                        stroke={active ? "#080F1B" : "#3268A8"}
                         strokeWidth={active ? 2.5 : 1.45}
                         strokeDasharray="4 6"
                         strokeLinecap="round"
@@ -468,8 +463,8 @@ export default function USShippingCoverage() {
 
                       <circle
                         r={active ? 4.5 : 3.2}
-                        fill="#FFFDF8"
-                        stroke="#A47B3D"
+                        fill="#FFFFFF"
+                        stroke="#24558F"
                         strokeWidth="1.7"
                         opacity={selectedCity && !active ? 0.15 : 1}
                         className="shipping-particle"
@@ -486,8 +481,8 @@ export default function USShippingCoverage() {
                 })}
 
                 {/* ==========================================
-                    DESTINATION CITY MARKERS
-                ========================================== */}
+                  DESTINATION CITY MARKERS
+              ========================================== */}
 
                 {destinations.map((city) => {
                   const active = selectedCity === city.name;
@@ -525,7 +520,7 @@ export default function USShippingCoverage() {
                         cx={city.x}
                         cy={city.y}
                         r={active ? 12 : 7}
-                        fill="#C9A46A"
+                        fill="#5083C2"
                         opacity={active ? 0.28 : 0.08}
                         className="pointer-events-none transition-all duration-300"
                       />
@@ -536,10 +531,10 @@ export default function USShippingCoverage() {
                         cx={city.x}
                         cy={city.y}
                         r={active ? 5 : 3.5}
-                        fill={active ? "#A57B3E" : "#FFFDF8"}
-                        stroke="#A37B40"
+                        fill={active ? "#173D70" : "#FFFFFF"}
+                        stroke="#24558F"
                         strokeWidth="1.7"
-                        className="transition-all duration-300 group-focus-visible:stroke-[#49371F]"
+                        className="transition-all duration-300 group-focus-visible:stroke-[#080F1B]"
                       />
 
                       {/* City Name */}
@@ -550,8 +545,8 @@ export default function USShippingCoverage() {
                         textAnchor={city.align}
                         fontSize="12.5"
                         fontWeight="700"
-                        fill={active ? "#80551E" : "#30291F"}
-                        stroke="#FFFDF8"
+                        fill={active ? "#24558F" : "#101D30"}
+                        stroke="#FFFFFF"
                         strokeWidth="3.5"
                         paintOrder="stroke"
                         className="pointer-events-none font-sans max-sm:text-[17px]"
@@ -563,8 +558,8 @@ export default function USShippingCoverage() {
                 })}
 
                 {/* ==========================================
-                    GALLATIN — DISPATCH ORIGIN
-                ========================================== */}
+                  GALLATIN — DISPATCH ORIGIN
+              ========================================== */}
 
                 <g className="pointer-events-none">
                   {/* Outer Pulse */}
@@ -573,7 +568,7 @@ export default function USShippingCoverage() {
                     cx={hub.x}
                     cy={hub.y}
                     r="15"
-                    fill="#B98E4D"
+                    fill="#3268A8"
                     opacity="0.3"
                     className="shipping-hub-pulse"
                   />
@@ -584,7 +579,7 @@ export default function USShippingCoverage() {
                     cx={hub.x}
                     cy={hub.y}
                     r="11"
-                    fill="#D9B77F"
+                    fill="#94B8E8"
                     opacity="0.35"
                   />
 
@@ -595,11 +590,11 @@ export default function USShippingCoverage() {
                     cy={hub.y}
                     r="7.5"
                     fill="url(#pep-map-origin)"
-                    stroke="#FFFDF8"
+                    stroke="#FFFFFF"
                     strokeWidth="2.8"
                   />
 
-                  {/* Origin Label Shadow (cheap offset rect instead of an SVG filter) */}
+                  {/* Origin Label Shadow */}
 
                   <rect
                     x={hub.x - 150}
@@ -607,8 +602,8 @@ export default function USShippingCoverage() {
                     width="139"
                     height="45"
                     rx="10"
-                    fill="#765323"
-                    opacity="0.07"
+                    fill="#080F1B"
+                    opacity="0.10"
                   />
 
                   {/* Origin Label Background */}
@@ -619,8 +614,8 @@ export default function USShippingCoverage() {
                     width="139"
                     height="45"
                     rx="9"
-                    fill="#FFFDF9"
-                    stroke="#EBDDC4"
+                    fill="#101D30"
+                    stroke="#263950"
                     strokeWidth="1"
                   />
 
@@ -631,7 +626,7 @@ export default function USShippingCoverage() {
                     y={hub.y + 31}
                     fontSize="12.5"
                     fontWeight="800"
-                    fill="#30291F"
+                    fill="#FFFFFF"
                     className="font-heading"
                   >
                     Gallatin, TN origin
@@ -644,7 +639,7 @@ export default function USShippingCoverage() {
                     y={hub.y + 47}
                     fontSize="11.5"
                     fontWeight="600"
-                    fill="#896531"
+                    fill="#B8D5FF"
                     className="font-sans"
                   >
                     Same day dispatch
@@ -654,34 +649,41 @@ export default function USShippingCoverage() {
             </div>
 
             {/* ==========================================
-                FLOATING SHIPPING INFORMATION
-            ========================================== */}
+              SHIPPING INFORMATION
+          ========================================== */}
 
             <aside
               aria-label="Shipping information"
-              className="relative isolate min-w-0 overflow-hidden rounded-[22px] border border-white/90 bg-[#FFFDF9]/90 p-5 shadow-[0_18px_45px_rgba(115,80,29,0.10),inset_0_1px_1px_rgba(255,255,255,0.9)] sm:p-6 lg:p-5 xl:p-6"
+              className="relative isolate min-w-0 overflow-hidden rounded-[22px] border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] p-5 shadow-[0_18px_45px_rgba(8,15,27,0.15),inset_0_1px_1px_rgba(255,255,255,0.06)] sm:p-6 lg:p-5 xl:p-6"
             >
-              {/* Gold Top Accent */}
+              {/* Subtle Blue Glow */}
 
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[4px] bg-linear-to-r from-[#EAD1A7] via-[#C6A36A] to-[#A47B3D]"
+                className="pointer-events-none absolute -top-24 -right-20 -z-10 size-[260px] rounded-full bg-[radial-gradient(circle,rgba(94,145,211,0.18)_0%,transparent_70%)]"
+              />
+
+              {/* Top Accent */}
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-[#3268A8] via-[#94B8E8] to-[#173D70]"
               />
 
               {/* Shipping Offer */}
 
-              <p className="font-sans text-[11px] leading-[1.5] font-bold tracking-[0.12em] text-[#786343] uppercase">
+              <p className="font-sans text-[11px] leading-[1.5] font-bold tracking-[0.12em] text-[#B8D5FF] uppercase">
                 Free 2-Day Shipping Over $200
               </p>
 
               {/* Dispatch Time */}
 
               <div className="mt-3 flex items-end gap-2">
-                <span className="font-heading text-[58px] leading-none font-extrabold tracking-[-0.075em] text-[#211D18] xl:text-[64px]">
+                <span className="font-heading text-[58px] leading-none font-extrabold tracking-[-0.075em] text-white xl:text-[64px]">
                   24
                 </span>
 
-                <span className="bg-linear-to-br from-[#896531] to-[#B18A4E] bg-clip-text pb-1.5 font-heading text-[17px] font-bold tracking-[-0.035em] text-transparent">
+                <span className="bg-linear-to-br from-[#DBEAFE] to-[#94B8E8] bg-clip-text pb-1.5 font-heading text-[17px] font-bold tracking-[-0.035em] text-transparent">
                   hrs
                 </span>
               </div>
@@ -689,13 +691,13 @@ export default function USShippingCoverage() {
               {/* Dynamic Shipping Location */}
 
               <div className="mt-4" aria-live="polite">
-                <h3 className="font-heading text-[17px] leading-[1.45] font-bold tracking-[-0.035em] text-[#211D18] xl:text-[19px]">
+                <h3 className="font-heading text-[17px] leading-[1.45] font-bold tracking-[-0.035em] text-[#F8FAFC] xl:text-[19px]">
                   {location
                     ? `Shipping to ${location}`
                     : "Shipped from Nashville, TN"}
                 </h3>
 
-                <p className="mt-3 font-sans text-[13px] leading-[1.75] font-medium text-[#746B5E]">
+                <p className="mt-3 font-sans text-[13px] leading-[1.75] font-medium text-[#BBC9DC]">
                   {location
                     ? `Orders to ${location} are dispatched from Gallatin, TN.`
                     : "Hover over or tap a state to see how orders reach it from Gallatin, TN."}
@@ -704,27 +706,27 @@ export default function USShippingCoverage() {
 
               {/* Divider */}
 
-              <div className="my-5 h-px bg-linear-to-r from-[#DCC7A2] via-[#E9DFCE] to-[#F0E8DA]" />
+              <div className="my-5 h-px bg-linear-to-r from-[#94B8E8]/35 via-[#94B8E8]/20 to-transparent" />
 
               {/* Shipping Service Details */}
 
               <div className="space-y-3.5">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-sans text-xs font-medium text-[#746B5E]">
+                  <span className="font-sans text-xs font-medium text-[#A6B8D0]">
                     Service
                   </span>
 
-                  <span className="text-right font-sans text-xs font-bold text-[#30291F]">
+                  <span className="text-right font-sans text-xs font-bold text-[#F1F5F9]">
                     Free 2-day over $200
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-sans text-xs font-medium text-[#746B5E]">
+                  <span className="font-sans text-xs font-medium text-[#A6B8D0]">
                     Origin
                   </span>
 
-                  <span className="text-right font-sans text-xs font-bold text-[#30291F]">
+                  <span className="text-right font-sans text-xs font-bold text-[#F1F5F9]">
                     Gallatin, TN
                   </span>
                 </div>
@@ -733,31 +735,31 @@ export default function USShippingCoverage() {
           </div>
 
           {/* ==========================================
-              BOTTOM SHIPPING LEGEND
-          ========================================== */}
+            BOTTOM SHIPPING LEGEND
+        ========================================== */}
 
           <footer className="mt-5 flex flex-wrap items-center gap-3 sm:gap-5 lg:mt-3">
-            <p className="font-sans text-[11px] font-bold tracking-[0.13em] text-[#746245] uppercase">
+            <p className="font-sans text-[11px] font-bold tracking-[0.13em] text-[#526176] uppercase">
               Delivery from Gallatin, TN
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5">
               {/* Same Day Dispatch */}
 
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/90 bg-white/75 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(128,95,43,0.04)]">
-                <span className="size-2.5 shrink-0 rounded-[3px] bg-linear-to-br from-[#D9B77F] to-[#A47B3D]" />
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white/85 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(15,23,42,0.04)]">
+                <span className="size-2.5 shrink-0 rounded-[3px] bg-linear-to-br from-[#24558F] to-[#080F1B]" />
 
-                <span className="font-sans text-[11px] font-bold whitespace-nowrap text-[#352B1D] sm:text-xs">
+                <span className="font-sans text-[11px] font-bold whitespace-nowrap text-[#101D30] sm:text-xs">
                   Same day dispatch
                 </span>
               </div>
 
               {/* Delivery Time */}
 
-              <div className="inline-flex items-center gap-2 rounded-xl border border-[#E9DFCE] bg-white/75 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(128,95,43,0.04)]">
-                <span className="size-2.5 shrink-0 rounded-[3px] border border-[#DDC49A] bg-[#F0DFC0]" />
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-white/85 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(15,23,42,0.04)]">
+                <span className="size-2.5 shrink-0 rounded-[3px] border border-[#94AFD3] bg-[#DCE9FA]" />
 
-                <span className="font-sans text-[11px] font-bold whitespace-nowrap text-[#352B1D] sm:text-xs">
+                <span className="font-sans text-[11px] font-bold whitespace-nowrap text-[#101D30] sm:text-xs">
                   2–3 business days
                 </span>
               </div>
@@ -767,8 +769,8 @@ export default function USShippingCoverage() {
       </div>
 
       {/* ==========================================
-          SHIPPING ROUTE ANIMATIONS
-      ========================================== */}
+        SHIPPING ROUTE ANIMATIONS
+    ========================================== */}
 
       <style jsx>{`
         .shipping-route {

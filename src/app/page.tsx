@@ -11,6 +11,9 @@ import HomeHero from "@/components/HomeHero";
 import ProductVerificationNew from "@/components/ProductVerificationNew";
 import SameDayDispatch from "@/components/SameDayDispatch";
 import VerificationCenter from "@/components/VerificationCenter";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 
 const heroFeatures = [
   {

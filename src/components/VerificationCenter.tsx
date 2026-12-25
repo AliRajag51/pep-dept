@@ -376,47 +376,47 @@ export default function VerificationCenter() {
   return (
     <section
       aria-labelledby="verification-heading"
-      className="relative isolate overflow-hidden bg-linear-to-b from-white via-[#FCF9F3] to-white px-4 py-10 sm:px-6 md:py-14 lg:px-8"
+      className="relative isolate overflow-hidden  px-4 py-10 sm:px-6 md:py-14 lg:px-8"
     >
       <div
         data-aos="fade-up"
-        className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[26px] border border-[#EDE5D8] bg-linear-to-br from-white via-[#FFFEFC] to-[#FCF9F3] px-5 py-7 shadow-[0_8px_35px_rgba(110,79,30,0.035)] sm:rounded-[34px] sm:px-9 sm:py-10 lg:rounded-[38px] lg:px-12 lg:py-12 xl:px-14"
+        className="relative isolate mx-auto max-w-7xl overflow-hidden rounded-[26px] border border-[#E2E8F0] bg-linear-to-br from-white via-[#FCFDFF] to-[#F5F8FC] px-5 py-7 shadow-[0_8px_35px_rgba(15,23,42,0.045)] sm:rounded-[34px] sm:px-9 sm:py-10 lg:rounded-[38px] lg:px-12 lg:py-12 xl:px-14"
       >
         {/* ==========================================
-            LIGHT BACKGROUND
-        ========================================== */}
+          LIGHT BLUE BACKGROUND
+      ========================================== */}
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,#F4E8D3_0%,transparent_48%)] opacity-45"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,#D8E6FA_0%,transparent_48%)] opacity-45"
         />
 
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_100%,#F8F0E2_0%,transparent_45%)] opacity-35"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_0%_100%,#E5EEF9_0%,transparent_45%)] opacity-35"
         />
 
         {/* ==========================================
-            TOP LAYOUT
-        ========================================== */}
+          TOP LAYOUT
+      ========================================== */}
 
         <div className="grid min-w-0 items-center gap-9 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 xl:gap-24">
           {/* ==========================================
-              LEFT CONTENT
-          ========================================== */}
+            LEFT CONTENT
+        ========================================== */}
 
           <div className="min-w-0">
             {/* Verification Badge */}
 
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E6D5B8] bg-[#FBF5EA] px-3.5 py-2">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#D6E2F2] bg-[#EEF4FC] px-3.5 py-2">
               <ShieldCheck
                 size={15}
                 strokeWidth={1.8}
                 aria-hidden="true"
-                className="text-[#896531]"
+                className="text-[#24558F]"
               />
 
-              <span className="font-sans text-[10px] leading-none font-bold tracking-[0.16em] text-[#805D2D] uppercase sm:text-[11px]">
+              <span className="font-sans text-[10px] leading-none font-bold tracking-[0.16em] text-[#173D70] uppercase sm:text-[11px]">
                 Verification Center
               </span>
             </div>
@@ -425,33 +425,31 @@ export default function VerificationCenter() {
 
             <h2
               id="verification-heading"
-              className="mt-5 font-heading text-[clamp(1.95rem,3.7vw,3.4rem)] leading-[1.1] font-bold tracking-[-0.055em] text-[#211D18]"
+              className="mt-5 font-heading text-[clamp(1.95rem,3.7vw,3.4rem)] leading-[1.1] font-bold tracking-[-0.055em] text-[#080F1B]"
             >
               Third-party tested.
-              <span className="block bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text text-transparent">
-                Every batch on record.
-              </span>
+              <span className="block ">Every batch on record.</span>
             </h2>
 
             {/* Description */}
 
-            <p className="mt-5 max-w-[490px] font-sans text-[15px] leading-[1.8] font-medium text-[#655B4D] sm:text-[17px]">
+            <p className="mt-5 max-w-[490px] font-sans text-[15px] leading-[1.8] font-medium text-muted sm:text-[17px]">
               Match the lot number on your vial to its certificate. Review
               purity, identity, net content and available contaminant screening
               results.
             </p>
 
             {/* ==========================================
-                LOT SEARCH
-            ========================================== */}
+              LOT SEARCH
+          ========================================== */}
 
             <form onSubmit={handleVerify} className="mt-7 max-w-[490px]">
-              <div className="group/search relative flex h-[56px] min-w-0 items-center gap-2 rounded-full border border-[#E3D3B8] bg-white p-1.5 shadow-[0_3px_12px_rgba(137,100,42,0.05),0_0_0_4px_rgba(226,201,155,0.12)] transition-all duration-300 focus-within:border-[#B58B4D] focus-within:shadow-[0_3px_16px_rgba(137,100,42,0.08),0_0_0_4px_rgba(217,183,127,0.2)] sm:h-[62px]">
+              <div className="group/search relative flex h-[56px] min-w-0 items-center gap-2 rounded-full border border-[#D6E0EE] bg-white p-1.5 shadow-[0_3px_12px_rgba(15,23,42,0.045),0_0_0_4px_rgba(196,215,242,0.20)] transition-all duration-300 focus-within:border-[#3268A8] focus-within:shadow-[0_3px_16px_rgba(15,23,42,0.07),0_0_0_4px_rgba(148,184,232,0.22)] sm:h-[62px]">
                 <ScanLine
                   size={21}
                   strokeWidth={1.7}
                   aria-hidden="true"
-                  className="ml-3 shrink-0 text-[#A48250] transition-colors duration-300 group-focus-within/search:text-[#805D2D] sm:ml-4"
+                  className="ml-3 shrink-0 text-[#647D9F] transition-colors duration-300 group-focus-within/search:text-[#173D70] sm:ml-4"
                 />
 
                 <label htmlFor="verification-lot" className="sr-only">
@@ -470,7 +468,7 @@ export default function VerificationCenter() {
                   autoComplete="off"
                   spellCheck={false}
                   placeholder="Enter your lot number"
-                  className="h-full min-w-0 flex-1 border-none bg-transparent px-1 font-sans text-[14px] font-medium text-[#29251F] outline-none placeholder:text-[#978B79] sm:px-2 sm:text-[15px]"
+                  className="h-full min-w-0 flex-1 border-none bg-transparent px-1 font-sans text-[14px] font-medium text-[#101D30] outline-none placeholder:text-[#748399] sm:px-2 sm:text-[15px]"
                 />
 
                 <button
@@ -486,7 +484,7 @@ export default function VerificationCenter() {
               {error && (
                 <p
                   role="alert"
-                  className="mt-3 px-3 font-sans text-[13px] font-medium text-[#A34535]"
+                  className="mt-3 px-3 font-sans text-[13px] font-medium text-red-600"
                 >
                   {error}
                 </p>
@@ -497,27 +495,27 @@ export default function VerificationCenter() {
               {matchedLot && !error && (
                 <p
                   role="status"
-                  className="mt-3 flex items-center gap-2 px-3 font-sans text-[13px] font-semibold text-[#805D2D]"
+                  className="mt-3 flex items-center gap-2 px-3 font-sans text-[13px] font-semibold text-[#24558F]"
                 >
-                  <Check size={16} strokeWidth={2.2} />
+                  <Check size={16} strokeWidth={2.2} aria-hidden="true" />
                   Certificate found for lot {matchedLot}
                 </p>
               )}
             </form>
 
             {/* ==========================================
-                QUALITY STATISTICS
-            ========================================== */}
+              QUALITY STATISTICS
+          ========================================== */}
 
-            <div className="mt-8 grid max-w-[510px] grid-cols-3 gap-3 border-t border-[#E9DFCE] pt-6 sm:gap-6">
+            <div className="mt-8 grid max-w-[510px] grid-cols-3 gap-3 border-t border-border pt-6 sm:gap-6">
               {/* Testing */}
 
               <div>
-                <strong className="block font-heading text-[clamp(1.65rem,2.8vw,2.35rem)] leading-none font-bold tracking-[-0.055em] text-[#211D18]">
+                <strong className="block font-heading text-[clamp(1.65rem,2.8vw,2.35rem)] leading-none font-bold tracking-[-0.055em] text-[#080F1B]">
                   7X
                 </strong>
 
-                <p className="mt-2 font-sans text-[11px] leading-[1.5] font-medium text-[#746B5E] sm:text-[13px]">
+                <p className="mt-2 font-sans text-[11px] leading-[1.5] font-medium text-muted sm:text-[13px]">
                   Testing parameters
                 </p>
               </div>
@@ -525,11 +523,11 @@ export default function VerificationCenter() {
               {/* Purity */}
 
               <div>
-                <strong className="block font-heading text-[clamp(1.65rem,2.8vw,2.35rem)] leading-none font-bold tracking-[-0.055em] text-[#896531] tabular-nums">
+                <strong className="block bg-linear-to-r from-[#173D70] via-[#3268A8] to-[#173D70] bg-clip-text font-heading text-[clamp(1.65rem,2.8vw,2.35rem)] leading-none font-bold tracking-[-0.055em] text-transparent tabular-nums">
                   {purity !== null ? `${purity.toFixed(2)}%` : "—"}
                 </strong>
 
-                <p className="mt-2 font-sans text-[11px] leading-[1.5] font-medium text-[#746B5E] sm:text-[13px]">
+                <p className="mt-2 font-sans text-[11px] leading-[1.5] font-medium text-muted sm:text-[13px]">
                   {isExample ? "Example purity" : "Reported purity"}
                 </p>
               </div>
@@ -537,11 +535,11 @@ export default function VerificationCenter() {
               {/* Reports */}
 
               <div>
-                <strong className="block font-heading text-[clamp(1.65rem,2.8vw,2.35rem)] leading-none font-bold tracking-[-0.055em] text-[#211D18] tabular-nums">
+                <strong className="block font-heading text-[clamp(1.65rem,2.8vw,2.35rem)] leading-none font-bold tracking-[-0.055em] text-[#080F1B] tabular-nums">
                   {reportedTests}/7
                 </strong>
 
-                <p className="mt-2 font-sans text-[11px] leading-[1.5] font-medium text-[#746B5E] sm:text-[13px]">
+                <p className="mt-2 font-sans text-[11px] leading-[1.5] font-medium text-muted sm:text-[13px]">
                   Results reported
                 </p>
               </div>
@@ -550,21 +548,22 @@ export default function VerificationCenter() {
             {/* Laboratory Information */}
 
             <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1.5">
-              <p className="font-sans text-[13px] leading-relaxed font-medium text-[#746B5E]">
+              <p className="font-sans text-[13px] leading-relaxed font-medium text-muted">
                 {isExample ? "Example laboratory" : "Laboratory"}{" "}
-                <strong className="font-bold text-[#352B1D]">
+                <strong className="font-bold text-[#101D30]">
                   {laboratory}
                 </strong>
               </p>
 
               <Link
                 href="/coa"
-                className="group inline-flex items-center gap-1 font-sans text-[13px] font-bold text-[#896531] transition-colors duration-300 hover:text-[#352B1D]"
+                className="group inline-flex items-center gap-1 font-sans text-[13px] font-bold text-primary transition-colors duration-300 hover:text-[#080F1B]"
               >
                 COA Library
                 <ArrowUpRight
                   size={14}
                   strokeWidth={2}
+                  aria-hidden="true"
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </Link>
@@ -572,8 +571,8 @@ export default function VerificationCenter() {
           </div>
 
           {/* ==========================================
-              CERTIFICATE PREVIEW
-          ========================================== */}
+            CERTIFICATE PREVIEW
+        ========================================== */}
 
           <div
             id="certificate-preview"
@@ -581,20 +580,20 @@ export default function VerificationCenter() {
           >
             {/* Certificate Card */}
 
-            <article className="relative isolate overflow-hidden rounded-[24px] border border-[#E6D8BF] bg-white shadow-[0_14px_40px_rgba(110,79,30,0.075)] transition-shadow duration-500 hover:shadow-[0_18px_50px_rgba(110,79,30,0.11)] sm:rounded-[28px]">
+            <article className="relative isolate overflow-hidden rounded-[24px] border border-[#DCE3ED] bg-white shadow-[0_14px_40px_rgba(15,23,42,0.08)] transition-shadow duration-500 hover:shadow-[0_18px_50px_rgba(15,23,42,0.12)] sm:rounded-[28px]">
               {/* Certificate Header */}
 
-              <header className="relative isolate flex min-h-[52px] items-center justify-between gap-3 overflow-hidden bg-linear-to-r from-[#C69D60] via-[#E6C895] to-[#D5AF75] px-5 py-3.5 sm:px-6">
+              <header className="relative isolate flex min-h-[52px] items-center justify-between gap-3 overflow-hidden bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] px-5 py-3.5 sm:px-6">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-white/25 via-transparent to-transparent"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,rgba(148,184,232,0.16)_0%,transparent_65%)]"
                 />
 
-                <span className="font-sans text-[10px] leading-relaxed font-extrabold tracking-[0.14em] text-[#3B2A12] uppercase sm:text-[11px]">
+                <span className="font-sans text-[10px] leading-relaxed font-extrabold tracking-[0.14em] text-[#F1F5F9] uppercase sm:text-[11px]">
                   Certificate of Analysis
                 </span>
 
-                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/60 bg-white/35 px-2.5 py-1.5 font-sans text-[10px] leading-none font-bold whitespace-nowrap text-[#49371F] backdrop-blur-sm sm:text-[11px]">
+                <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B8D5FF]/20 bg-white/10 px-2.5 py-1.5 font-sans text-[10px] leading-none font-bold whitespace-nowrap text-[#DBEAFE] backdrop-blur-sm sm:text-[11px]">
                   <BadgeCheck size={14} strokeWidth={1.8} aria-hidden="true" />
 
                   {isExample
@@ -616,13 +615,13 @@ export default function VerificationCenter() {
                 {/* Product */}
 
                 <div>
-                  <h3 className="font-heading text-[22px] leading-[1.3] font-bold tracking-[-0.045em] text-[#211D18] sm:text-[25px]">
+                  <h3 className="font-heading text-[22px] leading-[1.3] font-bold tracking-[-0.045em] text-[#080F1B] sm:text-[25px]">
                     {productName}
                   </h3>
 
-                  <p className="mt-1.5 font-sans text-[14px] font-medium text-[#746B5E]">
+                  <p className="mt-1.5 font-sans text-[14px] font-medium text-muted">
                     Lot{" "}
-                    <span className="font-mono text-[13px] font-semibold tracking-wide text-[#49371F]">
+                    <span className="font-mono text-[13px] font-semibold tracking-wide text-[#173D70]">
                       {activeCertificate.lot}
                     </span>
                   </p>
@@ -632,11 +631,11 @@ export default function VerificationCenter() {
 
                 <div className="mt-6">
                   <div className="mb-2.5 flex items-center justify-between gap-3">
-                    <span className="font-sans text-[14px] font-medium text-[#655B4D]">
+                    <span className="font-sans text-[14px] font-medium text-muted">
                       Purity (HPLC-UV)
                     </span>
 
-                    <strong className="font-heading text-[19px] font-bold tracking-[-0.035em] text-[#896531] tabular-nums">
+                    <strong className="font-heading text-[19px] font-bold tracking-[-0.035em] text-primary tabular-nums">
                       {purity !== null ? `${purity.toFixed(2)}%` : "See report"}
                     </strong>
                   </div>
@@ -648,15 +647,15 @@ export default function VerificationCenter() {
                       aria-valuemin={0}
                       aria-valuemax={100}
                       aria-valuenow={purity}
-                      className="relative h-[7px] w-full overflow-hidden rounded-full bg-[#F0E8DA]"
+                      className="relative h-[7px] w-full overflow-hidden rounded-full bg-[#E8EEF6]"
                     >
                       <div
-                        className="purity-progress relative h-full overflow-hidden rounded-full bg-linear-to-r from-[#A77A3C] via-[#C9A064] to-[#E3C28E]"
+                        className="purity-progress relative h-full overflow-hidden rounded-full bg-linear-to-r from-[#080F1B] via-[#173D70] to-[#5083C2]"
                         style={{
                           width: `${purity}%`,
                         }}
                       >
-                        <span className="certificate-shine absolute inset-y-0 w-16 bg-linear-to-r from-transparent via-white/70 to-transparent" />
+                        <span className="certificate-shine absolute inset-y-0 w-16 bg-linear-to-r from-transparent via-white/40 to-transparent" />
                       </div>
                     </div>
                   )}
@@ -664,7 +663,7 @@ export default function VerificationCenter() {
 
                 {/* Certificate Details */}
 
-                <dl className="mt-4 divide-y divide-[#EDE5D8]">
+                <dl className="mt-4 divide-y divide-[#E8EDF4]">
                   {[
                     {
                       label: "Laboratory",
@@ -683,11 +682,11 @@ export default function VerificationCenter() {
                       key={label}
                       className="flex items-center justify-between gap-4 py-3.5"
                     >
-                      <dt className="shrink-0 font-sans text-[14px] font-medium text-[#746B5E]">
+                      <dt className="shrink-0 font-sans text-[14px] font-medium text-muted">
                         {label}
                       </dt>
 
-                      <dd className="text-right font-sans text-[14px] font-bold text-[#352B1D]">
+                      <dd className="text-right font-sans text-[14px] font-bold text-[#101D30]">
                         {value}
                       </dd>
                     </div>
@@ -696,29 +695,35 @@ export default function VerificationCenter() {
 
                 {/* Certificate Actions */}
 
-                <div className="mt-5 flex items-center justify-between gap-3">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                   {activeCertificate.pdfUrl ? (
                     <a
                       href={activeCertificate.pdfUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#29251F] px-4 font-sans text-[13px] font-semibold whitespace-nowrap text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#49371F] hover:shadow-lg sm:h-12 sm:px-6 sm:text-[14px]"
+                      className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] px-4 font-sans text-[13px] font-semibold whitespace-nowrap text-white shadow-[0_3px_10px_rgba(8,15,27,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_7px_18px_rgba(8,15,27,0.20)] sm:h-12 sm:px-6 sm:text-[14px]"
                     >
                       {isExample ? "Sample PDF" : "View Certificate"}
 
                       <ArrowUpRight
                         size={17}
                         strokeWidth={1.8}
+                        aria-hidden="true"
                         className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       />
                     </a>
                   ) : (
                     <Link
                       href="/coa"
-                      className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#29251F] px-4 font-sans text-[13px] font-semibold whitespace-nowrap text-white transition-all duration-300 hover:bg-[#49371F] sm:h-12 sm:px-6 sm:text-[14px]"
+                      className="group inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] px-4 font-sans text-[13px] font-semibold whitespace-nowrap text-white shadow-[0_3px_10px_rgba(8,15,27,0.12)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_7px_18px_rgba(8,15,27,0.20)] sm:h-12 sm:px-6 sm:text-[14px]"
                     >
                       All Certificates
-                      <ArrowRight size={17} strokeWidth={1.8} />
+                      <ArrowRight
+                        size={17}
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                        className="transition-transform duration-300 group-hover:translate-x-0.5"
+                      />
                     </Link>
                   )}
 
@@ -730,11 +735,12 @@ export default function VerificationCenter() {
                         type="button"
                         onClick={() => changeCertificate(-1)}
                         aria-label="Previous certificate"
-                        className="group flex size-10 items-center justify-center rounded-full border border-[#E6D8C0] bg-[#FCFAF6] text-[#805D2D] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F4E5CB] active:scale-95"
+                        className="group flex size-10 items-center justify-center rounded-full border border-[#DCE3ED] bg-[#F5F8FC] text-[#101D30] transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         <ArrowLeft
                           size={17}
                           strokeWidth={1.8}
+                          aria-hidden="true"
                           className="transition-transform duration-300 group-hover:-translate-x-0.5"
                         />
                       </button>
@@ -743,11 +749,12 @@ export default function VerificationCenter() {
                         type="button"
                         onClick={() => changeCertificate(1)}
                         aria-label="Next certificate"
-                        className="group flex size-10 items-center justify-center rounded-full border border-[#E6D8C0] bg-[#FCFAF6] text-[#805D2D] transition-all duration-300 hover:border-[#C6A36A] hover:bg-[#F4E5CB] active:scale-95"
+                        className="group flex size-10 items-center justify-center rounded-full border border-[#DCE3ED] bg-[#F5F8FC] text-[#101D30] transition-all duration-300 hover:border-[#101D30] hover:bg-[#101D30] hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                       >
                         <ArrowRight
                           size={17}
                           strokeWidth={1.8}
+                          aria-hidden="true"
                           className="transition-transform duration-300 group-hover:translate-x-0.5"
                         />
                       </button>
@@ -756,7 +763,7 @@ export default function VerificationCenter() {
                 </div>
 
                 {isExample && (
-                  <p className="mt-4 font-sans text-[11px] leading-relaxed text-[#746B5E]">
+                  <p className="mt-4 font-sans text-[11px] leading-relaxed text-muted">
                     Example report from RIVN Research. Not a Pep Dept. batch
                     certificate.
                   </p>
@@ -767,29 +774,27 @@ export default function VerificationCenter() {
         </div>
 
         {/* ==========================================
-            SEVEN TESTING PARAMETERS
-        ========================================== */}
+          SEVEN TESTING PARAMETERS
+      ========================================== */}
 
-        <div className="mt-9 border-t border-[#E9DFCE] pt-7 sm:mt-11 sm:pt-9">
+        <div className="mt-9 border-t border-border pt-7 sm:mt-11 sm:pt-9">
           {/* Results Header */}
 
           <div className="mb-7 flex items-center justify-between gap-3 sm:mb-8">
             <div>
-              <h3 className="font-heading text-[21px] leading-tight font-bold tracking-[-0.045em] text-[#211D18] sm:text-[26px]">
+              <h3 className="font-heading text-[21px] leading-tight font-bold tracking-[-0.045em] text-[#080F1B] sm:text-[26px]">
                 {isExample ? "Sample" : "Batch"}{" "}
-                <span className="bg-linear-to-r from-[#805C2C] via-[#A68049] to-[#896531] bg-clip-text text-transparent">
-                  test results.
-                </span>
+                <span className="">test results.</span>
               </h3>
 
-              <p className="mt-2 font-sans text-[13px] font-medium text-[#746B5E] sm:text-[14px]">
+              <p className="mt-2 font-sans text-[13px] font-medium text-muted sm:text-[14px]">
                 {productName} · Lot {activeCertificate.lot}
               </p>
             </div>
 
             <Link
               href="/coa"
-              className="group inline-flex shrink-0 items-center gap-1.5 font-sans text-[13px] font-bold whitespace-nowrap text-[#896531] transition-colors duration-300 hover:text-[#352B1D] sm:text-[14px]"
+              className="group inline-flex shrink-0 items-center gap-1.5 font-sans text-[13px] font-bold whitespace-nowrap text-primary transition-colors duration-300 hover:text-[#080F1B] sm:text-[14px]"
             >
               <span className="hidden sm:inline">Explore all certificates</span>
 
@@ -798,14 +803,15 @@ export default function VerificationCenter() {
               <ArrowUpRight
                 size={16}
                 strokeWidth={1.8}
+                aria-hidden="true"
                 className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </Link>
           </div>
 
           {/* ==========================================
-              RESULTS GRID
-          ========================================== */}
+            RESULTS GRID
+        ========================================== */}
 
           <div
             key={`results-${activeCertificate.lot}`}
@@ -816,7 +822,7 @@ export default function VerificationCenter() {
                 {/* Test Name */}
 
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="font-heading text-[15px] font-bold tracking-[-0.035em] text-[#29251F] transition-colors duration-300 group-hover:text-[#896531] sm:text-[17px]">
+                  <h4 className="font-heading text-[15px] font-bold tracking-[-0.035em] text-[#101D30] transition-colors duration-300 group-hover:text-primary sm:text-[17px]">
                     {title}
                   </h4>
 
@@ -825,14 +831,14 @@ export default function VerificationCenter() {
                       size={16}
                       strokeWidth={1.7}
                       aria-hidden="true"
-                      className="shrink-0 text-[#A48250]"
+                      className="shrink-0 text-[#3268A8] transition-transform duration-300 group-hover:scale-110"
                     />
                   )}
                 </div>
 
                 {/* Testing Method */}
 
-                <p className="mt-1 min-h-[38px] font-sans text-[12px] leading-[1.5] font-medium text-[#746B5E] sm:text-[13px]">
+                <p className="mt-1 min-h-[38px] font-sans text-[12px] leading-[1.5] font-medium text-muted sm:text-[13px]">
                   {method}
                 </p>
 
@@ -841,28 +847,28 @@ export default function VerificationCenter() {
                 <div className="mt-2 flex min-h-[26px] flex-wrap items-center justify-between gap-x-2 gap-y-1">
                   <strong
                     className={`font-heading text-[15px] leading-tight font-bold tracking-[-0.035em] tabular-nums sm:text-[17px] ${
-                      available ? "text-[#805D2D]" : "text-[#807665]"
+                      available ? "text-[#173D70]" : "text-[#64748B]"
                     }`}
                   >
                     {value}
                   </strong>
 
                   {status && (
-                    <span className="font-sans text-[11px] font-medium text-[#746B5E]">
+                    <span className="font-sans text-[11px] font-medium text-muted">
                       {status}
                     </span>
                   )}
                 </div>
 
-                {/* Gold Accent Bar */}
+                {/* Navy Accent Bar */}
 
                 <div
                   aria-hidden="true"
-                  className="relative mt-3 h-[5px] w-full overflow-hidden rounded-full bg-[#EEE8DE]"
+                  className="relative mt-3 h-[5px] w-full overflow-hidden rounded-full bg-[#E2E8F0]"
                 >
                   {available && (
-                    <div className="result-progress relative h-full w-full overflow-hidden rounded-full bg-linear-to-r from-[#A77A3C] via-[#C9A064] to-[#E3C28E]">
-                      <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-linear-to-r from-transparent via-white/65 to-transparent transition-transform duration-1000 ease-in-out group-hover:translate-x-[350%]" />
+                    <div className="result-progress relative h-full w-full overflow-hidden rounded-full bg-linear-to-r from-[#080F1B] via-[#173D70] to-[#5083C2]">
+                      <span className="absolute inset-y-0 left-0 w-1/3 -translate-x-full bg-linear-to-r from-transparent via-white/45 to-transparent transition-transform duration-1000 ease-in-out group-hover:translate-x-[350%] motion-reduce:hidden" />
                     </div>
                   )}
                 </div>
@@ -870,15 +876,20 @@ export default function VerificationCenter() {
             ))}
 
             {/* ==========================================
-                ORIGINAL CERTIFICATE LINK
-            ========================================== */}
+              ORIGINAL CERTIFICATE LINK
+          ========================================== */}
 
-            <div className="flex min-w-0 flex-col justify-center rounded-[17px] border border-[#E9DFCE] bg-linear-to-br from-[#FFFEFB] to-[#F9F2E6] p-4 transition-colors duration-300 hover:border-[#D9B77F] sm:p-5">
+            <div className="group/report relative isolate flex min-w-0 flex-col justify-center overflow-hidden rounded-[17px] border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] p-4 shadow-[0_4px_14px_rgba(8,15,27,0.08)] transition-all duration-500 hover:-translate-y-0.5 hover:shadow-[0_8px_22px_rgba(8,15,27,0.15)] motion-reduce:transform-none sm:p-5">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_100%_0%,rgba(148,184,232,0.18)_0%,transparent_70%)]"
+              />
+
               <FileCheck2
                 size={24}
                 strokeWidth={1.6}
                 aria-hidden="true"
-                className="mb-3 text-[#896531]"
+                className="mb-3 text-[#B8D5FF] transition-transform duration-500 group-hover/report:-translate-y-0.5"
               />
 
               {activeCertificate.pdfUrl ? (
@@ -886,41 +897,47 @@ export default function VerificationCenter() {
                   href={activeCertificate.pdfUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center justify-between gap-2 font-heading text-[14px] font-bold tracking-[-0.035em] text-[#352B1D] transition-colors duration-300 hover:text-[#896531] sm:text-[16px]"
+                  className="inline-flex items-center justify-between gap-2 font-heading text-[14px] font-bold tracking-[-0.035em] text-white transition-colors duration-300 hover:text-[#B8D5FF] sm:text-[16px]"
                 >
                   {isExample ? "Sample Report" : "Original Report"}
 
                   <ArrowUpRight
                     size={17}
                     strokeWidth={1.8}
-                    className="shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                    className="shrink-0 transition-transform duration-300 group-hover/report:translate-x-0.5 group-hover/report:-translate-y-0.5"
                   />
                 </a>
               ) : (
                 <Link
                   href="/coa"
-                  className="group inline-flex items-center justify-between gap-2 font-heading text-[14px] font-bold tracking-[-0.035em] text-[#352B1D] transition-colors duration-300 hover:text-[#896531] sm:text-[16px]"
+                  className="inline-flex items-center justify-between gap-2 font-heading text-[14px] font-bold tracking-[-0.035em] text-white transition-colors duration-300 hover:text-[#B8D5FF] sm:text-[16px]"
                 >
                   COA Library
-                  <ArrowUpRight size={17} strokeWidth={1.8} />
+                  <ArrowUpRight
+                    size={17}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className="shrink-0 transition-transform duration-300 group-hover/report:translate-x-0.5 group-hover/report:-translate-y-0.5"
+                  />
                 </Link>
               )}
             </div>
           </div>
 
           {/* ==========================================
-              REPORT DISCLAIMER
-          ========================================== */}
+            REPORT DISCLAIMER
+        ========================================== */}
 
-          <div className="mt-7 flex items-start gap-2.5 border-t border-[#EDE5D8] pt-5 sm:mt-8">
+          <div className="mt-7 flex items-start gap-2.5 border-t border-border pt-5 sm:mt-8">
             <ShieldCheck
               size={17}
               strokeWidth={1.7}
               aria-hidden="true"
-              className="mt-0.5 shrink-0 text-[#A48250]"
+              className="mt-0.5 shrink-0 text-[#3268A8]"
             />
 
-            <p className="font-sans text-[12px] leading-relaxed font-medium text-[#746B5E] sm:text-[13px]">
+            <p className="font-sans text-[12px] leading-relaxed font-medium text-muted sm:text-[13px]">
               See the original certificate for assay methods, specifications,
               and reporting limits.
             </p>
@@ -929,8 +946,8 @@ export default function VerificationCenter() {
       </div>
 
       {/* ==========================================
-          ANIMATIONS
-      ========================================== */}
+        ANIMATIONS
+    ========================================== */}
 
       <style jsx>{`
         .certificate-content {
@@ -986,9 +1003,13 @@ export default function VerificationCenter() {
 
         @media (prefers-reduced-motion: reduce) {
           .certificate-content,
-          .certificate-shine,
           .purity-progress,
           .result-progress {
+            animation: none;
+          }
+
+          .certificate-shine {
+            display: none;
             animation: none;
           }
         }

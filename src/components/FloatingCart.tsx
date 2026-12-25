@@ -14,7 +14,7 @@ export default function FloatingCart() {
       onClick={openCart}
       aria-label={`Open shopping cart, ${cartCount} items`}
       title="View Cart"
-      className="group fixed right-5 bottom-5 z-50 flex size-13 cursor-pointer items-center justify-center rounded-full border border-[#d4b480] bg-linear-to-br from-[#efdbb8] via-[#e4c38e] to-[#cea568] text-[#392911] shadow-[0_6px_20px_rgba(141,99,38,0.2)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_10px_28px_rgba(141,99,38,0.28)] active:scale-95 motion-reduce:transform-none sm:right-7 sm:bottom-7 sm:size-14 max-lg:[body:has([data-sticky-cart=visible])_&]:bottom-[calc(96px+env(safe-area-inset-bottom))]"
+      className="group fixed right-5 bottom-5 z-50 flex size-13 cursor-pointer items-center justify-center rounded-full border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-white shadow-[0_6px_20px_rgba(8,15,27,0.22)] transition-all duration-500 hover:-translate-y-1 hover:border-[#42648F] hover:shadow-[0_10px_28px_rgba(8,15,27,0.30)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary motion-reduce:transform-none sm:right-7 sm:bottom-7 sm:size-14 max-lg:[body:has([data-sticky-cart=visible])_&]:bottom-[calc(96px+env(safe-area-inset-bottom))]"
     >
       {/* Animated Shopping Bag */}
 
@@ -22,21 +22,22 @@ export default function FloatingCart() {
         <ShoppingBag
           size={24}
           strokeWidth={1.8}
-          className="absolute transition-transform duration-500 group-hover:-translate-y-14 motion-reduce:translate-y-0"
+          aria-hidden="true"
+          className="absolute text-[#F8FAFC] transition-transform duration-500 motion-safe:group-hover:-translate-y-14"
         />
 
         <ShoppingBag
           size={24}
           strokeWidth={1.8}
           aria-hidden="true"
-          className="absolute translate-y-14 transition-transform duration-500 group-hover:translate-y-0 motion-reduce:hidden"
+          className="absolute translate-y-14 text-[#B8D5FF] transition-transform duration-500 group-hover:translate-y-0 motion-reduce:hidden"
         />
       </span>
 
       {/* Cart Counter */}
 
       {cartCount > 0 && (
-        <span className="absolute -top-1 -right-1 flex h-[23px] min-w-[23px] items-center justify-center rounded-full border border-[#dec79e] bg-linear-to-br from-white to-[#f5ead5] px-1 font-sans text-[11px] leading-none font-extrabold text-[#493318] shadow-[0_2px_8px_rgba(126,91,36,0.15)] ring-2 ring-[#faf8f4]">
+        <span className="absolute -top-1 -right-1 flex h-[23px] min-w-[23px] items-center justify-center rounded-full border border-[#CEDDF1] bg-linear-to-br from-white to-[#DCE9FA] px-1 font-sans text-[11px] leading-none font-extrabold text-[#080F1B] shadow-[0_2px_8px_rgba(15,23,42,0.15)] ring-2 ring-[#F8FAFC]">
           {cartCount > 99 ? "99+" : cartCount}
         </span>
       )}

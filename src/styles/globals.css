@@ -7,31 +7,31 @@
 @theme inline {
   /* Brand Colors */
 
-  --color-primary: #dfc89d;
-  --color-primary-dark: #cfb483;
-  --color-primary-light: #efdfc2;
+  --color-primary: #24558f;
+  --color-primary-dark: #0d2240;
+  --color-primary-light: #dce9fa;
 
-  --color-secondary: #f2ece3;
-  --color-secondary-dark: #e8dfd1;
-  --color-secondary-light: #faf7f2;
+  --color-secondary: #eef2f7;
+  --color-secondary-dark: #dce3ed;
+  --color-secondary-light: #f7f9fc;
 
-  --color-accent: #f3e8d4;
-  --color-accent-light: #fbf6ed;
+  --color-accent: #e5eefb;
+  --color-accent-light: #f1f6fd;
 
   /* Neutral Colors */
 
-  --color-background: #faf8f4;
-  --color-surface: #f5f1ea;
-  --color-text: #292824;
-  --color-muted: #746f66;
-  --color-silver: #b9b2a6;
-  --color-border: #eae4da;
+  --color-background: #f8fafc;
+  --color-surface: #f1f4f8;
+  --color-text: #101c2e;
+  --color-muted: #526176;
+  --color-silver: #94a3b8;
+  --color-border: #e2e8f0;
 
-  /* Soft Tones */
+  /* Dark Navy Tones */
 
-  --color-dark: #e6dac6;
-  --color-dark-surface: #f0e7d8;
-  --color-dark-border: #ded2be;
+  --color-dark: #0d2240;
+  --color-dark-surface: #142d50;
+  --color-dark-border: #294568;
 
   /* Typography */
 
@@ -74,7 +74,7 @@
 
   ::selection {
     background: var(--color-primary-light);
-    color: var(--color-text);
+    color: var(--color-primary-dark);
   }
 }
 
@@ -91,10 +91,6 @@
     letter-spacing: -0.035em;
   }
 }
-
-
-
-
 
 /* Global Header Offset */
 
@@ -197,11 +193,6 @@
   align-items: center;
   white-space: nowrap;
 }
-
-
-
-
-
 
 /* ==========================================
    PAGE HERO ANIMATIONS
@@ -368,7 +359,6 @@
     stroke-dashoffset: 0;
   }
 }
-
 
 /* ==========================================
    FAQ SLIDING NAVIGATION

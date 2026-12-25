@@ -10,21 +10,6 @@ import { ArrowUpRight, ArrowRight, Mail } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// const showcaseProducts = [
-//   {
-//     src: "/new-product/40 Pep Dept/pep-dept-aod-9604-5mg.webp",
-//     alt: "Pep Dept. AOD-9604",
-//   },
-//   {
-//     src: "/new-product/40 Pep Dept/pep-dept-5-amino-1mq-10mg.webp",
-//     alt: "Pep Dept. 5-Amino-1MQ",
-//   },
-//   {
-//     src: "/new-product/40 Pep Dept/pep-dept-cagrilintide-10mg.webp",
-//     alt: "Pep Dept. Cagrilintide",
-//   },
-// ];
-
 const showcaseProducts = [
   {
     src: "/prod-pngs/bpc.png",
@@ -50,137 +35,137 @@ export default function ResearchCTA() {
      ENTRANCE ANIMATION
   ========================================== */
 
-useEffect(() => {
-  const mm = gsap.matchMedia();
+  useEffect(() => {
+    const mm = gsap.matchMedia();
 
-  mm.add(
-    "(prefers-reduced-motion: no-preference)",
-    () => {
-      const section = sectionRef.current;
+    mm.add(
+      "(prefers-reduced-motion: no-preference)",
+      () => {
+        const section = sectionRef.current;
 
-      if (!section) return;
+        if (!section) return;
 
-      const select = gsap.utils.selector(section);
+        const select = gsap.utils.selector(section);
 
-      /* Entrance Animation */
+        /* Entrance Animation */
 
-      const timeline = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top 85%",
-          once: true,
-        },
-        defaults: {
-          ease: "power3.out",
-        },
-      });
-
-      timeline
-        .from(select(".cta-heading"), {
-          y: 30,
-          autoAlpha: 0,
-          duration: 0.8,
-        })
-        .from(
-          select(".cta-description"),
-          {
-            y: 20,
-            autoAlpha: 0,
-            duration: 0.7,
+        const timeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: "top 85%",
+            once: true,
           },
-          "-=0.55"
-        )
-        .from(
-          select(".cta-button"),
-          {
-            y: 18,
-            autoAlpha: 0,
-            duration: 0.6,
+          defaults: {
+            ease: "power3.out",
           },
-          "-=0.45"
-        )
-        .from(
-          select(".cta-product-center"),
-          {
-            y: 45,
-            scale: 0.85,
+        });
+
+        timeline
+          .from(select(".cta-heading"), {
+            y: 30,
             autoAlpha: 0,
-            duration: 0.9,
-            ease: "back.out(1.2)",
-          },
-          0.2
-        )
-        .from(
-          select(".cta-product-left"),
-          {
-            x: 90,
-            y: 25,
-            rotation: 14,
-            autoAlpha: 0,
-            duration: 1,
-          },
-          0.45
-        )
-        .from(
-          select(".cta-product-right"),
-          {
-            x: -90,
-            y: 25,
-            rotation: -14,
-            autoAlpha: 0,
-            duration: 1,
-          },
-          0.45
-        )
-        .from(
-          select(".cta-newsletter"),
-          {
-            y: 25,
-            autoAlpha: 0,
-            duration: 0.75,
-          },
-          0.75
-        );
+            duration: 0.8,
+          })
+          .from(
+            select(".cta-description"),
+            {
+              y: 20,
+              autoAlpha: 0,
+              duration: 0.7,
+            },
+            "-=0.55"
+          )
+          .from(
+            select(".cta-button"),
+            {
+              y: 18,
+              autoAlpha: 0,
+              duration: 0.6,
+            },
+            "-=0.45"
+          )
+          .from(
+            select(".cta-product-center"),
+            {
+              y: 45,
+              scale: 0.85,
+              autoAlpha: 0,
+              duration: 0.9,
+              ease: "back.out(1.2)",
+            },
+            0.2
+          )
+          .from(
+            select(".cta-product-left"),
+            {
+              x: 90,
+              y: 25,
+              rotation: 14,
+              autoAlpha: 0,
+              duration: 1,
+            },
+            0.45
+          )
+          .from(
+            select(".cta-product-right"),
+            {
+              x: -90,
+              y: 25,
+              rotation: -14,
+              autoAlpha: 0,
+              duration: 1,
+            },
+            0.45
+          )
+          .from(
+            select(".cta-newsletter"),
+            {
+              y: 25,
+              autoAlpha: 0,
+              duration: 0.75,
+            },
+            0.75
+          );
 
-      /* Floating Left Vial */
+        /* Floating Left Vial */
 
-      gsap.to(select(".cta-float-left"), {
-        y: -12,
-        rotation: -2,
-        duration: 3.2,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-      });
+        gsap.to(select(".cta-float-left"), {
+          y: -12,
+          rotation: -2,
+          duration: 3.2,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+        });
 
-      /* Floating Center Vial */
+        /* Floating Center Vial */
 
-      gsap.to(select(".cta-float-center"), {
-        y: -16,
-        duration: 3.8,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: 0.5,
-      });
+        gsap.to(select(".cta-float-center"), {
+          y: -16,
+          duration: 3.8,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: 0.5,
+        });
 
-      /* Floating Right Vial */
+        /* Floating Right Vial */
 
-      gsap.to(select(".cta-float-right"), {
-        y: -14,
-        rotation: 2,
-        duration: 3.5,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut",
-        delay: 1,
-      });
-    },
-    sectionRef
-  );
+        gsap.to(select(".cta-float-right"), {
+          y: -14,
+          rotation: 2,
+          duration: 3.5,
+          repeat: -1,
+          yoyo: true,
+          ease: "sine.inOut",
+          delay: 1,
+        });
+      },
+      sectionRef
+    );
 
-  return () => mm.revert();
-}, []);
+    return () => mm.revert();
+  }, []);
 
   /* ==========================================
      NEWSLETTER
@@ -211,15 +196,15 @@ useEffect(() => {
     <section
       ref={sectionRef}
       aria-labelledby="research-cta-heading"
-      className="relative w-full overflow-hidden  px-4 pt-10 pb-4 sm:px-6 sm:pt-14 sm:pb-6 lg:px-8 lg:pt-16"
+      className="relative w-full overflow-hidden bg-transparent px-4 pt-10 pb-4 sm:px-6 sm:pt-14 sm:pb-6 lg:px-8 lg:pt-16"
     >
       <div className="mx-auto max-w-7xl">
         {/* Main CTA Container */}
 
-        <div className="relative isolate overflow-hidden rounded-[28px] border border-[#e6d4b5] bg-[linear-gradient(115deg,#f6ecda_0%,#faf4e8_30%,#efddba_70%,#dfbe88_100%)] p-3 sm:rounded-[36px] sm:p-5 lg:rounded-[44px] lg:p-6">
+        <div className="relative isolate overflow-hidden rounded-[28px] border border-[#DCE3ED] bg-[linear-gradient(115deg,#F5F8FC_0%,#F8FAFD_30%,#E5EEF9_70%,#C8DAF1_100%)] p-3 shadow-[0_8px_32px_rgba(15,23,42,0.05)] sm:rounded-[36px] sm:p-5 lg:rounded-[44px] lg:p-6">
           {/* ==========================================
-              MAIN CONTENT
-          ========================================== */}
+            MAIN CONTENT
+        ========================================== */}
 
           <div className="relative grid items-center gap-4 px-3 pt-7 pb-5 sm:px-6 sm:pt-9 sm:pb-7 lg:min-h-[365px] lg:grid-cols-[1fr_1fr] lg:gap-8 lg:px-9 lg:py-8 xl:px-12">
             {/* Left Content */}
@@ -229,18 +214,16 @@ useEffect(() => {
 
               <h2
                 id="research-cta-heading"
-                className="cta-heading font-heading text-[clamp(2.4rem,8vw,4rem)] leading-[1.08] font-extrabold tracking-[-0.06em] text-[#30291f] lg:text-[clamp(3rem,4.5vw,4.5rem)]"
+                className="cta-heading font-heading text-[clamp(2.4rem,8vw,4rem)] leading-[1.08] font-extrabold tracking-[-0.06em] text-[#080F1B] lg:text-[clamp(3rem,4.5vw,4.5rem)]"
               >
                 Your Next
                 <br />
-                <span className="bg-linear-to-r from-[#805b27] via-[#ac8244] to-[#896531] bg-clip-text text-transparent">
-                  Discovery.
-                </span>
+                <span className="">Discovery.</span>
               </h2>
 
               {/* Description */}
 
-              <p className="cta-description mx-auto mt-4 max-w-[410px] font-sans text-[16px] leading-[1.65] tracking-[-0.015em] text-[#70624c] sm:text-lg lg:mx-0">
+              <p className="cta-description mx-auto mt-4 max-w-[410px] font-sans text-[16px] leading-[1.65] tracking-[-0.015em] text-muted sm:text-lg lg:mx-0">
                 Explore the complete Pep Dept. collection of research peptides,
                 blends and laboratory essentials.
               </p>
@@ -250,14 +233,14 @@ useEffect(() => {
               <div className="cta-button mt-6 sm:mt-7">
                 <Link href="/shop" className="btn-primary">
                   Explore Collection
-                  <ArrowUpRight size={20} strokeWidth={2} />
+                  <ArrowUpRight size={20} strokeWidth={2} aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
             {/* ==========================================
-                PRODUCT PHOTO COMPOSITION
-            ========================================== */}
+              PRODUCT PHOTO COMPOSITION
+          ========================================== */}
 
             <figure
               aria-hidden="true"
@@ -265,7 +248,7 @@ useEffect(() => {
             >
               {/* Soft Ground Shadow */}
 
-              <div className="absolute bottom-[3%] left-1/2 -z-10 h-[8%] w-[75%] -translate-x-1/2 rounded-[100%] bg-[#936b31]/20 blur-[22px]" />
+              <div className="absolute bottom-[3%] left-1/2 -z-10 h-[8%] w-[75%] -translate-x-1/2 rounded-[100%] bg-[#173D70]/20 blur-[22px]" />
 
               {/* Left Floating Vial */}
 
@@ -277,7 +260,7 @@ useEffect(() => {
                     fill
                     draggable={false}
                     sizes="(max-width: 640px) 30vw, 180px"
-                    className="-rotate-[15deg] object-contain drop-shadow-[0_18px_18px_rgba(88,61,22,0.18)]"
+                    className="-rotate-[15deg] object-contain drop-shadow-[0_18px_18px_rgba(15,35,65,0.18)]"
                   />
                 </div>
               </div>
@@ -292,7 +275,7 @@ useEffect(() => {
                     fill
                     draggable={false}
                     sizes="(max-width: 640px) 30vw, 180px"
-                    className="rotate-[15deg] object-contain drop-shadow-[0_18px_18px_rgba(88,61,22,0.18)]"
+                    className="rotate-[15deg] object-contain drop-shadow-[0_18px_18px_rgba(15,35,65,0.18)]"
                   />
                 </div>
               </div>
@@ -307,7 +290,7 @@ useEffect(() => {
                     fill
                     draggable={false}
                     sizes="(max-width: 640px) 38vw, 220px"
-                    className="object-contain drop-shadow-[0_24px_24px_rgba(88,61,22,0.24)]"
+                    className="object-contain drop-shadow-[0_24px_24px_rgba(15,35,65,0.24)]"
                   />
                 </div>
               </div>
@@ -315,24 +298,24 @@ useEffect(() => {
           </div>
 
           {/* ==========================================
-              GLASS NEWSLETTER PANEL
-          ========================================== */}
+            GLASS NEWSLETTER PANEL
+        ========================================== */}
 
-          <div className="cta-newsletter relative z-30 rounded-[22px] border border-white/85 bg-white/60 p-5 shadow-[0_6px_24px_rgba(130,96,42,0.06),inset_0_1px_2px_rgba(255,255,255,0.9)] backdrop-blur-[16px] sm:rounded-[26px] sm:p-6 lg:rounded-[30px] lg:px-8 lg:py-7">
+          <div className="cta-newsletter relative z-30 rounded-[22px] border border-white/90 bg-white/65 p-5 shadow-[0_6px_24px_rgba(15,23,42,0.06),inset_0_1px_2px_rgba(255,255,255,0.9)] backdrop-blur-[16px] sm:rounded-[26px] sm:p-6 lg:rounded-[30px] lg:px-8 lg:py-7">
             <div className="grid items-center gap-5 lg:grid-cols-[1fr_1fr] lg:gap-12">
               {/* Newsletter Content */}
 
               <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
-                <div className="hidden size-14 shrink-0 items-center justify-center rounded-[18px] border border-[#e4cfaa] bg-linear-to-br from-[#faf1df] to-[#e8cc9a] text-[#805b28] shadow-[inset_0_1px_2px_rgba(255,255,255,0.8)] sm:flex">
-                  <Mail size={26} strokeWidth={1.65} />
+                <div className="hidden size-14 shrink-0 items-center justify-center rounded-[18px] border border-[#263950] bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] text-[#E1EDFF] shadow-[0_4px_12px_rgba(8,15,27,0.12),inset_0_1px_1px_rgba(255,255,255,0.08)] sm:flex">
+                  <Mail size={26} strokeWidth={1.65} aria-hidden="true" />
                 </div>
 
                 <div>
-                  <h3 className="font-heading text-[22px] leading-tight font-extrabold tracking-[-0.045em] text-[#30291f] sm:text-[25px]">
+                  <h3 className="font-heading text-[22px] leading-tight font-extrabold tracking-[-0.045em] text-[#080F1B] sm:text-[25px]">
                     Stay in the Loop.
                   </h3>
 
-                  <p className="mt-1.5 max-w-[390px] font-sans text-[14px] leading-[1.55] text-[#74664f] sm:text-[15px]">
+                  <p className="mt-1.5 max-w-[390px] font-sans text-[14px] leading-[1.55] text-muted sm:text-[15px]">
                     New arrivals, restocks and exclusive offers.
                   </p>
                 </div>
@@ -341,7 +324,7 @@ useEffect(() => {
               {/* Newsletter Form */}
 
               <form onSubmit={handleSubscribe} className="min-w-0">
-                <div className="flex h-[56px] items-center gap-2 rounded-full border border-[#ded0b7] bg-white/85 p-1.5 pl-5 transition-all duration-300 focus-within:border-[#b99457] focus-within:bg-white focus-within:ring-[3px] focus-within:ring-[#d9b77f]/20 sm:h-[60px] sm:pl-6">
+                <div className="flex h-[56px] items-center gap-2 rounded-full border border-[#D6E0EE] bg-white/90 p-1.5 pl-5 shadow-[0_2px_8px_rgba(15,23,42,0.035)] transition-all duration-300 focus-within:border-[#3268A8] focus-within:bg-white focus-within:ring-[3px] focus-within:ring-[#94B8E8]/25 sm:h-[60px] sm:pl-6">
                   <label htmlFor="cta-newsletter-email" className="sr-only">
                     Email address
                   </label>
@@ -357,7 +340,7 @@ useEffect(() => {
                       setNotice("");
                     }}
                     placeholder="Enter your email"
-                    className="min-w-0 flex-1 bg-transparent font-sans text-base font-medium text-[#30291f] outline-none placeholder:font-normal placeholder:text-[#92846c]"
+                    className="min-w-0 flex-1 bg-transparent font-sans text-base font-medium text-[#101D30] outline-none placeholder:font-normal placeholder:text-[#748399]"
                   />
 
                   {/* Subscribe Button */}
@@ -365,7 +348,7 @@ useEffect(() => {
                   <button
                     type="submit"
                     aria-label="Subscribe to newsletter"
-                    className="group inline-flex h-full shrink-0 items-center justify-center gap-3 rounded-full bg-linear-to-br from-[#e9cfa3] via-[#dfbc83] to-[#cda365] px-4 font-sans text-[15px] font-bold text-[#392911] transition-all duration-300 hover:shadow-[0_4px_14px_rgba(151,107,39,0.2)] active:scale-95 sm:px-6"
+                    className="group inline-flex h-full shrink-0 items-center justify-center gap-3 rounded-full bg-[linear-gradient(125deg,#101D30_0%,#080F1B_45%,#030609_100%)] px-4 font-sans text-[15px] font-bold text-white shadow-[0_3px_10px_rgba(8,15,27,0.12)] transition-all duration-300 hover:shadow-[0_5px_16px_rgba(8,15,27,0.22)] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:px-6"
                   >
                     <span className="hidden sm:inline">Subscribe</span>
 
@@ -373,7 +356,8 @@ useEffect(() => {
                       <ArrowRight
                         size={20}
                         strokeWidth={2}
-                        className="absolute transition-transform duration-300 group-hover:translate-x-7 motion-reduce:transform-none"
+                        aria-hidden="true"
+                        className="absolute transition-transform duration-300 motion-safe:group-hover:translate-x-7"
                       />
 
                       <ArrowRight
@@ -388,7 +372,7 @@ useEffect(() => {
 
                 {/* Consent */}
 
-                <p className="mt-2.5 px-2 text-center font-sans text-[12px] leading-relaxed text-[#78694e] sm:text-left">
+                <p className="mt-2.5 px-2 text-center font-sans text-[12px] leading-relaxed text-muted sm:text-left">
                   By subscribing, you agree to receive email updates.
                   Unsubscribe anytime.
                 </p>
@@ -398,7 +382,7 @@ useEffect(() => {
                 {notice && (
                   <p
                     role="status"
-                    className="mt-2 px-2 font-sans text-[13px] font-semibold text-[#805b28]"
+                    className="mt-2 px-2 font-sans text-[13px] font-semibold text-[#24558F]"
                   >
                     {notice}
                   </p>

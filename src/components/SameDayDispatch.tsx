@@ -79,54 +79,65 @@ function DispatchClock() {
     return () => window.clearInterval(timer);
   }, []);
 
-  return (
-    <>
-      <div className="col-span-2 flex items-center justify-between gap-3 border-b border-dashed border-[#cbb89b] pb-4 font-mono">
-        <div>
-          <p className="text-[11px] font-semibold tracking-[0.16em] text-[#79552b] uppercase sm:text-xs">
-            Pep Dept. · Dispatch
-          </p>
-          <p className="mt-1 text-sm text-[#635b51]">
-            {clock
-              ? `Cutoff ${clock.tomorrow ? "tomorrow" : "today"} · ${clock.hour} PM ET`
-              : "Checking cutoff…"}
-          </p>
-        </div>
-        <div
-          aria-hidden="true"
-          className="h-10 w-14 shrink-0 bg-[repeating-linear-gradient(90deg,#30291f_0_1px,transparent_1px_3px,#30291f_3px_5px,transparent_5px_6px,#30291f_6px_7px,transparent_7px_10px,#30291f_10px_13px,transparent_13px_15px)]"
-        />
+return (
+  <>
+    <div className="col-span-2 flex items-center justify-between gap-3 border-b border-dashed border-[#C5D0E2] pb-4 font-mono">
+      <div>
+        <p className="text-[11px] font-semibold tracking-[0.16em] text-[#24558F] uppercase sm:text-xs">
+          Pep Dept. · Dispatch
+        </p>
+
+        <p className="mt-1 text-sm text-[#526176]">
+          {clock
+            ? `Cutoff ${clock.tomorrow ? "tomorrow" : "today"} · ${clock.hour} PM ET`
+            : "Checking cutoff…"}
+        </p>
       </div>
 
-      <div className="min-w-0 self-center font-mono">
-        <p className="text-[11px] leading-relaxed tracking-[0.12em] text-[#655c50] uppercase sm:text-xs">
-          {clock?.tomorrow
-            ? "Time to tomorrow’s cutoff"
-            : "For processing today, order within"}
-        </p>
-        <p
-          role="timer"
-          className="mt-1 text-[clamp(1.125rem,5.6vw,2.25rem)] leading-tight font-bold tracking-[-0.055em] whitespace-nowrap tabular-nums lg:text-[clamp(1.5rem,2.6vw,2.25rem)]"
-        >
-          {clock?.h ?? "--"}h {clock?.m ?? "--"}m{" "}
-          <span className="text-[#94672e]">{clock?.s ?? "--"}s</span>
-        </p>
-        <ol
-          aria-label="Shipping stages"
-          className="mt-5 space-y-2.5 text-xs uppercase sm:text-sm"
-        >
-          {["Finalized", "Packed", "Shipped", "Delivered"].map((label) => (
-            <li key={label} className="flex items-center gap-2.5">
-              <span className="grid size-5 place-items-center rounded-full bg-[#815d30] text-white">
-                <Check size={13} strokeWidth={2.4} aria-hidden="true" />
-              </span>
-              {label}
-            </li>
-          ))}
-        </ol>
-      </div>
-    </>
-  );
+      {/* Barcode */}
+
+      <div
+        aria-hidden="true"
+        className="h-10 w-14 shrink-0 bg-[repeating-linear-gradient(90deg,#080F1B_0_1px,transparent_1px_3px,#080F1B_3px_5px,transparent_5px_6px,#080F1B_6px_7px,transparent_7px_10px,#080F1B_10px_13px,transparent_13px_15px)]"
+      />
+    </div>
+
+    {/* Dispatch Countdown */}
+
+    <div className="min-w-0 self-center font-mono">
+      <p className="text-[11px] leading-relaxed tracking-[0.12em] text-[#526176] uppercase sm:text-xs">
+        {clock?.tomorrow
+          ? "Time to tomorrow’s cutoff"
+          : "For processing today, order within"}
+      </p>
+
+      <p
+        role="timer"
+        className="mt-1 text-[clamp(1.125rem,5.6vw,2.25rem)] leading-tight font-bold tracking-[-0.055em] whitespace-nowrap text-[#080F1B] tabular-nums lg:text-[clamp(1.5rem,2.6vw,2.25rem)]"
+      >
+        {clock?.h ?? "--"}h {clock?.m ?? "--"}m{" "}
+        <span className="text-[#3268A8]">{clock?.s ?? "--"}s</span>
+      </p>
+
+      {/* Shipping Stages */}
+
+      <ol
+        aria-label="Shipping stages"
+        className="mt-5 space-y-2.5 text-xs text-[#101D30] uppercase sm:text-sm"
+      >
+        {["Finalized", "Packed", "Shipped", "Delivered"].map((label) => (
+          <li key={label} className="flex items-center gap-2.5">
+            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-linear-to-br from-[#101D30] via-[#080F1B] to-[#030609] text-white">
+              <Check size={13} strokeWidth={2.4} aria-hidden="true" />
+            </span>
+
+            {label}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </>
+);
 }
 
 function Pouch({ images }: { images: typeof assets }) {
@@ -285,42 +296,60 @@ export default function SameDayDispatch({
   return (
     <section
       aria-labelledby="dispatch-heading"
-      className="px-4 py-8 sm:px-6 lg:px-8 lg:py-12"
+      className="relative isolate overflow-hidden bg-transparent px-4 py-8 sm:px-6 lg:px-8 lg:py-12"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-7 rounded-[26px] border border-[#e8decd] bg-linear-to-br from-[#fbf6ed] via-white to-[#f6ecdc] p-4 font-sans text-[#30291f] shadow-[0_8px_28px_rgba(88,60,20,0.05)] sm:rounded-[32px] sm:p-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:p-12">
+      <div className="mx-auto grid max-w-7xl items-center gap-7 rounded-[26px] border border-[#E2E8F0] bg-linear-to-br from-[#F5F8FC] via-white to-[#E9F0FA] p-4 font-sans text-[#101D30] shadow-[0_8px_28px_rgba(15,23,42,0.05)] sm:rounded-[32px] sm:p-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10 xl:p-12">
+        {/* Dispatch Content */}
+
         <div className="px-1 pt-2 sm:px-0 sm:pt-0">
-          <h2 id="dispatch-heading" className="section-heading">
+          <h2
+            id="dispatch-heading"
+            className="section-heading tracking-[-0.055em] text-[#080F1B]!"
+          >
             Processed
             <br />
-            <span className="text-[#896531]">the same day.</span>
+            <span className="!">the same day.</span>
           </h2>
-          <p className="mt-4 max-w-[410px] text-base leading-relaxed text-[#655e55]">
+
+          <p className="mt-4 max-w-[410px] text-base leading-relaxed text-muted">
             Orders finalized by 2 PM ET (12 PM on weekends) are processed the
             same day and ship in a plain outer box.
           </p>
+
+          {/* Dispatch Benefits */}
+
           <ul className="mt-6 space-y-2 text-[15px] leading-snug">
             {benefits.map(([title, detail]) => (
               <li key={title} className="flex items-start gap-2">
                 <Check
                   size={16}
                   strokeWidth={2}
-                  className="mt-0.5 shrink-0 text-[#896531]"
+                  className="mt-0.5 shrink-0 text-[#24558F]"
                   aria-hidden="true"
                 />
+
                 <span>
-                  <strong className="font-semibold">{title}</strong>
-                  <span className="text-[#696055]"> · {detail}</span>
+                  <strong className="font-semibold text-[#101D30]">
+                    {title}
+                  </strong>
+
+                  <span className="text-muted"> · {detail}</span>
                 </span>
               </li>
             ))}
           </ul>
+
+          {/* Shop Button */}
+
           <Link href="/shop" className="btn-primary mt-7">
             Shop Peptides
             <ArrowUpRight size={20} strokeWidth={2} aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_43%] gap-x-2 gap-y-3 rounded-[22px] border-2 border-dashed border-[#d9c5a5] bg-white/45 p-3 max-[400px]:grid-cols-[minmax(0,1fr)_38%] max-[360px]:px-2 sm:grid-cols-[minmax(0,1fr)_200px] sm:gap-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_43%] xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-y-5 xl:p-7">
+        {/* Dispatch Clock & Packaging */}
+
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_43%] gap-x-2 gap-y-3 rounded-[22px] border-2 border-dashed border-[#BCCDE4] bg-white/55 p-3 max-[400px]:grid-cols-[minmax(0,1fr)_38%] max-[360px]:px-2 sm:grid-cols-[minmax(0,1fr)_200px] sm:gap-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_43%] xl:grid-cols-[minmax(0,1fr)_220px] xl:gap-y-5 xl:p-7">
           <DispatchClock />
           <Pouch images={{ ...assets, ...images }} />
         </div>
