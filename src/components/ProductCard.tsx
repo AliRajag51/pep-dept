@@ -220,14 +220,14 @@ function CartAction({
   const variant = product.variants?.[selectedVariant];
   const canAdd = Boolean(variant && inStock && hasPrice);
 
-  const handleAddToCart = async () => {
+  const handleAddToCart = () => {
     if (!variant || !canAdd || adding) return;
 
     try {
       setAdding(true);
       setError("");
 
-      await addItem(product, variant, 1);
+      addItem(product, variant, 1);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Unable to add to cart.");
     } finally {
