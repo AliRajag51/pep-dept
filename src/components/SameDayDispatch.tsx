@@ -7,7 +7,7 @@ import { CART_SETTINGS, formatCartMoney } from "@/context/CartContext";
 
 const assets = {
   back: "/assets-d/packet.png",
-  left: "/prod-pngs/epita.png",
+  left: "/prod-pngs/glp.png",
   right: "/prod-pngs/bpc.png",
   front: "/assets-d/packet.png",
 };

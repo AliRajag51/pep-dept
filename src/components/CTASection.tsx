@@ -12,11 +12,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 const showcaseProducts = [
   {
-    src: "/prod-pngs/bpc.png",
+    src: "/prod-pngs/ghk.png",
     alt: "Pep Dept. AOD-9604",
   },
   {
-    src: "/prod-pngs/epita.png",
+    src: "/prod-pngs/glp.png",
     alt: "Pep Dept. 5-Amino-1MQ",
   },
   {

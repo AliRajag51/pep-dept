@@ -128,7 +128,7 @@ function ShopVisual() {
       <div className="page-hero-product absolute right-[1%] bottom-2 z-20 h-[90%] w-[46%]">
         <div className="relative size-full rotate-12">
           <Image
-            src="/prod-pngs/bpc.png"
+            src="/prod-pngs/glp.png"
             alt=""
             fill
             priority
