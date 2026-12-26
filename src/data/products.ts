@@ -62,7 +62,6 @@ type VariantInput = [
 // No supplied price is verified. A non-finite price keeps purchase controls disabled.
 const MISSING_PRICE = Number.NaN;
 const IMAGE_DIRECTORY = "/new-product/updated-prod";
-const LEGACY_IMAGE_DIRECTORY = "/new-product/40 Pep Dept";
 
 const createVariants = (
   slug: string,
@@ -745,14 +744,12 @@ const productData: Product[] = [
     category: "Research Peptides",
     description:
       "Pep Dept. Tesamorelin listed for laboratory research and scientific analysis only.",
-    image: `${LEGACY_IMAGE_DIRECTORY}/pep-dept-tesamorelin-10mg.webp`,
+    image: `${IMAGE_DIRECTORY}/Tesamorelin.png`,
     badge: null,
 
-    variants: createVariants(
-      "tesamorelin",
-      [["10mg", "pep-dept-tesamorelin-10mg.webp", 99, 99]],
-      LEGACY_IMAGE_DIRECTORY
-    ),
+    variants: createVariants("tesamorelin", [
+      ["10mg", "Tesamorelin.png", 99, 99],
+    ]),
 
     defaultVariant: 0,
   },
