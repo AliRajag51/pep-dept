@@ -97,6 +97,12 @@ export default function HomeHero({ heroFeatures }: HomeHeroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(248,249,253,0.55)_0%,rgba(248,249,253,0.25)_32%,transparent_58%)] lg:hidden"
       />
+      {/* Soft White Fade — Top Right */}
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_55%_65%_at_top_right,rgba(255,255,255,0.75)_0%,rgba(255,255,255,0.40)_35%,transparent_100%)]"
+      />
 
       {/* ==========================================
         HERO CONTENT

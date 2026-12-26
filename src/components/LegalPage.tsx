@@ -42,13 +42,10 @@ function PolicyHero({
   const highlight = words.length > 1 ? words.pop() : "";
 
   return (
-    <header className="relative isolate overflow-hidden border-b border-[#DFE7F4] bg-[#F5F8FE]">
+    <header className="relative isolate overflow-hidden border-b border-[#DFE7F4] ">
       {/* Background */}
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-30 bg-linear-to-b from-[#F0EFFC] via-[#F5F8FE] to-[#FAFBFF]"
-      />
+      
 
       {/* Hero Content */}
 

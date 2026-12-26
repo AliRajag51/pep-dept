@@ -455,7 +455,7 @@ export default function PageHero({
   const Visual = HERO_VISUALS[variant || icon] || (() => null);
 
   return (
-    <header className="relative isolate overflow-hidden bg-[linear-gradient(115deg,#F8FAFE_0%,#F3F6FD_38%,#F1F2FC_72%,#EFEDFA_100%)] pt-[calc(var(--header-offset,88px)+8px)]">
+    <header className="relative isolate overflow-hidden bg-[linear-gradient(115deg,#FCFDFF_0%,#F8FBFF_38%,#F3F8FF_72%,#EEF5FF_100%)] pt-[calc(var(--header-offset,88px)+8px)]">
       {/* Main Content */}
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-6 px-5 pt-4 pb-7 sm:px-8 sm:pb-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-8 lg:pt-0 lg:pb-3 xl:grid-cols-[minmax(0,1fr)_440px]">

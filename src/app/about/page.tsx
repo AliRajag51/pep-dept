@@ -219,7 +219,7 @@ export default function AboutPage() {
             priority
             unoptimized
             sizes="100vw"
-            className="object-cover object-bottom lg:hidden"
+            className="object-cover object-center lg:hidden"
           />
 
           {/* Mobile Readability */}
@@ -363,11 +363,7 @@ export default function AboutPage() {
                 className={`${sectionTitle} text-[#080F1B]!`}
               >
                 A clear mission.
-                <span
-                  className={`block `}
-                >
-                  A shared vision.
-                </span>
+                <span className={`block `}>A shared vision.</span>
               </h2>
 
               <p className={`mt-5 ${bodyText} text-[#47576D]!`}>
@@ -459,11 +455,7 @@ export default function AboutPage() {
               className={`${sectionTitle} text-[#080F1B]!`}
             >
               Quality you can
-              <span
-                className={`block `}
-              >
-                look into.
-              </span>
+              <span className={`block `}>look into.</span>
             </h2>
 
             <p className={`mt-5 max-w-[540px] ${bodyText} text-[#47576D]!`}>
@@ -604,11 +596,7 @@ export default function AboutPage() {
                 className={`${sectionTitle} text-[#080F1B]!`}
               >
                 Supporting
-                <span
-                  className={`block `}
-                >
-                  scientific inquiry.
-                </span>
+                <span className={`block `}>scientific inquiry.</span>
               </h2>
             </div>
 
@@ -689,11 +677,7 @@ export default function AboutPage() {
               className={`${sectionTitle} text-[#080F1B]!`}
             >
               Beyond the
-              <span
-                className={`block `}
-              >
-                product itself.
-              </span>
+              <span className={`block `}>product itself.</span>
             </h2>
 
             <p className={`mt-5 max-w-[500px] ${bodyText} text-[#47576D]!`}>
