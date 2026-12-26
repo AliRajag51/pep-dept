@@ -61,11 +61,13 @@ type VariantInput = [
 
 // No supplied price is verified. A non-finite price keeps purchase controls disabled.
 const MISSING_PRICE = Number.NaN;
-const IMAGE_DIRECTORY = "/new-product/40 Pep Dept";
+const IMAGE_DIRECTORY = "/new-product/updated-prod";
+const LEGACY_IMAGE_DIRECTORY = "/new-product/40 Pep Dept";
 
 const createVariants = (
   slug: string,
-  variants: VariantInput[]
+  variants: VariantInput[],
+  imageDirectory = IMAGE_DIRECTORY
 ): ProductVariant[] =>
   variants.map(
     ([dosage, filename, price, compareAt, alternateImages = []]) => ({
@@ -74,12 +76,12 @@ const createVariants = (
       price,
       compareAt,
       inStock: true,
-      image: `${IMAGE_DIRECTORY}/${filename}`,
+      image: `${imageDirectory}/${filename}`,
 
       ...(alternateImages.length
         ? {
             images: [filename, ...alternateImages].map(
-              (name) => `${IMAGE_DIRECTORY}/${name}`
+              (name) => `${imageDirectory}/${name}`
             ),
           }
         : {}),
@@ -318,7 +320,7 @@ const productData: Product[] = [
     category: "Research Peptides",
     description:
       "Pep Dept. GLP-1 listed for laboratory research and scientific analysis only.",
-    image: "/new-product/glps/pep-dept-glp-1-20mg.webp",
+    image: "/new-product/updated-prod/pep-dept-glp-1-20mg.webp",
     badge: null,
 
     variants: [
@@ -327,7 +329,7 @@ const productData: Product[] = [
         label: "20mg",
         price: 119,
         compareAt: 119,
-        image: "/new-product/glps/pep-dept-glp-1-20mg.webp",
+        image: "/new-product/updated-prod/pep-dept-glp-1-20mg.webp",
       },
     ],
 
@@ -340,7 +342,7 @@ const productData: Product[] = [
     category: "Research Peptides",
     description:
       "Pep Dept. GLP-2 listed for laboratory research and scientific analysis only.",
-    image: "/new-product/glps/pep-dept-glp-2-10mg.webp",
+    image: "/new-product/updated-prod/pep-dept-glp-2-10mg.webp",
     badge: null,
 
     variants: [
@@ -349,21 +351,21 @@ const productData: Product[] = [
         label: "10mg",
         price: 79,
         compareAt: 79,
-        image: "/new-product/glps/pep-dept-glp-2-10mg.webp",
+        image: "/new-product/updated-prod/pep-dept-glp-2-10mg.webp",
       },
       {
         id: "glp-2-30mg",
         label: "30mg",
         price: 149,
         compareAt: 149,
-        image: "/new-product/glps/pep-dept-glp-2-30mg.webp",
+        image: "/new-product/updated-prod/pep-dept-glp-2-30mg.webp",
       },
       {
         id: "glp-2-60mg",
         label: "60mg",
         price: 229,
         compareAt: 229,
-        image: "/new-product/glps/pep-dept-glp-2-60mg.webp",
+        image: "/new-product/updated-prod/pep-dept-glp-2-60mg.webp",
       },
     ],
 
@@ -376,7 +378,7 @@ const productData: Product[] = [
     category: "Research Peptides",
     description:
       "Pep Dept. GLP-3 listed for laboratory research and scientific analysis only.",
-    image: "/new-product/glps/pep-dept-glp-3-10mg.webp",
+    image: "/new-product/updated-prod/pep-dept-glp-3-10mg.webp",
     badge: null,
 
     variants: [
@@ -385,28 +387,28 @@ const productData: Product[] = [
         label: "10mg",
         price: 99,
         compareAt: 99,
-        image: "/new-product/glps/pep-dept-glp-3-10mg.webp",
+        image: "/new-product/updated-prod/pep-dept-glp-3-10mg.webp",
       },
       {
         id: "glp-3-20mg",
         label: "20mg",
         price: 149,
         compareAt: 149,
-        image: "/new-product/glps/pep-dept-glp-3-20mg.webp",
+        image: "/new-product/updated-prod/pep-dept-glp-3-20mg.webp",
       },
       {
         id: "glp-3-30mg",
         label: "30mg",
         price: 199,
         compareAt: 199,
-        image: "/new-product/glps/pep-dept-glp-3-30mg.webp",
+        image: "/new-product/updated-prod/pep-dept-glp-3-30mg.webp",
       },
       {
         id: "glp-3-60mg",
         label: "60mg",
         price: 299,
         compareAt: 299,
-        image: "/new-product/glps/pep-dept-glp-3-60mg.webp",
+        image: "/new-product/updated-prod/pep-dept-glp-3-60mg.webp",
       },
     ],
 
@@ -743,12 +745,14 @@ const productData: Product[] = [
     category: "Research Peptides",
     description:
       "Pep Dept. Tesamorelin listed for laboratory research and scientific analysis only.",
-    image: `${IMAGE_DIRECTORY}/pep-dept-tesamorelin-10mg.webp`,
+    image: `${LEGACY_IMAGE_DIRECTORY}/pep-dept-tesamorelin-10mg.webp`,
     badge: null,
 
-    variants: createVariants("tesamorelin", [
-      ["10mg", "pep-dept-tesamorelin-10mg.webp", 99, 99],
-    ]),
+    variants: createVariants(
+      "tesamorelin",
+      [["10mg", "pep-dept-tesamorelin-10mg.webp", 99, 99]],
+      LEGACY_IMAGE_DIRECTORY
+    ),
 
     defaultVariant: 0,
   },
